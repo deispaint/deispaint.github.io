@@ -1,12 +1,12 @@
 /*
   aplikasi.js -- seluruh fitur app + editor (dimuat SETELAH library Supabase)
-  Hasil gabungan 492 file asli, urutannya SAMA PERSIS dengan urutan <script> di index.html lama.
+  Hasil gabungan 523 file asli, urutannya SAMA PERSIS dengan urutan <script> di index.html lama.
   Isi tiap file TIDAK diubah; hanya ditambah penanda "FILE ASAL" di atasnya supaya gampang dicari.
   Cari nama file asal (misal: FILE ASAL: canvas.js) untuk lompat ke bagiannya.
 */
 
 /* ======================================================================
-   FILE ASAL: snap.js   (186 baris)   [1/492]
+   FILE ASAL: snap.js   (186 baris)   [1/523]
    ====================================================================== */
 /*
   snap.js
@@ -196,7 +196,7 @@ const SnapEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: stabilizer.js   (85 baris)   [2/492]
+   FILE ASAL: stabilizer.js   (85 baris)   [2/523]
    ====================================================================== */
 /*
   stabilizer.js
@@ -285,7 +285,7 @@ const StabilizerEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: gestureaxis.js   (33 baris)   [3/492]
+   FILE ASAL: gestureaxis.js   (33 baris)   [3/523]
    ====================================================================== */
 /*
   gestureaxis.js
@@ -322,7 +322,7 @@ const GestureAxis = {
 };
 
 /* ======================================================================
-   FILE ASAL: shape.js   (147 baris)   [4/492]
+   FILE ASAL: shape.js   (147 baris)   [4/523]
    ====================================================================== */
 /*
   shape.js
@@ -473,7 +473,7 @@ const ShapeEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: brushcursor.js   (65 baris)   [5/492]
+   FILE ASAL: brushcursor.js   (65 baris)   [5/523]
    ====================================================================== */
 /*
   brushcursor.js
@@ -542,7 +542,7 @@ const BrushCursorEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: sketchclean.js   (524 baris)   [6/492]
+   FILE ASAL: sketchclean.js   (524 baris)   [6/523]
    ====================================================================== */
 /*
   sketchclean.js
@@ -1051,7 +1051,7 @@ const SketchClean = {
   _buildBar() {
     const bar = document.createElement("div");
     bar.id = "sketch-bar";
-    bar.style.cssText = "position:fixed;left:50%;bottom:44px;transform:translateX(-50%);z-index:var(--z-toolbar,9000);display:none;gap:6px;padding:4px;border-radius:var(--radius-md,14px);background:var(--bg-panel-elevated,rgba(30,30,34,.92));backdrop-filter:var(--panel-blur,none);box-shadow:var(--shadow-panel,0 4px 14px rgba(0,0,0,.35));touch-action:manipulation;";
+    bar.style.cssText = "position:fixed;left:50%;bottom:44px;transform:translateX(-50%);z-index:var(--z-toolbar,9000);display:none;gap:6px;padding:4px;border-radius:var(--radius QR QR-md,14px);background:var(--bg-panel-elevated,rgba(30,30,34,.92));backdrop-filter:var(--panel-blur,none);box-shadow:var(--shadow-panel,0 4px 14px rgba(0,0,0,.35));touch-action:manipulation;";
     const mk = (id, label, svg, color, bg, bd) => `<button data-sk="${id}" aria-label="${label}" style="width:32px;height:32px;border:1px solid ${bd};border-radius:var(--radius-sm,8px);background:${bg};color:${color};display:flex;align-items:center;justify-content:center;font-size:0;cursor:pointer">${svg}</button>`;
     const ic = (d) => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     bar.innerHTML =
@@ -1070,7 +1070,7 @@ const SketchClean = {
 if (typeof module !== "undefined") module.exports = SketchClean;
 
 /* ======================================================================
-   FILE ASAL: polyline.js   (180 baris)   [7/492]
+   FILE ASAL: polyline.js   (180 baris)   [7/523]
    ====================================================================== */
 /*
   polyline.js
@@ -1254,7 +1254,7 @@ const PolylineEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: media.js   (119 baris)   [8/492]
+   FILE ASAL: media.js   (119 baris)   [8/523]
    ====================================================================== */
 /*
   media.js
@@ -1377,7 +1377,7 @@ const MediaEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: media-extract-wav.js   (54 baris)   [9/492]
+   FILE ASAL: media-extract-wav.js   (54 baris)   [9/523]
    ====================================================================== */
 /*
   media-extract-wav.js
@@ -1435,7 +1435,7 @@ Modul.extend(MediaEngine, "media-extract-wav.js", {
 }, "MediaEngine");
 
 /* ======================================================================
-   FILE ASAL: media-extract-ffmpeg.js   (83 baris)   [10/492]
+   FILE ASAL: media-extract-ffmpeg.js   (83 baris)   [10/523]
    ====================================================================== */
 /*
   media-extract-ffmpeg.js
@@ -1522,7 +1522,7 @@ Modul.extend(MediaEngine, "media-extract-ffmpeg.js", {
 }, "MediaEngine");
 
 /* ======================================================================
-   FILE ASAL: media-tracks.js   (109 baris)   [11/492]
+   FILE ASAL: media-tracks.js   (109 baris)   [11/523]
    ====================================================================== */
 /*
   media-tracks.js
@@ -1635,7 +1635,7 @@ Modul.extend(MediaEngine, "media-tracks.js", {
 }, "MediaEngine");
 
 /* ======================================================================
-   FILE ASAL: media-tracks-wave.js   (76 baris)   [12/492]
+   FILE ASAL: media-tracks-wave.js   (76 baris)   [12/523]
    ====================================================================== */
 /*
   media-tracks-wave.js
@@ -1715,7 +1715,7 @@ Modul.extend(MediaEngine, "media-tracks-wave.js", {
 }, "MediaEngine");
 
 /* ======================================================================
-   FILE ASAL: media-playback.js   (135 baris)   [13/492]
+   FILE ASAL: media-playback.js   (135 baris)   [13/523]
    ====================================================================== */
 /*
   media-playback.js
@@ -1854,7 +1854,7 @@ Modul.extend(MediaEngine, "media-playback.js", {
 }, "MediaEngine");
 
 /* ======================================================================
-   FILE ASAL: media-import.js   (38 baris)   [14/492]
+   FILE ASAL: media-import.js   (38 baris)   [14/523]
    ====================================================================== */
 /*
   media-import.js
@@ -1896,7 +1896,7 @@ Modul.extend(MediaEngine, "media-import.js", {
 }, "MediaEngine");
 
 /* ======================================================================
-   FILE ASAL: media-import-image.js   (42 baris)   [15/492]
+   FILE ASAL: media-import-image.js   (42 baris)   [15/523]
    ====================================================================== */
 /*
   media-import-image.js
@@ -1942,7 +1942,7 @@ Modul.extend(MediaEngine, "media-import-image.js", {
 }, "MediaEngine");
 
 /* ======================================================================
-   FILE ASAL: media-import-audio.js   (38 baris)   [16/492]
+   FILE ASAL: media-import-audio.js   (38 baris)   [16/523]
    ====================================================================== */
 /*
   media-import-audio.js
@@ -1984,7 +1984,7 @@ Modul.extend(MediaEngine, "media-import-audio.js", {
 }, "MediaEngine");
 
 /* ======================================================================
-   FILE ASAL: media-import-video.js   (35 baris)   [17/492]
+   FILE ASAL: media-import-video.js   (35 baris)   [17/523]
    ====================================================================== */
 /*
   media-import-video.js
@@ -2023,7 +2023,7 @@ Modul.extend(MediaEngine, "media-import-video.js", {
 }, "MediaEngine");
 
 /* ======================================================================
-   FILE ASAL: media-record-mic.js   (142 baris)   [18/492]
+   FILE ASAL: media-record-mic.js   (142 baris)   [18/523]
    ====================================================================== */
 /*
   media-record-mic.js
@@ -2169,7 +2169,7 @@ Modul.extend(MediaEngine, "media-record-mic.js", {
 }, "MediaEngine");
 
 /* ======================================================================
-   FILE ASAL: media-extract.js   (315 baris)   [19/492]
+   FILE ASAL: media-extract.js   (315 baris)   [19/523]
    ====================================================================== */
 /*
   media-extract.js
@@ -2488,7 +2488,7 @@ Modul.extend(MediaEngine, "media-extract.js", {
 }, "MediaEngine");
 
 /* ======================================================================
-   FILE ASAL: media-trim.js   (132 baris)   [20/492]
+   FILE ASAL: media-trim.js   (132 baris)   [20/523]
    ====================================================================== */
 /*
   media-trim.js
@@ -2624,7 +2624,7 @@ Modul.extend(MediaEngine, "media-trim.js", {
 }, "MediaEngine");
 
 /* ======================================================================
-   FILE ASAL: media-preview.js   (65 baris)   [21/492]
+   FILE ASAL: media-preview.js   (65 baris)   [21/523]
    ====================================================================== */
 /*
   media-preview.js
@@ -2693,7 +2693,7 @@ Modul.extend(MediaEngine, "media-preview.js", {
 }, "MediaEngine");
 
 /* ======================================================================
-   FILE ASAL: media-speed.js   (38 baris)   [22/492]
+   FILE ASAL: media-speed.js   (38 baris)   [22/523]
    ====================================================================== */
 /*
   media-speed.js
@@ -2735,7 +2735,7 @@ Modul.extend(MediaEngine, "media-speed.js", {
 }, "MediaEngine");
 
 /* ======================================================================
-   FILE ASAL: media-speed-editor.js   (207 baris)   [23/492]
+   FILE ASAL: media-speed-editor.js   (207 baris)   [23/523]
    ====================================================================== */
 /*
   media-speed-editor.js
@@ -2946,7 +2946,7 @@ Modul.extend(MediaEngine, "media-speed-editor.js", {
 }, "MediaEngine");
 
 /* ======================================================================
-   FILE ASAL: media-export.js   (227 baris)   [24/492]
+   FILE ASAL: media-export.js   (227 baris)   [24/523]
    ====================================================================== */
 /*
   media-export.js
@@ -3177,7 +3177,7 @@ Modul.extend(MediaEngine, "media-export.js", {
 }, "MediaEngine");
 
 /* ======================================================================
-   FILE ASAL: export.js   (39 baris)   [25/492]
+   FILE ASAL: export.js   (39 baris)   [25/523]
    ====================================================================== */
 /*
   export.js
@@ -3220,7 +3220,7 @@ const ExportEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: export-modal.js   (134 baris)   [26/492]
+   FILE ASAL: export-modal.js   (134 baris)   [26/523]
    ====================================================================== */
 /*
   export-modal.js
@@ -3358,7 +3358,7 @@ Modul.extend(ExportEngine, "export-modal.js", {
 }, "ExportEngine");
 
 /* ======================================================================
-   FILE ASAL: export-render.js   (144 baris)   [27/492]
+   FILE ASAL: export-render.js   (144 baris)   [27/523]
    ====================================================================== */
 /*
   export-render.js
@@ -3506,7 +3506,7 @@ Modul.extend(ExportEngine, "export-render.js", {
 }, "ExportEngine");
 
 /* ======================================================================
-   FILE ASAL: export-video.js   (442 baris)   [28/492]
+   FILE ASAL: export-video.js   (442 baris)   [28/523]
    ====================================================================== */
 /*
   export-video.js
@@ -3952,7 +3952,7 @@ Modul.extend(ExportEngine, "export-video.js", {
 }, "ExportEngine");
 
 /* ======================================================================
-   FILE ASAL: export-gif.js   (124 baris)   [29/492]
+   FILE ASAL: export-gif.js   (124 baris)   [29/523]
    ====================================================================== */
 /*
   export-gif.js
@@ -4080,7 +4080,7 @@ Modul.extend(ExportEngine, "export-gif.js", {
 }, "ExportEngine");
 
 /* ======================================================================
-   FILE ASAL: export-png.js   (108 baris)   [30/492]
+   FILE ASAL: export-png.js   (108 baris)   [30/523]
    ====================================================================== */
 /*
   export-png.js
@@ -4192,7 +4192,7 @@ Modul.extend(ExportEngine, "export-png.js", {
 }, "ExportEngine");
 
 /* ======================================================================
-   FILE ASAL: export-preview.js   (68 baris)   [31/492]
+   FILE ASAL: export-preview.js   (68 baris)   [31/523]
    ====================================================================== */
 /*
   export-preview.js
@@ -4264,7 +4264,7 @@ Modul.extend(ExportEngine, "export-preview.js", {
 }, "ExportEngine");
 
 /* ======================================================================
-   FILE ASAL: export-share.js   (59 baris)   [32/492]
+   FILE ASAL: export-share.js   (59 baris)   [32/523]
    ====================================================================== */
 /*
   export-share.js
@@ -4327,7 +4327,7 @@ Modul.extend(ExportEngine, "export-share.js", {
 }, "ExportEngine");
 
 /* ======================================================================
-   FILE ASAL: seqcarry.js   (29 baris)   [33/492]
+   FILE ASAL: seqcarry.js   (29 baris)   [33/523]
    ====================================================================== */
 /*
   seqcarry.js
@@ -4360,7 +4360,7 @@ const SeqCarry = {
 };
 
 /* ======================================================================
-   FILE ASAL: seqcarry-math.js   (34 baris)   [34/492]
+   FILE ASAL: seqcarry-math.js   (34 baris)   [34/523]
    ====================================================================== */
 /*
   seqcarry-math.js
@@ -4398,7 +4398,7 @@ Modul.extend(SeqCarry, "seqcarry-math.js", {
 }, "SeqCarry");
 
 /* ======================================================================
-   FILE ASAL: seqcarry-place.js   (107 baris)   [35/492]
+   FILE ASAL: seqcarry-place.js   (107 baris)   [35/523]
    ====================================================================== */
 /*
   seqcarry-place.js
@@ -4509,7 +4509,7 @@ Modul.extend(SeqCarry, "seqcarry-place.js", {
 }, "SeqCarry");
 
 /* ======================================================================
-   FILE ASAL: scenethumb.js   (39 baris)   [36/492]
+   FILE ASAL: scenethumb.js   (39 baris)   [36/523]
    ====================================================================== */
 /*
   scenethumb.js
@@ -4552,7 +4552,7 @@ const SceneThumb = {
 };
 
 /* ======================================================================
-   FILE ASAL: scenethumb-sync.js   (62 baris)   [37/492]
+   FILE ASAL: scenethumb-sync.js   (62 baris)   [37/523]
    ====================================================================== */
 /*
   scenethumb-sync.js
@@ -4618,7 +4618,7 @@ Modul.extend(SceneThumb, "scenethumb-sync.js", {
 }, "SceneThumb");
 
 /* ======================================================================
-   FILE ASAL: scenethumb-fill.js   (105 baris)   [38/492]
+   FILE ASAL: scenethumb-fill.js   (105 baris)   [38/523]
    ====================================================================== */
 /*
   scenethumb-fill.js
@@ -4727,7 +4727,7 @@ Modul.extend(SceneThumb, "scenethumb-fill.js", {
 }, "SceneThumb");
 
 /* ======================================================================
-   FILE ASAL: scenethumb-run.js   (142 baris)   [39/492]
+   FILE ASAL: scenethumb-run.js   (142 baris)   [39/523]
    ====================================================================== */
 /*
   scenethumb-run.js
@@ -4873,7 +4873,7 @@ Modul.extend(SceneThumb, "scenethumb-run.js", {
 }, "SceneThumb");
 
 /* ======================================================================
-   FILE ASAL: scenedrawer.js   (24 baris)   [40/492]
+   FILE ASAL: scenedrawer.js   (24 baris)   [40/523]
    ====================================================================== */
 /*
   scenedrawer.js
@@ -4901,7 +4901,7 @@ const SceneDrawer = {
 };
 
 /* ======================================================================
-   FILE ASAL: scenedrawer-build.js   (133 baris)   [41/492]
+   FILE ASAL: scenedrawer-build.js   (133 baris)   [41/523]
    ====================================================================== */
 /*
   scenedrawer-build.js
@@ -5038,7 +5038,7 @@ Modul.extend(SceneDrawer, "scenedrawer-build.js", {
 }, "SceneDrawer");
 
 /* ======================================================================
-   FILE ASAL: scenedrawer-ctrl.js   (101 baris)   [42/492]
+   FILE ASAL: scenedrawer-ctrl.js   (101 baris)   [42/523]
    ====================================================================== */
 /*
   scenedrawer-ctrl.js
@@ -5143,7 +5143,7 @@ Modul.extend(SceneDrawer, "scenedrawer-ctrl.js", {
 }, "SceneDrawer");
 
 /* ======================================================================
-   FILE ASAL: scenedrawer-seqpanel.js   (76 baris)   [43/492]
+   FILE ASAL: scenedrawer-seqpanel.js   (76 baris)   [43/523]
    ====================================================================== */
 /*
   scenedrawer-seqpanel.js
@@ -5223,7 +5223,7 @@ Modul.extend(SceneDrawer, "scenedrawer-seqpanel.js", {
 }, "SceneDrawer");
 
 /* ======================================================================
-   FILE ASAL: scenecam.js   (42 baris)   [44/492]
+   FILE ASAL: scenecam.js   (42 baris)   [44/523]
    ====================================================================== */
 /*
   scenecam.js
@@ -5269,7 +5269,7 @@ const SceneCam = {
 };
 
 /* ======================================================================
-   FILE ASAL: scenecam-lock.js   (123 baris)   [45/492]
+   FILE ASAL: scenecam-lock.js   (123 baris)   [45/523]
    ====================================================================== */
 /*
   scenecam-lock.js
@@ -5396,7 +5396,7 @@ Modul.extend(SceneCam, "scenecam-lock.js", {
 }, "SceneCam");
 
 /* ======================================================================
-   FILE ASAL: scenecam-live.js   (131 baris)   [46/492]
+   FILE ASAL: scenecam-live.js   (131 baris)   [46/523]
    ====================================================================== */
 /*
   scenecam-live.js
@@ -5531,7 +5531,7 @@ Modul.extend(SceneCam, "scenecam-live.js", {
 }, "SceneCam");
 
 /* ======================================================================
-   FILE ASAL: scenepix.js   (41 baris)   [47/492]
+   FILE ASAL: scenepix.js   (41 baris)   [47/523]
    ====================================================================== */
 /*
   scenepix.js
@@ -5576,7 +5576,7 @@ const ScenePix = {
 };
 
 /* ======================================================================
-   FILE ASAL: scenepix-snap.js   (75 baris)   [48/492]
+   FILE ASAL: scenepix-snap.js   (75 baris)   [48/523]
    ====================================================================== */
 /*
   scenepix-snap.js
@@ -5655,7 +5655,7 @@ Modul.extend(ScenePix, "scenepix-snap.js", {
 }, "ScenePix");
 
 /* ======================================================================
-   FILE ASAL: scenepix-map.js   (116 baris)   [49/492]
+   FILE ASAL: scenepix-map.js   (116 baris)   [49/523]
    ====================================================================== */
 /*
   scenepix-map.js
@@ -5775,7 +5775,7 @@ Modul.extend(ScenePix, "scenepix-map.js", {
 }, "ScenePix");
 
 /* ======================================================================
-   FILE ASAL: scenesmooth.js   (28 baris)   [50/492]
+   FILE ASAL: scenesmooth.js   (28 baris)   [50/523]
    ====================================================================== */
 /*
   scenesmooth.js
@@ -5807,7 +5807,7 @@ const SceneSmooth = {
 };
 
 /* ======================================================================
-   FILE ASAL: scenesmooth-run.js   (113 baris)   [51/492]
+   FILE ASAL: scenesmooth-run.js   (113 baris)   [51/523]
    ====================================================================== */
 /*
   scenesmooth-run.js
@@ -5924,7 +5924,7 @@ Modul.extend(SceneSmooth, "scenesmooth-run.js", {
 }, "SceneSmooth");
 
 /* ======================================================================
-   FILE ASAL: sceneexport.js   (32 baris)   [52/492]
+   FILE ASAL: sceneexport.js   (32 baris)   [52/523]
    ====================================================================== */
 /*
   sceneexport.js
@@ -5960,7 +5960,7 @@ const SceneExport = {
 };
 
 /* ======================================================================
-   FILE ASAL: sceneexport-info.js   (37 baris)   [53/492]
+   FILE ASAL: sceneexport-info.js   (37 baris)   [53/523]
    ====================================================================== */
 /*
   sceneexport-info.js
@@ -6001,7 +6001,7 @@ Modul.extend(SceneExport, "sceneexport-info.js", {
 }, "SceneExport");
 
 /* ======================================================================
-   FILE ASAL: sceneexport-seqprep.js   (57 baris)   [54/492]
+   FILE ASAL: sceneexport-seqprep.js   (57 baris)   [54/523]
    ====================================================================== */
 /*
   sceneexport-seqprep.js
@@ -6062,7 +6062,7 @@ Modul.extend(SceneExport, "sceneexport-seqprep.js", {
 }, "SceneExport");
 
 /* ======================================================================
-   FILE ASAL: sceneexport-begin.js   (103 baris)   [55/492]
+   FILE ASAL: sceneexport-begin.js   (103 baris)   [55/523]
    ====================================================================== */
 /*
   sceneexport-begin.js
@@ -6169,7 +6169,7 @@ Modul.extend(SceneExport, "sceneexport-begin.js", {
 }, "SceneExport");
 
 /* ======================================================================
-   FILE ASAL: sceneexport-frame.js   (107 baris)   [56/492]
+   FILE ASAL: sceneexport-frame.js   (107 baris)   [56/523]
    ====================================================================== */
 /*
   sceneexport-frame.js
@@ -6280,7 +6280,7 @@ Modul.extend(SceneExport, "sceneexport-frame.js", {
 }, "SceneExport");
 
 /* ======================================================================
-   FILE ASAL: sceneexport-draw.js   (84 baris)   [57/492]
+   FILE ASAL: sceneexport-draw.js   (84 baris)   [57/523]
    ====================================================================== */
 /*
   sceneexport-draw.js
@@ -6368,7 +6368,7 @@ Modul.extend(SceneExport, "sceneexport-draw.js", {
 }, "SceneExport");
 
 /* ======================================================================
-   FILE ASAL: sequence.js   (82 baris)   [58/492]
+   FILE ASAL: sequence.js   (82 baris)   [58/523]
    ====================================================================== */
 /*
   sequence.js
@@ -6454,7 +6454,7 @@ const Sequence = {
 };
 
 /* ======================================================================
-   FILE ASAL: sequence-init.js   (68 baris)   [59/492]
+   FILE ASAL: sequence-init.js   (68 baris)   [59/523]
    ====================================================================== */
 /*
   sequence-init.js
@@ -6526,7 +6526,7 @@ Modul.extend(Sequence, "sequence-init.js", {
 }, "Sequence");
 
 /* ======================================================================
-   FILE ASAL: sequence-data.js   (91 baris)   [60/492]
+   FILE ASAL: sequence-data.js   (91 baris)   [60/523]
    ====================================================================== */
 /*
   sequence-data.js
@@ -6621,7 +6621,7 @@ Modul.extend(Sequence, "sequence-data.js", {
 }, "Sequence");
 
 /* ======================================================================
-   FILE ASAL: sequence-ref.js   (136 baris)   [61/492]
+   FILE ASAL: sequence-ref.js   (136 baris)   [61/523]
    ====================================================================== */
 /*
   sequence-ref.js
@@ -6761,7 +6761,7 @@ Modul.extend(Sequence, "sequence-ref.js", {
 }, "Sequence");
 
 /* ======================================================================
-   FILE ASAL: sequence-ui.js   (69 baris)   [62/492]
+   FILE ASAL: sequence-ui.js   (69 baris)   [62/523]
    ====================================================================== */
 /*
   sequence-ui.js
@@ -6834,7 +6834,7 @@ Modul.extend(Sequence, "sequence-ui.js", {
 }, "Sequence");
 
 /* ======================================================================
-   FILE ASAL: sequence-item.js   (164 baris)   [63/492]
+   FILE ASAL: sequence-item.js   (164 baris)   [63/523]
    ====================================================================== */
 /*
   sequence-item.js
@@ -7002,7 +7002,7 @@ Modul.extend(Sequence, "sequence-item.js", {
 }, "Sequence");
 
 /* ======================================================================
-   FILE ASAL: sequence-editui.js   (104 baris)   [64/492]
+   FILE ASAL: sequence-editui.js   (104 baris)   [64/523]
    ====================================================================== */
 /*
   sequence-editui.js
@@ -7110,7 +7110,7 @@ Modul.extend(Sequence, "sequence-editui.js", {
 }, "Sequence");
 
 /* ======================================================================
-   FILE ASAL: sequence-editutil.js   (54 baris)   [65/492]
+   FILE ASAL: sequence-editutil.js   (54 baris)   [65/523]
    ====================================================================== */
 /*
   sequence-editutil.js
@@ -7168,7 +7168,7 @@ Modul.extend(Sequence, "sequence-editutil.js", {
 }, "Sequence");
 
 /* ======================================================================
-   FILE ASAL: sequence-edit.js   (104 baris)   [66/492]
+   FILE ASAL: sequence-edit.js   (104 baris)   [66/523]
    ====================================================================== */
 /*
   sequence-edit.js
@@ -7276,7 +7276,7 @@ Modul.extend(Sequence, "sequence-edit.js", {
 }, "Sequence");
 
 /* ======================================================================
-   FILE ASAL: sequence-frames.js   (171 baris)   [67/492]
+   FILE ASAL: sequence-frames.js   (171 baris)   [67/523]
    ====================================================================== */
 /*
   sequence-frames.js
@@ -7451,7 +7451,7 @@ Modul.extend(Sequence, "sequence-frames.js", {
 }, "Sequence");
 
 /* ======================================================================
-   FILE ASAL: sequence-recover.js   (78 baris)   [68/492]
+   FILE ASAL: sequence-recover.js   (78 baris)   [68/523]
    ====================================================================== */
 /*
   sequence-recover.js
@@ -7533,7 +7533,7 @@ Modul.extend(Sequence, "sequence-recover.js", {
 }, "Sequence");
 
 /* ======================================================================
-   FILE ASAL: sequence-use.js   (166 baris)   [69/492]
+   FILE ASAL: sequence-use.js   (166 baris)   [69/523]
    ====================================================================== */
 /*
   sequence-use.js
@@ -7703,7 +7703,7 @@ Modul.extend(Sequence, "sequence-use.js", {
 }, "Sequence");
 
 /* ======================================================================
-   FILE ASAL: sequence-usefit.js   (116 baris)   [70/492]
+   FILE ASAL: sequence-usefit.js   (116 baris)   [70/523]
    ====================================================================== */
 /*
   sequence-usefit.js
@@ -7823,7 +7823,7 @@ Modul.extend(Sequence, "sequence-usefit.js", {
 }, "Sequence");
 
 /* ======================================================================
-   FILE ASAL: sequence-overlay.js   (102 baris)   [71/492]
+   FILE ASAL: sequence-overlay.js   (102 baris)   [71/523]
    ====================================================================== */
 /*
   sequence-overlay.js
@@ -7929,7 +7929,7 @@ Modul.extend(Sequence, "sequence-overlay.js", {
 }, "Sequence");
 
 /* ======================================================================
-   FILE ASAL: sequence-draw.js   (87 baris)   [72/492]
+   FILE ASAL: sequence-draw.js   (87 baris)   [72/523]
    ====================================================================== */
 /*
   sequence-draw.js
@@ -8020,7 +8020,7 @@ Modul.extend(Sequence, "sequence-draw.js", {
 }, "Sequence");
 
 /* ======================================================================
-   FILE ASAL: sequence-play.js   (110 baris)   [73/492]
+   FILE ASAL: sequence-play.js   (110 baris)   [73/523]
    ====================================================================== */
 /*
   sequence-play.js
@@ -8134,7 +8134,7 @@ Modul.extend(Sequence, "sequence-play.js", {
 }, "Sequence");
 
 /* ======================================================================
-   FILE ASAL: scenerec.js   (40 baris)   [74/492]
+   FILE ASAL: scenerec.js   (40 baris)   [74/523]
    ====================================================================== */
 /*
   scenerec.js
@@ -8178,7 +8178,7 @@ const SceneRec = {
 };
 
 /* ======================================================================
-   FILE ASAL: scenerec-init.js   (61 baris)   [75/492]
+   FILE ASAL: scenerec-init.js   (63 baris)   [75/523]
    ====================================================================== */
 /*
   scenerec-init.js
@@ -8232,10 +8232,12 @@ Modul.extend(SceneRec, "scenerec-init.js", {
     if (typeof SceneLine !== "undefined") SceneLine.destroy();
     if (typeof SceneDrawer !== "undefined") SceneDrawer.destroy();
     if (typeof ScenePlay !== "undefined") ScenePlay.stop(true);
+    if (typeof SceneSusun !== "undefined") SceneSusun.destroy();
+    this._pendFlush(); // rekaman yang belum Simpan/Buang disimpan otomatis
     this._cdCancel(true);
     if (this._rec) this._rescue(this._rec); else this._stopRec(true);
     if (typeof ScenePix !== "undefined") ScenePix.clear();
-    document.querySelectorAll(".scene-rec-btn, .scene-pause-btn, .scene-discard-btn, .scene-rate-btn, .scene-hold-btn, .scene-list-btn, #editor-scenepanel").forEach(el => el.remove());
+    document.querySelectorAll(".scene-rec-btn, .scene-pause-btn, .scene-discard-btn, .scene-rate-btn, .scene-hold-btn, .scene-list-btn, .scene-susun-btn, #scene-susun, #scene-susun-bar, #scene-susun-shield, .scene-take-btn, .scene-view-btn, #scene-lapis-panel, #scene-lapis-shield, #scene-pend, #scene-pend-shield, #editor-scenepanel").forEach(el => el.remove());
     this._btn = null;
     this._listBtn = null;
     this._panel = null;
@@ -8243,7 +8245,7 @@ Modul.extend(SceneRec, "scenerec-init.js", {
 }, "SceneRec");
 
 /* ======================================================================
-   FILE ASAL: scenerec-data.js   (71 baris)   [76/492]
+   FILE ASAL: scenerec-data.js   (71 baris)   [76/523]
    ====================================================================== */
 /*
   scenerec-data.js
@@ -8318,7 +8320,7 @@ Modul.extend(SceneRec, "scenerec-data.js", {
 }, "SceneRec");
 
 /* ======================================================================
-   FILE ASAL: scenerec-cam.js   (167 baris)   [77/492]
+   FILE ASAL: scenerec-cam.js   (167 baris)   [77/523]
    ====================================================================== */
 /*
   scenerec-cam.js
@@ -8489,14 +8491,14 @@ Modul.extend(SceneRec, "scenerec-cam.js", {
 }, "SceneRec");
 
 /* ======================================================================
-   FILE ASAL: scenerec-tick.js   (99 baris)   [78/492]
+   FILE ASAL: scenerec-tick.js   (102 baris)   [78/523]
    ====================================================================== */
 /*
   scenerec-tick.js
   TUGAS     : jam rekam: waktu berjalan, jeda/lanjut, jadwal cuplikan, dan satu cuplikan (_tick)
   BAGIAN DARI: SceneRec
   DIPANGGIL OLEH: scenerec-start (_schedule), scenerec-hold (_pause/_resume), Sequence (noteSeq)
-  MEMANGGIL : scenerec-sample (_tickPose/_tickMesh), scenerec-cam (_sampleCam), scenerec-audio (_audioSync), scenerec-stop (_rescue)
+  MEMANGGIL : scenesusun-rec (drive), scenerec-sample (_tickPose/_tickMesh), scenerec-cam (_sampleCam), scenerec-audio (_audioSync), scenerec-stop (_rescue)
   EVENT     : tidak ada
   KALAU RUSAK: Rekaman macet / waktu salah / jeda tidak bekerja / cuplikan terlalu jarang
 */
@@ -8531,6 +8533,7 @@ Modul.extend(SceneRec, "scenerec-tick.js", {
     rec.t0 += (performance.now() - rec.pausedAt) - 1000 / rec.fps;
     rec.paused = false;
     rec.aSync = 0;
+    if (typeof SceneSusun !== "undefined") SceneSusun.onResume(rec); // pengaturan gerakan yang diubah saat Jeda mulai berlaku
     this._audioSync(rec);
     this._render();
   },
@@ -8582,17 +8585,19 @@ Modul.extend(SceneRec, "scenerec-tick.js", {
     this._audioSync(rec);
     const f = this._frameNow(rec);
     if (rec.retake && !rec.stopping && f >= rec.retake.fb - rec.retake.fa) { rec.stopping = true; this._stop(); return; }
+    if (typeof SceneRecorde !== "undefined") SceneRecorde.drive(rec, project, f); // Tipe 2: gerakan stik jalan sendiri (Mesh), lalu tercuplik oleh _tickMesh
+    if (typeof SceneSusun !== "undefined") SceneSusun.drive(rec, project, f); // gerakan Susun jalan sendiri, lalu ikut tercuplik di bawah
     this._tickPose(rec, project, f);
     this._tickMesh(rec, project, f);
     this._sampleCam(rec, f);
-    if (!rec.retake && typeof ScenePix !== "undefined") ScenePix.sample(rec, project, f, !!rec.stopping);
+    if (!rec.retake && !rec.pixOff && typeof ScenePix !== "undefined") ScenePix.sample(rec, project, f, !!rec.stopping);
     const sec = Math.floor(this._elapsed(rec) / 1000);
     if (sec !== rec.sec) { rec.sec = sec; this._render(); }
   }
 }, "SceneRec");
 
 /* ======================================================================
-   FILE ASAL: scenerec-sample.js   (94 baris)   [79/492]
+   FILE ASAL: scenerec-sample.js   (94 baris)   [79/523]
    ====================================================================== */
 /*
   scenerec-sample.js
@@ -8690,7 +8695,7 @@ Modul.extend(SceneRec, "scenerec-sample.js", {
 }, "SceneRec");
 
 /* ======================================================================
-   FILE ASAL: scenerec-count.js   (98 baris)   [80/492]
+   FILE ASAL: scenerec-count.js   (99 baris)   [80/523]
    ====================================================================== */
 /*
   scenerec-count.js
@@ -8704,6 +8709,7 @@ Modul.extend(SceneRec, "scenerec-sample.js", {
 Modul.extend(SceneRec, "scenerec-count.js", {
   _begin(retake) {
     if (this._rec || this._cd) return;
+    if (this._pend) { alert("Simpan atau buang rekaman yang barusan dulu."); return; }
     // Playhead lagi menahan pose akhir Scene sebelumnya -> ambil dulu (stop() di bawah menghapusnya), dipakai _start.
     const holdPose = (!retake && typeof ScenePlay !== "undefined" && ScenePlay.captureHold) ? ScenePlay.captureHold() : null;
     if (typeof ScenePlay !== "undefined") ScenePlay.stop();
@@ -8792,7 +8798,7 @@ Modul.extend(SceneRec, "scenerec-count.js", {
 }, "SceneRec");
 
 /* ======================================================================
-   FILE ASAL: scenerec-start.js   (131 baris)   [81/492]
+   FILE ASAL: scenerec-start.js   (131 baris)   [81/523]
    ====================================================================== */
 /*
   scenerec-start.js
@@ -8927,7 +8933,7 @@ Modul.extend(SceneRec, "scenerec-start.js", {
 }, "SceneRec");
 
 /* ======================================================================
-   FILE ASAL: scenerec-stop.js   (162 baris)   [82/492]
+   FILE ASAL: scenerec-stop.js   (150 baris)   [82/523]
    ====================================================================== */
 /*
   scenerec-stop.js
@@ -8967,14 +8973,8 @@ Modul.extend(SceneRec, "scenerec-stop.js", {
       try { ScenePix.sample(rec, ProjectStore.getProject(), this._frameNow(rec), true); } catch (err) { /* abaikan */ }
     }
     if (rec.retake) { this._finishRetake(rec); return; }
-    const frames = Math.max(1, this._frameNow(rec) + 1);
-    const tracks = Object.keys(rec.tracks)
-    .map(id => ({ layerId: id, samples: this._stripFlatO(rec.tracks[id]) }))
-    .filter(t => t.samples.length >= 2);
-    const meshTracks = Object.keys(rec.mTracks)
-    .map(k => rec.mTracks[k])
-    .filter(t => t.samples.length >= 2);
-    const seqEvents = rec.seqTouched ? rec.seqEvents.slice() : [];
+    const col = this._collect(rec); // gabungan semua lapis (kalau tidak ada lapis tambahan = rekaman biasa)
+    const frames = col.frames, tracks = col.tracks, meshTracks = col.meshTracks, seqEvents = col.seqEvents;
     this._stopRec(false);
     // Scene boleh "diam": tanpa gerakan apa pun, durasinya = lama kamu merekam.
     // Cuma ditolak kalau terlalu singkat (biasanya salah tap Rekam lalu Stop).
@@ -8994,9 +8994,7 @@ Modul.extend(SceneRec, "scenerec-stop.js", {
       recording: this._withVis(cam ? { tracks, meshTracks, seqEvents, cam } : { tracks, meshTracks, seqEvents }, undefined, rec)
     };
     if (rec.rate && Math.abs(rec.rate - 1) > 0.001) scene.speed = 1 / rec.rate; // direkam lambat/cepat -> diputar normal
-    this._save([...list, scene]);
-    this._open = false; // daftar Scene gak dibuka sendiri lagi; Timeline Scene yang muncul (SceneDrawer)
-    this._render();
+    this._pendOffer(scene); // belum disimpan: tampilkan kartu Lihat / Simpan / Buang dulu (scenerec-pending.js)
   },
 
   // Rekaman terpaksa berhenti (tombol hilang / pindah project / editor ditutup):
@@ -9004,12 +9002,8 @@ Modul.extend(SceneRec, "scenerec-stop.js", {
   _rescue(rec) {
     if (!rec || rec.rescued) return;
     rec.rescued = true;
-    const tracks = Object.keys(rec.tracks)
-    .map(id => ({ layerId: id, samples: this._stripFlatO(rec.tracks[id]) }))
-    .filter(t => t.samples.length >= 2);
-    const meshTracks = Object.keys(rec.mTracks).map(k => rec.mTracks[k]).filter(t => t.samples.length >= 2);
-    const seqEvents = rec.seqTouched ? rec.seqEvents.slice() : [];
-    const frames = Math.max(1, this._frameNow(rec) + 1);
+    const col = this._collect(rec); // gabungan semua lapis
+    const frames = col.frames, tracks = col.tracks, meshTracks = col.meshTracks, seqEvents = col.seqEvents;
     this._stopRec(true);
     const cam = (rec.camTrack && rec.camTrack.length >= 2) ? rec.camTrack : null;
     if (!tracks.length && !meshTracks.length && !seqEvents.length && !cam) return;
@@ -9093,7 +9087,7 @@ Modul.extend(SceneRec, "scenerec-stop.js", {
 }, "SceneRec");
 
 /* ======================================================================
-   FILE ASAL: scenerec-retake.js   (80 baris)   [83/492]
+   FILE ASAL: scenerec-retake.js   (80 baris)   [83/523]
    ====================================================================== */
 /*
   scenerec-retake.js
@@ -9177,7 +9171,7 @@ Modul.extend(SceneRec, "scenerec-retake.js", {
 }, "SceneRec");
 
 /* ======================================================================
-   FILE ASAL: scenerec-audio.js   (58 baris)   [84/492]
+   FILE ASAL: scenerec-audio.js   (58 baris)   [84/523]
    ====================================================================== */
 /*
   scenerec-audio.js
@@ -9239,7 +9233,7 @@ Modul.extend(SceneRec, "scenerec-audio.js", {
 }, "SceneRec");
 
 /* ======================================================================
-   FILE ASAL: scenerec-hold.js   (58 baris)   [85/492]
+   FILE ASAL: scenerec-hold.js   (58 baris)   [85/523]
    ====================================================================== */
 /*
   scenerec-hold.js
@@ -9301,7 +9295,7 @@ Modul.extend(SceneRec, "scenerec-hold.js", {
 }, "SceneRec");
 
 /* ======================================================================
-   FILE ASAL: scenerec-ui.js   (48 baris)   [86/492]
+   FILE ASAL: scenerec-ui.js   (48 baris)   [86/523]
    ====================================================================== */
 /*
   scenerec-ui.js
@@ -9353,7 +9347,7 @@ Modul.extend(SceneRec, "scenerec-ui.js", {
 }, "SceneRec");
 
 /* ======================================================================
-   FILE ASAL: scenerec-render.js   (138 baris)   [87/492]
+   FILE ASAL: scenerec-render.js   (140 baris)   [87/523]
    ====================================================================== */
 /*
   scenerec-render.js
@@ -9370,10 +9364,12 @@ Modul.extend(SceneRec, "scenerec-render.js", {
     const list = this._list();
     if (typeof SceneLine !== "undefined") SceneLine.refresh();
     const rec = this._rec;
-    if (typeof SceneDrawer !== "undefined") SceneDrawer.sync(!!rec);
+    if (typeof SceneDrawer !== "undefined") SceneDrawer.sync(!!rec || (typeof SceneRecorde !== "undefined" && SceneRecorde.page)); // Recorde (Tipe 2) memakai tampilan laci yang sama dengan Rekam
     this._renderRecBtn(rec);
     this._renderPauseBtn(rec);
     this._renderDiscardBtn(rec);
+    this._renderTakeBtn(rec);
+    if (typeof SceneSusun !== "undefined") SceneSusun.renderBtn(rec);
     this._renderRateBtn(rec);
     this._renderHoldBtn(rec);
     this._renderListBtn(list);
@@ -9495,7 +9491,7 @@ Modul.extend(SceneRec, "scenerec-render.js", {
 }, "SceneRec");
 
 /* ======================================================================
-   FILE ASAL: scenerec-panel.js   (85 baris)   [88/492]
+   FILE ASAL: scenerec-panel.js   (85 baris)   [88/523]
    ====================================================================== */
 /*
   scenerec-panel.js
@@ -9584,7 +9580,2486 @@ Modul.extend(SceneRec, "scenerec-panel.js", {
 }, "SceneRec");
 
 /* ======================================================================
-   FILE ASAL: sceneline.js   (76 baris)   [89/492]
+   FILE ASAL: scenerec-lapis.js   (428 baris)   [89/523]
+   ====================================================================== */
+/*
+  scenerec-lapis.js
+  TUGAS     : Rekam Berlapis: dalam SATU sesi rekam, tap "Lapis baru" untuk merekam gerakan lain dari detik 0 lagi.
+              Belum ada yang disimpan ke Scene sampai Stop. Tiap lapis bisa diatur PENGULANGANNYA (tombol Lihat),
+              dan hasil gabungan bisa DILIHAT dulu sebelum Stop. Pas Stop, semua lapis digabung jadi satu Scene.
+  BAGIAN DARI: SceneRec
+  DIPANGGIL OLEH: scenerec-render.js (_renderTakeBtn), scenerec-stop.js (_collect di _stopNow dan _rescue)
+  MEMANGGIL : scenerec-cam (_pose, _camNow, _applyCarryCam, _stripFlatO), scenerec-retake (_applyRetakeMesh), scenerec-tick (_frameNow, _tick, _pause),
+              ScenePlay._playBuild/_frame (pratinjau gabungan), MediaEngine, SceneCam, ZoomEngine
+  EVENT     : tidak ada
+  KALAU RUSAK: Tombol Lapis/Lihat tidak muncul / lapis tidak ikut tersimpan / pengulangan lapis salah panjang / pratinjau tidak jalan atau layar tidak balik ke awal
+  ATURAN    : lapis yang menggerakkan layer yang SAMA -> lapis yang paling akhir yang dipakai.
+              Pengulangan lapis: "sampai akhir" = diulang sampai Scene selesai (panjang Scene = lapis tidak berulang yang paling panjang),
+              xN = diulang N kali. Lapis yang lebih pendek menahan pose akhirnya. Sequence tidak ikut diulang.
+              Isi gambar (menggambar) hanya terekam di lapis pertama.
+*/
+Modul.extend(SceneRec, "scenerec-lapis.js", {
+  // ---------- data satu lapis ----------
+  _takeData(rec) {
+    const tracks = Object.keys(rec.tracks || {})
+      .map(id => ({ layerId: id, samples: this._stripFlatO(rec.tracks[id]) }))
+      .filter(t => t.samples.length >= 2);
+    const meshTracks = Object.keys(rec.mTracks || {})
+      .map(k => rec.mTracks[k])
+      .filter(t => t && t.samples && t.samples.length >= 2);
+    return {
+      frames: Math.max(1, this._frameNow(rec) + 1),
+      tracks,
+      meshTracks,
+      seqTouched: !!rec.seqTouched,
+      seqEvents: rec.seqTouched ? rec.seqEvents.slice() : [],
+      camTrack: (rec.camTrack && rec.camTrack.length >= 2) ? rec.camTrack : null,
+      loop: 0                                       // 0 = tidak berulang | "end" = sampai Scene selesai | angka >= 2 = diulang N kali
+    };
+  },
+
+  _takeEmpty(t) {
+    return !(t.tracks.length || t.meshTracks.length || t.seqTouched || t.camTrack);
+  },
+
+  // ---------- pengulangan ----------
+  // Ulang satu jalur (daftar sampel) dari awal lapis sampai frame `target`. Siklus = panjang lapis (L frame).
+  _tileSamples(samples, L, target) {
+    const S = samples.map(s => JSON.parse(JSON.stringify(s)));
+    S.forEach(s => { delete s.h; });
+    const last = S[S.length - 1];
+    if (last && last.f < L - 1) { const hold = JSON.parse(JSON.stringify(last)); hold.f = L - 1; S.push(hold); } // tahan pose akhir sampai ujung siklus
+    const out = [];
+    for (let base = 0; base < target; base += L) {
+      S.forEach(s => {
+        const f = base + s.f;
+        if (f >= target) return;
+        const c = JSON.parse(JSON.stringify(s));
+        c.f = f;
+        out.push(c);
+      });
+    }
+    return out;
+  },
+
+  _loopFrames(t, sceneFrames) {
+    if (t.loop === "end") return sceneFrames;
+    if (typeof t.loop === "number" && t.loop >= 2) return Math.min(sceneFrames, t.frames * t.loop);
+    return 0;
+  },
+
+  // Gabungkan lapis (murni hitungan, tidak mengubah rekaman yang sedang jalan).
+  _mergeTakes(takes, cur) {
+    const all = takes.concat(cur && !this._takeEmpty(cur) ? [cur] : []);
+    let frames = 0;
+    all.forEach(t => {
+      if (t.loop === "end") return;
+      frames = Math.max(frames, (typeof t.loop === "number" && t.loop >= 2) ? t.frames * t.loop : t.frames);
+    });
+    if (!frames) all.forEach(t => { frames = Math.max(frames, t.frames); });
+    frames = Math.max(1, frames);
+
+    const tMap = {}, mMap = {};
+    const tOrder = [], mOrder = [];
+    let seq = [];
+    let cam = null;
+    all.forEach(t => {
+      const lf = this._loopFrames(t, frames);
+      const expand = (samples) => (lf > t.frames ? this._tileSamples(samples, t.frames, lf) : samples);
+      t.tracks.forEach(tr => {
+        if (!(tr.layerId in tMap)) tOrder.push(tr.layerId);
+        tMap[tr.layerId] = { ...tr, samples: expand(tr.samples) };
+      });
+      t.meshTracks.forEach(tr => {
+        const k = [tr.kind, tr.layerId, tr.meshId].join("|");
+        if (!(k in mMap)) mOrder.push(k);
+        mMap[k] = { ...tr, samples: expand(tr.samples) };
+      });
+      if (t.seqTouched) {
+        const ids = {};
+        t.seqEvents.forEach(e => { ids[e.seqId] = true; });
+        seq = seq.filter(e => !ids[e.seqId]).concat(t.seqEvents);
+      }
+      if (t.camTrack) cam = t.camTrack;
+    });
+    seq.sort((a, b) => a.f - b.f);
+    return { frames, tracks: tOrder.map(id => tMap[id]), meshTracks: mOrder.map(k => mMap[k]), seqEvents: seq, cam };
+  },
+
+  // Dipanggil saat Stop / rescue: gabungkan semua lapis + lapis yang sedang jalan.
+  // Tanpa lapis tambahan -> hasilnya sama persis seperti rekam biasa.
+  _collect(rec) {
+    this._pvStop(true);
+    const cur = this._takeData(rec);
+    if (!rec.takes || !rec.takes.length) {
+      return { frames: cur.frames, tracks: cur.tracks, meshTracks: cur.meshTracks, seqEvents: cur.seqEvents };
+    }
+    const m = this._mergeTakes(rec.takes, cur);
+    // Titik loncat (Jeda) semua lapis dikumpulkan, dipakai penghalus gerakan.
+    rec.cuts = (rec.allCuts || []).concat(rec.cuts || []);
+    if (m.cam) rec.camTrack = m.cam;
+    return { frames: m.frames, tracks: m.tracks, meshTracks: m.meshTracks, seqEvents: m.seqEvents };
+  },
+
+  // ---------- lapis baru ----------
+  // Simpan lapis yang sedang jalan (di memori), balikkan layar ke keadaan awal rekam,
+  // jam rekam diulang dari detik 0 dan menunggu tombol Lanjut. fromView=true: tanpa peringatan kalau lapis kosong.
+  _takeNew(fromView) {
+    const rec = this._rec;
+    if (!rec || rec.retake || rec.cd || rec.stopping || rec.stopWait) return false;
+    const project = ProjectStore.getProject();
+    if (!project || project.id !== rec.projectId) return false;
+    this._pvStop(true);
+    if (!rec.paused) this._tick();                 // simpan keadaan terakhir lapis ini
+    const cur = this._takeData(rec);
+    if (this._takeEmpty(cur)) {
+      if (!fromView) alert("Belum ada yang kamu gerakkan di lapis ini. Gerakkan sesuatu dulu, baru tap Lapis baru.");
+      return false;
+    }
+    if (!rec.takes) rec.takes = [];
+    rec.takes.push(cur);
+    rec.allCuts = (rec.allCuts || []).concat(rec.cuts || []);
+    rec.pixOff = true;                             // isi gambar hanya direkam di lapis pertama (jam frame-nya mulai ulang)
+
+    // Jam berhenti di detik 0, audio berhenti: tap Lanjut untuk mulai lapis baru.
+    rec.paused = true;
+    rec.pausedAt = performance.now();
+    rec.t0 = rec.pausedAt;
+    rec.sec = -1;
+    try { if (rec.audio) MediaEngine.pauseAll(); } catch (err) { /* abaikan */ }
+
+    this._takeReset(rec, project);
+    this._takeArm(rec, project);
+    this._render();
+    return true;
+  },
+
+  // Balikkan layar ke keadaan awal rekam: posisi, bentuk Mesh, kamera, Sequence.
+  _takeReset(rec, project) {
+    try {
+      const carry = rec.carry;
+      const ids = new Set(project.layers.map(l => l.id));
+      const poses = {};
+      if (carry && carry.poses) Object.keys(carry.poses).forEach(id => { if (ids.has(id)) poses[id] = { ...carry.poses[id] }; });
+      CanvasEngine.liveTransformOverrides = poses;
+      if (Array.isArray(rec.mOrig) && rec.mOrig.length) this._applyRetakeMesh(project, rec.mOrig);
+      if (carry && Array.isArray(carry.mesh) && carry.mesh.length) this._applyRetakeMesh(project, carry.mesh);
+      if (rec.camCarry && carry && carry.cam) this._applyCarryCam(carry.cam);
+      else if (typeof ZoomEngine !== "undefined") { try { ZoomEngine.resetView(true); } catch (err) { /* abaikan */ } }
+      if (typeof Sequence !== "undefined" && Sequence._play) { try { Sequence._stopPlay(true); } catch (err) { /* abaikan */ } }
+      CanvasEngine.compositeAll();
+    } catch (err) { typeof ErrLog !== "undefined" && ErrLog.note("scenerec.takeReset", err); }
+  },
+
+  // Catat keadaan awal lapis baru (sama seperti _arm, tanpa foto isi gambar).
+  _takeArm(rec, project) {
+    rec.init = {}; rec.last = {}; rec.tracks = {};
+    rec.mInit = {}; rec.mLast = {}; rec.mTracks = {}; rec.mGap = {};
+    rec.seqEvents = []; rec.seqTouched = false; rec.cuts = [];
+    project.layers.forEach(l => {
+      const s = this._pose(l, project);
+      rec.init[l.id] = s;
+      rec.last[l.id] = s;
+    });
+    this._meshSources(project).forEach(src => {
+      const c = this._cloneVerts(src.verts);
+      rec.mInit[src.key] = c;
+      rec.mLast[src.key] = c;
+    });
+    const c0 = this._camNow();
+    rec.camInit = c0; rec.camLast = c0; rec.camTrack = null;
+  },
+
+  // ---------- panel Lapis: atur pengulangan + lihat gabungan ----------
+  _viewOpen() {
+    const rec = this._rec;
+    if (!rec || rec.retake || rec.cd || rec.stopping || rec.stopWait) return;
+    if (this._lpOpen) { this._lpOpen = false; this._pvStop(); this._render(); return; }
+    if (!this._takeNew(true) && !rec.paused) this._pause();   // lapis kosong: cukup jeda
+    if (!rec.takes || !rec.takes.length) {
+      alert("Belum ada lapis yang bisa dilihat. Gerakkan sesuatu dulu.");
+      return;
+    }
+    this._lpOpen = true;
+    this._render();
+  },
+
+  _loopLabel(lp) {
+    if (lp === "end") return "sampai akhir";
+    return (typeof lp === "number" && lp >= 2) ? "×" + lp : "mati";
+  },
+
+  _loopCycle(i) {
+    const rec = this._rec;
+    const t = rec && rec.takes && rec.takes[i];
+    if (!t) return;
+    const seq = [0, "end", 2, 3, 4];
+    const k = seq.indexOf(t.loop);
+    t.loop = seq[(k + 1) % seq.length];
+    this._pvStop(true);
+    this._render();
+  },
+
+  _takeDrop(i) {
+    const rec = this._rec;
+    const t = rec && rec.takes && rec.takes[i];
+    if (!t) return;
+    if (!confirm("Buang Lapis " + (i + 1) + "? Gerakannya tidak ikut disimpan.")) return;
+    this._pvStop(true);
+    rec.takes.splice(i, 1);
+    if (!rec.takes.length) this._lpOpen = false;
+    this._render();
+  },
+
+  _takeSummary(t, project) {
+    const names = [];
+    t.tracks.forEach(tr => { const l = project.layers.find(x => x.id === tr.layerId); names.push(l && l.name ? l.name : "Layer"); });
+    t.meshTracks.forEach(() => names.push("Mesh"));
+    if (!names.length) names.push(t.seqTouched ? "Sequence" : "Kamera");
+    const shown = names.slice(0, 2).join(", ") + (names.length > 2 ? " +" + (names.length - 2) : "");
+    return shown;
+  },
+
+  _pvStart() {
+    const rec = this._rec;
+    const project = ProjectStore.getProject();
+    if (!rec || !rec.paused || rec.cd || !project || !rec.takes || !rec.takes.length) return;
+    if (this._pv) { this._pvStop(); return; }
+    if (typeof ScenePlay === "undefined" || !ScenePlay._playBuild || !ScenePlay._frame) { alert("Pratinjau belum tersedia."); return; }
+    const m = this._mergeTakes(rec.takes, null);
+    const sc = { id: "__lapis_pv__", fps: rec.fps, lengthFrames: m.frames, speed: (rec.rate && Math.abs(rec.rate - 1) > 0.001) ? 1 / rec.rate : 1 };
+    const rc = { tracks: m.tracks, meshTracks: m.meshTracks, seqEvents: m.seqEvents };
+    if (m.cam) rc.cam = m.cam;
+    let p;
+    try {
+      p = ScenePlay._playBuild(sc, rc, project, null);
+      p.dur = Math.max(0.1, p.len / p.fps / p.speed);
+      if (p.cam && typeof ZoomEngine !== "undefined") { try { ZoomEngine.resetView(true); } catch (err) { /* abaikan */ } }
+      p.t0 = performance.now();
+      ScenePlay._frame(p, project, 0);
+      p.lastF = 0;
+    } catch (err) {
+      typeof ErrLog !== "undefined" && ErrLog.note("scenerec.pvStart", err);
+      this._pvStop(true);
+      alert("Pratinjau gagal dijalankan.");
+      return;
+    }
+    // Lapisan transparan: tap di layar menghentikan pratinjau (supaya goresan tidak masuk selagi melihat).
+    const page = document.querySelector(".editor-page");
+    if (page) {
+      const sh = document.createElement("div");
+      sh.id = "scene-lapis-shield";
+      sh.addEventListener("pointerdown", (e) => { e.preventDefault(); this._pvStop(); });
+      page.appendChild(sh);
+    }
+    this._pv = { p, dur: p.dur, raf: 0 };
+    this._pv.raf = requestAnimationFrame(() => this._pvLoop());
+    this._render();
+  },
+
+  _pvLoop() {
+    const pv = this._pv;
+    if (!pv) return;
+    const rec = this._rec;
+    const project = ProjectStore.getProject();
+    if (!rec || !project || project.id !== rec.projectId || !rec.paused) { this._pvStop(); return; }
+    pv.raf = requestAnimationFrame(() => this._pvLoop());
+    const p = pv.p;
+    const el = (performance.now() - p.t0) / 1000;
+    if (el >= pv.dur) { this._pvStop(); return; }
+    try { if (rec.audio && typeof MediaEngine !== "undefined") MediaEngine.syncAtSeconds((rec.aOff || 0) + el, true); } catch (err) { /* abaikan */ }
+    const f = Math.min(p.len - 1, Math.floor(el * p.fps * (p.speed || 1) + 1e-6));
+    if (f === p.lastF) return;
+    p.lastF = f;
+    try { ScenePlay._frame(p, project, f); } catch (err) { typeof ErrLog !== "undefined" && ErrLog.note("scenerec.pvFrame", err); this._pvStop(); }
+  },
+
+  // Hentikan pratinjau dan balikkan layar ke keadaan awal lapis baru. quiet=true: jangan segarkan tombol.
+  _pvStop(quiet) {
+    const pv = this._pv;
+    if (!pv) return;
+    this._pv = null;
+    if (pv.raf) cancelAnimationFrame(pv.raf);
+    const sh = document.getElementById("scene-lapis-shield");
+    if (sh) sh.remove();
+    try { if (typeof MediaEngine !== "undefined") MediaEngine.pauseAll(); } catch (err) { /* abaikan */ }
+    try {
+      const project = ProjectStore.getProject();
+      if (typeof SceneCam !== "undefined" && SceneCam.release) SceneCam.release();
+      CanvasEngine.sceneVis = null;
+      CanvasEngine.scenePix = null;
+      CanvasEngine.meshPreviewCanvases = {};
+      if (project) {
+        MeshEngine.applyFrameToProject(project);
+        MeshTransformEngine.applyFrameToProject(project);
+      }
+      const rec = this._rec;
+      if (rec && project && project.id === rec.projectId) this._takeReset(rec, project);
+      else { CanvasEngine.liveTransformOverrides = {}; CanvasEngine.compositeAll(); }
+    } catch (err) { typeof ErrLog !== "undefined" && ErrLog.note("scenerec.pvStop", err); }
+    if (!quiet) this._render();
+  },
+
+  // ---------- tombol & panel (dipanggil SceneRec._render) ----------
+  _lapisIc(n) {
+    const P = {
+      layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+      eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+      loop: '<path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>',
+      play: '<path d="M8 5l11 7-11 7z"/>',
+      stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',
+      x: '<path d="M6 6l12 12M18 6L6 18"/>'
+    };
+    return '<svg class="sd-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || "") + "</svg>";
+  },
+
+  _renderTakeBtn(rec) {
+    const show = rec && !rec.retake && !rec.cd && this._btn && this._btn.isConnected;
+    if (!show) {
+      if (this._takeBtn) { this._takeBtn.remove(); this._takeBtn = null; }
+      if (this._viewBtn) { this._viewBtn.remove(); this._viewBtn = null; }
+      if (this._lpOpen || this._pv) { this._lpOpen = false; this._pvStop(true); }
+      this._renderLapisPanel(null);
+      return;
+    }
+    if (this._lpOpen && !rec.paused) { this._lpOpen = false; this._pvStop(true); }   // lanjut merekam = panel menutup sendiri
+    if (!this._takeBtn || !this._takeBtn.isConnected) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "scene-take-btn";
+      b.title = "Lapis baru";
+      b.addEventListener("click", () => this._takeNew());
+      (this._discBtn || this._pauseBtn || this._btn).insertAdjacentElement("afterend", b);
+      this._takeBtn = b;
+    }
+    if (!this._viewBtn || !this._viewBtn.isConnected) {
+      const v = document.createElement("button");
+      v.type = "button";
+      v.className = "scene-take-btn scene-view-btn";
+      v.title = "Lihat dan atur lapis";
+      v.addEventListener("click", () => this._viewOpen());
+      this._takeBtn.insertAdjacentElement("afterend", v);
+      this._viewBtn = v;
+    }
+    const n = (rec.takes ? rec.takes.length : 0) + 1;
+    const lbl = this._lapisIc("layers") + "<span>" + n + "</span>";
+    if (this._takeBtn.dataset.l !== lbl) { this._takeBtn.dataset.l = lbl; this._takeBtn.innerHTML = lbl; }
+    this._takeBtn.setAttribute("aria-label", "Mulai lapis baru dari detik 0. Sekarang lapis " + n);
+    const vl = this._lapisIc("eye");
+    if (this._viewBtn.dataset.l !== vl) { this._viewBtn.dataset.l = vl; this._viewBtn.innerHTML = vl; }
+    this._viewBtn.classList.toggle("on", !!this._lpOpen);
+    this._viewBtn.setAttribute("aria-label", "Lihat gabungan lapis dan atur pengulangan");
+    this._renderLapisPanel(rec);
+  },
+
+  _renderLapisPanel(rec) {
+    const page = document.querySelector(".editor-page");
+    let panel = document.getElementById("scene-lapis-panel");
+    if (!rec || !this._lpOpen || !page || !rec.takes || !rec.takes.length) {
+      if (panel) panel.remove();
+      return;
+    }
+    const project = ProjectStore.getProject();
+    if (!project) return;
+    const sig = (this._pv ? "1" : "0") + "|" + rec.takes.map(t => [t.tracks.length, t.meshTracks.length, t.frames, t.loop].join(":")).join(",");
+    if (panel && panel.getAttribute("data-sig") === sig) return;
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "scene-lapis-panel";
+      page.appendChild(panel);
+    }
+    panel.setAttribute("data-sig", sig);
+    panel.textContent = "";
+    const head = this._el("div", "slp-head");
+    head.appendChild(this._el("span", "slp-title", "Lapis (" + rec.takes.length + ")"));
+    const x = this._el("button", "slp-x");
+    x.type = "button";
+    x.innerHTML = this._lapisIc("x");
+    x.setAttribute("aria-label", "Tutup panel lapis");
+    x.addEventListener("click", () => { this._lpOpen = false; this._pvStop(true); this._render(); });
+    head.appendChild(x);
+    panel.appendChild(head);
+    panel.appendChild(this._el("div", "slp-hint", "Atur pengulangan tiap lapis, lalu lihat gabungannya sebelum Stop. Tap ▶ di samping Stop untuk lanjut merekam lapis berikutnya."));
+    const list = this._el("div", "slp-list");
+    const rate = rec.rate || 1;
+    rec.takes.forEach((t, i) => {
+      const row = this._el("div", "slp-row");
+      const info = this._el("div", "slp-info");
+      info.appendChild(this._el("div", "slp-name", "Lapis " + (i + 1) + " · " + this._takeSummary(t, project)));
+      info.appendChild(this._el("div", "slp-meta", (Math.round(t.frames / (rec.fps || 12) * rate * 10) / 10) + " dtk"));
+      row.appendChild(info);
+      const lb = this._el("button", "slp-loop" + (t.loop ? " on" : ""));
+      lb.type = "button";
+      lb.innerHTML = this._lapisIc("loop") + "<span>" + this._loopLabel(t.loop) + "</span>";
+      lb.setAttribute("aria-label", "Ulangi lapis " + (i + 1) + ": " + this._loopLabel(t.loop) + ". Ketuk untuk ganti");
+      lb.addEventListener("click", () => this._loopCycle(i));
+      row.appendChild(lb);
+      const del = this._el("button", "slp-del");
+      del.type = "button";
+      del.innerHTML = this._lapisIc("x");
+      del.setAttribute("aria-label", "Buang lapis " + (i + 1));
+      del.addEventListener("click", () => this._takeDrop(i));
+      row.appendChild(del);
+      list.appendChild(row);
+    });
+    panel.appendChild(list);
+    const pv = this._el("button", "slp-view" + (this._pv ? " on" : ""));
+    pv.type = "button";
+    pv.innerHTML = this._lapisIc(this._pv ? "stop" : "play") + "<span>" + (this._pv ? "Berhenti lihat" : "Lihat gabungan") + "</span>";
+    pv.addEventListener("click", () => this._pvStart());
+    panel.appendChild(pv);
+  }
+}, "SceneRec");
+
+/* ======================================================================
+   FILE ASAL: scenerec-pending.js   (191 baris)   [90/523]
+   ====================================================================== */
+/*
+  scenerec-pending.js
+  TUGAS     : hasil rekaman setelah Stop TIDAK langsung masuk Scene: ditahan dulu, bisa dilihat (Lihat), lalu Simpan atau Buang
+  BAGIAN DARI: SceneRec
+  DIPANGGIL OLEH: scenerec-stop.js (_stopNow -> _pendOffer), scenerec-count.js (_begin: cek _pend), scenerec-init.js (close -> _pendFlush)
+  MEMANGGIL : ScenePlay._playBuild/_frame, ScenePix.refsAt/ready/warm, SceneCam.release, MediaEngine, SceneLine._dur, scenerec-data (_save, _list)
+  EVENT     : tidak ada
+  KALAU RUSAK: Setelah Stop kartu Simpan/Buang tidak muncul / Scene tidak tersimpan / Lihat tidak memutar / layar tidak kembali normal setelah Lihat
+  CATATAN   : kalau editor ditutup atau pindah project selagi kartu masih ada, rekaman DISIMPAN otomatis (bukan hilang).
+*/
+Modul.extend(SceneRec, "scenerec-pending.js", {
+  // Dipanggil _stopNow: Scene baru ditahan di sini (belum ada di project.scenes).
+  _pendOffer(scene) {
+    const project = ProjectStore.getProject();
+    this._pend = { scene, project, pid: project ? project.id : "" };
+    this._open = false;
+    this._render();
+    this._pendRender();
+  },
+
+  _pendSecs(scene) {
+    const fps = scene.fps > 0 ? scene.fps : 12;
+    const sp = scene.speed > 0 ? scene.speed : 1;
+    return Math.round((Number(scene.lengthFrames) || 1) / fps / sp * 10) / 10;
+  },
+
+  _pendRender() {
+    const pd = this._pend;
+    let card = document.getElementById("scene-pend");
+    if (!pd) { if (card) card.remove(); return; }
+    const page = document.querySelector(".editor-page");
+    if (!page) return;
+    if (!card) {
+      card = document.createElement("div");
+      card.id = "scene-pend";
+      page.appendChild(card);
+    }
+    card.textContent = "";
+    card.appendChild(this._el("div", "spd-title", "Rekaman siap · " + this._pendSecs(pd.scene) + " dtk"));
+    card.appendChild(this._el("div", "spd-hint", "Belum disimpan ke Scene. Lihat dulu, lalu Simpan atau Buang."));
+    const row = this._el("div", "spd-row");
+    const mk = (cls, txt, fn) => {
+      const b = this._el("button", "spd-btn " + cls, txt);
+      b.type = "button";
+      b.addEventListener("click", fn);
+      row.appendChild(b);
+      return b;
+    };
+    mk("spd-view" + (this._pendPv ? " on" : ""), this._pendPv ? "■ Berhenti" : "▶ Lihat", () => this._pendPlay());
+    mk("spd-save", "Simpan", () => this._pendSave());
+    mk("spd-drop", "Buang", () => this._pendDrop());
+    card.appendChild(row);
+  },
+
+  // ---- Lihat (pratinjau) ----
+  _pendPlay() {
+    const pd = this._pend;
+    const project = ProjectStore.getProject();
+    if (!pd || !project || project.id !== pd.pid) return;
+    if (this._pendPv) { this._pendStopPv(); return; }
+    if (this._pendWarming) return;
+    if (typeof ScenePlay === "undefined" || !ScenePlay._playBuild || !ScenePlay._frame) { alert("Pratinjau belum tersedia."); return; }
+    const sc = pd.scene;
+    const rc = sc.recording || {};
+    // Foto isi gambar Scene harus selesai dibaca dulu.
+    if (typeof ScenePix !== "undefined") {
+      const need = ScenePix.refsAt(rc.pix, rc.pixPool, 0).filter(r => !ScenePix.ready(r));
+      if (need.length) {
+        this._pendWarming = true;
+        ScenePix.warm(need).then(() => { this._pendWarming = false; if (this._pend === pd) this._pendPlay(); }, () => { this._pendWarming = false; });
+        return;
+      }
+    }
+    if (typeof Sequence !== "undefined") { try { Sequence._stopPlay(true); } catch (err) { /* abaikan */ } }
+    let p;
+    try {
+      p = ScenePlay._playBuild(sc, rc, project, null);
+      p.dur = Math.max(0.1, p.len / p.fps / p.speed);
+      let off = 0;
+      (project.scenes || []).forEach(s => { if (s && typeof SceneLine !== "undefined" && SceneLine._dur) off += SceneLine._dur(s); });
+      p.off = off;
+      if (p.cam && typeof ZoomEngine !== "undefined") { try { ZoomEngine.resetView(true); } catch (err) { /* abaikan */ } }
+      p.t0 = performance.now();
+      ScenePlay._frame(p, project, 0);
+      p.lastF = 0;
+    } catch (err) {
+      typeof ErrLog !== "undefined" && ErrLog.note("scenerec.pendPlay", err);
+      this._pendStopPv();
+      alert("Pratinjau gagal dijalankan.");
+      return;
+    }
+    const page = document.querySelector(".editor-page");
+    if (page) {
+      const sh = document.createElement("div");
+      sh.id = "scene-pend-shield";
+      sh.addEventListener("pointerdown", (e) => { e.preventDefault(); this._pendStopPv(); });
+      page.appendChild(sh);
+    }
+    this._pendPv = { p, raf: 0 };
+    this._pendPv.raf = requestAnimationFrame(() => this._pendLoop());
+    this._pendRender();
+  },
+
+  _pendLoop() {
+    const pv = this._pendPv;
+    if (!pv) return;
+    const project = ProjectStore.getProject();
+    if (!this._pend || !project || project.id !== this._pend.pid) { this._pendStopPv(); return; }
+    pv.raf = requestAnimationFrame(() => this._pendLoop());
+    const p = pv.p;
+    const el = (performance.now() - p.t0) / 1000;
+    if (el >= p.dur) { this._pendStopPv(); return; }
+    try { if (typeof MediaEngine !== "undefined") MediaEngine.syncAtSeconds((p.off || 0) + el, true); } catch (err) { /* abaikan */ }
+    const f = Math.min(p.len - 1, Math.floor(el * p.fps * (p.speed || 1) + 1e-6));
+    if (f === p.lastF) return;
+    p.lastF = f;
+    try { ScenePlay._frame(p, project, f); } catch (err) { typeof ErrLog !== "undefined" && ErrLog.note("scenerec.pendFrame", err); this._pendStopPv(); }
+  },
+
+  // Hentikan pratinjau dan balikkan canvas ke keadaan normal (jalur yang sama dengan ScenePlay.stop).
+  _pendStopPv() {
+    const pv = this._pendPv;
+    this._pendPv = null;
+    if (pv && pv.raf) cancelAnimationFrame(pv.raf);
+    const sh = document.getElementById("scene-pend-shield");
+    if (sh) sh.remove();
+    if (!pv) return;
+    try { if (typeof MediaEngine !== "undefined") MediaEngine.pauseAll(); } catch (err) { /* abaikan */ }
+    try { if (typeof Sequence !== "undefined") Sequence._stopPlay(true); } catch (err) { /* abaikan */ }
+    try {
+      const project = ProjectStore.getProject();
+      if (typeof SeqWarp !== "undefined" && SeqWarp.clearReplay) SeqWarp.clearReplay();
+      if (typeof SceneCam !== "undefined" && SceneCam.release) SceneCam.release();
+      CanvasEngine.liveTransformOverrides = {};
+      CanvasEngine.sceneVis = null;
+      CanvasEngine.meshPreviewCanvases = {};
+      if (project) {
+        MeshEngine.applyFrameToProject(project);
+        MeshTransformEngine.applyFrameToProject(project);
+      }
+      CanvasEngine.scenePix = null;
+      CanvasEngine.compositeAll();
+    } catch (err) { typeof ErrLog !== "undefined" && ErrLog.note("scenerec.pendRestore", err); }
+    this._pendRender();
+  },
+
+  // ---- Simpan / Buang ----
+  _pendSave() {
+    const pd = this._pend;
+    if (!pd) return;
+    this._pendStopPv();
+    const project = ProjectStore.getProject();
+    if (!project || project.id !== pd.pid) { this._pendFlush(); return; }
+    this._pend = null;
+    this._pendRender();
+    this._save([...this._list(), pd.scene]);
+    this._open = false;
+    this._render();
+  },
+
+  _pendDrop() {
+    const pd = this._pend;
+    if (!pd) return;
+    if (!confirm("Buang rekaman ini? Hasilnya tidak disimpan.")) return;
+    this._pendStopPv();
+    this._pend = null;
+    this._pendRender();
+    this._render();
+  },
+
+  // Editor ditutup / pindah project selagi kartu masih ada: simpan ke project asalnya (jangan hilang diam-diam).
+  _pendFlush() {
+    const pd = this._pend;
+    if (!pd) return;
+    this._pendStopPv();
+    this._pend = null;
+    const card = document.getElementById("scene-pend");
+    if (card) card.remove();
+    const p = pd.project;
+    if (!p) return;
+    try {
+      const list = Array.isArray(p.scenes) ? p.scenes : [];
+      const next = [...list, pd.scene];
+      if (typeof SceneLine !== "undefined" && SceneLine._track) SceneLine._track(p, list, next);
+      p.scenes = next;
+      p.updatedAt = Date.now();
+      if (ProjectStore.getProject() === p) this._mirror = next;
+      if (typeof saveProjectToDB === "function") Promise.resolve(saveProjectToDB(p)).catch(e => { typeof ErrLog !== "undefined" && ErrLog.note("scenerec.pendSaveDB", e); });
+    } catch (err) { typeof ErrLog !== "undefined" && ErrLog.note("scenerec.pendFlush", err); }
+  }
+}, "SceneRec");
+
+/* ======================================================================
+   FILE ASAL: scenetype.js   (36 baris)   [91/523]
+   ====================================================================== */
+/*
+  scenetype.js
+  TUGAS     : membedakan 2 TIPE Mode Scene: Tipe 1 (rekam realtime, cara lama) dan Tipe 2 (Gerak: Susun, Stik, dst); baca/simpan pilihan untuk project baru dan tipe sebuah project
+  BAGIAN DARI: mandiri (objek SceneType)
+  DIPANGGIL OLEH: galeri-dialog-new.js (getNew), galeri-dialog-settings.js (getNew/setNew), scenesusun*.js (isTwo)
+  MEMANGGIL : ProjectStore (getProject), localStorage animasi2d:newSceneType
+  EVENT     : tidak ada
+  KALAU RUSAK: Tombol Gerak/Susun/Stik tidak muncul di project Tipe 2 (cek project.sceneType === "2" dan scenetype.js ada di index.html & sw.js) atau muncul di Tipe 1
+*/
+/*
+  Aturan: project.sceneType === "2" -> Tipe 2. Selain itu (field tidak ada = project lama, atau "1") -> Tipe 1.
+  Tipe 1 = persis cara lama: semua fitur baru Tipe 2 DIMATIKAN (tidak membuat tombol, tidak menjalankan apa pun saat rekam).
+  Rekam Berlapis (Lapis) dan kartu pratinjau setelah Stop tetap ada di KEDUA tipe.
+  Tipe dipilih saat membuat project baru (Pengaturan Galeri -> Tipe Scene) dan tidak berubah setelahnya.
+*/
+const SceneType = {
+  key: "animasi2d:newSceneType",
+
+  getNew() {
+    try { return localStorage.getItem(this.key) === "2" ? "2" : "1"; } catch (err) { return "1"; }
+  },
+
+  setNew(v) {
+    try { localStorage.setItem(this.key, v === "2" ? "2" : "1"); } catch (err) { /* abaikan */ }
+  },
+
+  getForProject(project) {
+    return project && project.sceneType === "2" ? "2" : "1";
+  },
+
+  // Project yang sedang dibuka: Mode Scene Tipe 2?
+  isTwo() {
+    const p = (typeof ProjectStore !== "undefined") ? ProjectStore.getProject() : null;
+    return !!p && this.getForProject(p) === "2";
+  }
+};
+
+/* ======================================================================
+   FILE ASAL: scenesusun.js   (70 baris)   [92/523]
+   ====================================================================== */
+/*
+  scenesusun.js
+  TUGAS     : cangkang SceneSusun (Susun Gerakan pose per pose): data & hitungan dasar. Tugas menempel di scenesusun-*.js
+  BAGIAN DARI: SceneSusun
+  DIPANGGIL OLEH: scenerec-render.js (SceneSusun.renderBtn), scenerec-count.js (SceneSusun.busy/shutdown), scenerec-init.js (SceneSusun.destroy)
+  MEMANGGIL : tidak ada (tugas ada di scenesusun-play.js dan scenesusun-ui.js)
+  EVENT     : tidak ada
+  KALAU RUSAK: lihat scenesusun-ui.js (tombol, panel, ambil pose) atau scenesusun-play.js (waktu, Play, Buat Scene)
+*/
+/*
+  SUSUN GERAKAN (Mode Scene): bikin gerakan TIDAK realtime.
+  - Satu "Gerakan" = daftar POSE. Pose 0 = keadaan awal. Tiap kali kamu menggeser layer (tool Gerak) lalu
+    ANGKAT JARI, posisi itu disimpan jadi 1 pose baru.
+  - Jarak waktu antar pose TETAP (BASE_STEP / Cepat). Jadi geseran kecil terlihat pelan, geseran besar terlihat cepat.
+  - Ulang: gerakan diputar berulang selama "Lama" detik (digeser pakai slider, bukan diketik).
+  - Gerakan disimpan di MEMORI (per project), hilang kalau editor ditutup. Langkah berikutnya: jalan sendiri saat Rekam.
+  - Buat Scene: semua gerakan digabung jadi satu Scene (lewat kartu Lihat / Simpan / Buang).
+*/
+const SceneSusun = {
+  BASE_STEP: 0.2,     // detik antar pose pada kecepatan 1x
+  _byPid: {},         // { idProject: [gerakan] }
+  _open: false,       // panel daftar terbuka
+  _cap: null,         // sesi ambil pose: { m, cur }
+  _pl: null,          // sesi Play: { c, t0, raf }
+  _btn: null,
+  _onUp: null,
+  _n: 0
+};
+Modul.extend(SceneSusun, "scenesusun-data.js", {
+  // Fitur Susun/Gerak/Stik hanya hidup di Mode Scene TIPE 2 (scenetype.js). Tipe 1 = cara lama persis.
+  // DIMATIKAN: Tipe 2 sekarang memakai Recorde (scenerecorde*.js). Susun/Gerak/Stik lama tidak dipakai lagi.
+  _on() { return false; },
+
+  list() {
+    const p = (typeof ProjectStore !== "undefined") ? ProjectStore.getProject() : null;
+    if (!p) return [];
+    return this._byPid[p.id] || (this._byPid[p.id] = []);
+  },
+
+  // Gerakan baru: simpan posisi awal SEMUA layer sebagai pose 0 (base).
+  _newMotion() {
+    const project = ProjectStore.getProject();
+    const base = {};
+    (project.layers || []).forEach(l => {
+      if (!l || !l.id || l.seqEdit) return;
+      const s = SceneRec._pose(l, project);
+      base[l.id] = { x: Math.round(s.x * 100) / 100, y: Math.round(s.y * 100) / 100 };
+    });
+    this._n++;
+    const m = { id: "m" + Date.now().toString(36) + this._n, name: "Gerakan " + (this.list().length + 1), base, poses: [{}], speed: 1, loop: { on: false, lama: 6 } };
+    this.list().push(m);
+    return m;
+  },
+
+  step(m) { return this.BASE_STEP / Math.max(0.1, Number(m.speed) || 1); },
+
+  // Layer yang bergerak di gerakan ini.
+  _ids(m) {
+    const ids = [];
+    m.poses.forEach(p => Object.keys(p).forEach(id => { if (m.base[id] && ids.indexOf(id) < 0) ids.push(id); }));
+    return ids;
+  },
+
+  _layerNames(m) {
+    const project = ProjectStore.getProject();
+    const names = this._ids(m).map(id => { const l = project.layers.find(x => x.id === id); return l && l.name ? l.name : "Layer"; });
+    if (!names.length) return "belum ada pose";
+    return names.slice(0, 2).join(", ") + (names.length > 2 ? " +" + (names.length - 2) : "");
+  }
+}, "SceneSusun");
+
+/* ======================================================================
+   FILE ASAL: scenesusun-play.js   (135 baris)   [93/523]
+   ====================================================================== */
+/*
+  scenesusun-play.js
+  TUGAS     : ubah pose jadi gerakan berwaktu: sampel per layer, Ulang (loop), Play satu gerakan, Buat Scene dari semua gerakan
+  BAGIAN DARI: SceneSusun
+  DIPANGGIL OLEH: scenesusun-ui.js (tombol Play, Buat Scene)
+  MEMANGGIL : SceneRec._tileSamples/_visSnap/_nextName/_pendOffer/_save/_list, ScenePix.start/finish, CanvasEngine.liveTransformOverrides
+  EVENT     : tidak ada
+  KALAU RUSAK: Play tidak jalan / Ulang salah panjang / Scene hasil tidak sama dengan yang dilihat saat Play
+*/
+Modul.extend(SceneSusun, "scenesusun-play.js", {
+  // Gerakan -> { tracks: [{ layerId, samples }], total (frame) }. Null kalau pose kurang dari 2.
+  _build(m, fps, opt) {
+    const n = m.poses.length;
+    const ids = this._ids(m);
+    if (n < 2 || !ids.length) return null;
+    const step = this.step(m);
+    const frames = [];
+    let prev = -1;
+    for (let k = 0; k < n; k++) {
+      let f = Math.round(k * step * fps);
+      if (f <= prev) f = prev + 1;
+      frames.push(f);
+      prev = f;
+    }
+    const L = frames[n - 1] + 1;
+    const on = !!(m.loop && m.loop.on);
+    const extra = (opt && opt.extra) || 0;               // dipakai saat Lanjut dari Jeda: Lama dihitung dari titik sekarang
+    const settle = !!(opt && opt.settle) && !on;         // Ulang dimatikan: selesaikan siklus lalu berhenti di pose awal
+    const target = on ? Math.max(L, Math.round((Number(m.loop.lama) || 1) * fps) + extra) : L;
+    const tracks = ids.map(id => {
+      const cyc = frames.map((f, k) => {
+        const v = (m.poses[k] && m.poses[k][id]) || m.base[id];
+        return { f, x: v.x, y: v.y };
+      });
+      const b = m.base[id];
+      let samples = target > L ? SceneRec._tileSamples(cyc, L, target) : cyc;
+      if (settle) samples = cyc.concat([{ f: L, x: b.x, y: b.y }]);
+      return { layerId: id, samples };
+    });
+    return { tracks, total: target + (settle ? 1 : 0), L, step };
+  },
+
+  _valAt(samples, f) {
+    const n = samples.length;
+    if (f <= samples[0].f) return samples[0];
+    if (f >= samples[n - 1].f) return samples[n - 1];
+    let i = 0;
+    while (i < n - 2 && samples[i + 1].f <= f) i++;
+    const a = samples[i], b = samples[i + 1];
+    const t = b.f > a.f ? (f - a.f) / (b.f - a.f) : 0;
+    return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+  },
+
+  // ---- Play satu gerakan ----
+  play(m) {
+    if (this._pl) { this.stopPlay(); return; }
+    const project = ProjectStore.getProject();
+    if (!project) return;
+    const fps = project.fps > 0 ? project.fps : 12;
+    const c = this._build(m, fps);
+    if (!c) { alert("Gerakan ini belum punya pose. Tap Susun, geser layer, lalu angkat jari."); return; }
+    if (typeof ScenePlay !== "undefined" && ScenePlay.stop) ScenePlay.stop(true);
+    const page = document.querySelector(".editor-page");
+    if (page) {
+      const sh = document.createElement("div");
+      sh.id = "scene-susun-shield";
+      sh.addEventListener("pointerdown", (e) => { e.preventDefault(); this.stopPlay(); });
+      page.appendChild(sh);
+    }
+    this._pl = { c, fps, t0: performance.now(), raf: 0, id: m.id };
+    this._pl.raf = requestAnimationFrame(() => this._plLoop());
+    this._renderPanel(true);
+  },
+
+  _plLoop() {
+    const pl = this._pl;
+    if (!pl) return;
+    const project = ProjectStore.getProject();
+    if (!project || !document.getElementById("scene-susun-shield")) { this.stopPlay(); return; }
+    pl.raf = requestAnimationFrame(() => this._plLoop());
+    const f = (performance.now() - pl.t0) / 1000 * pl.fps;
+    if (f >= pl.c.total) { this.stopPlay(); return; }
+    const ov = {};
+    pl.c.tracks.forEach(tr => {
+      const v = this._valAt(tr.samples, f);
+      ov[tr.layerId] = { x: v.x, y: v.y };
+    });
+    CanvasEngine.liveTransformOverrides = ov;
+    CanvasEngine.compositeAll();
+  },
+
+  stopPlay() {
+    const pl = this._pl;
+    this._pl = null;
+    if (pl && pl.raf) cancelAnimationFrame(pl.raf);
+    const sh = document.getElementById("scene-susun-shield");
+    if (sh) sh.remove();
+    if (!pl) return;
+    try { CanvasEngine.liveTransformOverrides = {}; CanvasEngine.compositeAll(); } catch (err) { /* abaikan */ }
+    this._renderPanel(true);
+  },
+
+  // ---- Buat Scene dari semua gerakan (jalan bareng, tiap gerakan dengan Ulang & Cepat-nya) ----
+  buildScene() {
+    const project = ProjectStore.getProject();
+    if (!project) return;
+    const fps = project.fps > 0 ? project.fps : 12;
+    let total = 1;
+    const tMap = {}, order = [];
+    this.list().forEach(m => {
+      const c = this._build(m, fps);
+      if (!c) return;
+      total = Math.max(total, c.total);
+      c.tracks.forEach(tr => { if (!(tr.layerId in tMap)) order.push(tr.layerId); tMap[tr.layerId] = tr; });   // layer sama di 2 gerakan: yang paling bawah dipakai
+    });
+    if (!order.length) { alert("Belum ada gerakan yang punya pose. Buat gerakan dulu."); return; }
+    const rcd = { tracks: order.map(id => ({ layerId: id, samples: tMap[id].samples })), meshTracks: [], seqEvents: [] };
+    const vis = SceneRec._visSnap(project);
+    if (vis) rcd.vis = vis;
+    try {
+      if (typeof ScenePix !== "undefined") {
+        const r = { fps };
+        ScenePix.start(r, project);
+        const px = ScenePix.finish(r);
+        if (px) { rcd.pix = px.pix; rcd.pixPool = px.pool; }
+      }
+    } catch (err) { /* tanpa foto isi gambar: Scene memakai gambar layer sekarang */ }
+    const scene = { id: crypto.randomUUID(), name: SceneRec._nextName(SceneRec._list()), fps, lengthFrames: total, createdAt: Date.now(), recording: rcd };
+    this.stopPlay();
+    this._open = false;
+    this._renderPanel(true);
+    if (typeof SceneRec._pendOffer === "function") SceneRec._pendOffer(scene);
+    else { SceneRec._save([...SceneRec._list(), scene]); SceneRec._render(); }
+  }
+}, "SceneSusun");
+
+/* ======================================================================
+   FILE ASAL: scenesusun-ui.js   (295 baris)   [94/523]
+   ====================================================================== */
+/*
+  scenesusun-ui.js
+  TUGAS     : tombol Susun di laci, panel daftar gerakan (Cepat, Ulang, Lama), dan ambil pose (jari diangkat = 1 pose)
+  BAGIAN DARI: SceneSusun
+  DIPANGGIL OLEH: scenerec-render.js (renderBtn), scenerec-count.js (busy/shutdown), scenerec-init.js (destroy)
+  MEMANGGIL : scenestik-ui (renderBtn, destroy), SceneRec._btn/_rec/_cd/_miniPut/_el, CanvasEngine.liveTransformOverrides/activeTool, EventBus (tool:changed), scenesusun-play (play, buildScene)
+  EVENT     : tool:changed (diemit: pindah ke tool Gerak), pointerup (document, saat ambil pose)
+  KALAU RUSAK: Tombol Susun hilang / pose tidak tersimpan saat jari diangkat / slider tidak mengubah gerakan / panel tidak menutup saat Rekam
+*/
+Modul.extend(SceneSusun, "scenesusun-ui.js", {
+  _ic(n) {
+    const P = {
+      susun: '<circle cx="5" cy="17" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="19" cy="15" r="2"/><path d="M6.6 15.8l4-5M13.8 10l3.8 4"/>',
+      play: '<path d="M8 5l11 7-11 7z"/>',
+      stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',
+      x: '<path d="M6 6l12 12M18 6L6 18"/>',
+      undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'
+    };
+    return '<svg class="sd-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || "") + "</svg>";
+  },
+
+  busy() { return !!(this._open || this._cap || this._pl); },
+
+  // Tutup semua (dipanggil saat Rekam dimulai atau editor ditutup).
+  shutdown() {
+    this.stopPlay();
+    if (this._cap) this._endCap(true);
+    this._open = false;
+    this._renderPanel(true);
+  },
+
+  destroy() {
+    if (typeof SceneStik !== "undefined") SceneStik.destroy();
+    this.shutdown();
+    if (this._btn) { this._btn.remove(); this._btn = null; }
+    this._rb = null;
+    document.querySelectorAll("#scene-susun, #scene-susun-bar, #scene-susun-shield, .scene-susun-btn, .scene-gerak-btn").forEach(e => e.remove());
+  },
+
+  // Dipanggil SceneRec._render().
+  renderBtn(rec) {
+    if (typeof SceneRecorde !== "undefined") SceneRecorde.renderBtn(rec);   // tombol Recorde Tipe 2 (scenerecorde-ui.js)
+    if (!this._on()) {      // Mode Scene Tipe 1 (atau bukan Scene): semua alat Gerak mati & bersih
+      if (this._btn || this._rb || this._pz || this._open || this._cap || this._pl || (typeof SceneStik !== "undefined" && (SceneStik._btn || SceneStik._open || SceneStik._draw))) this.destroy();
+      return;
+    }
+    this._renderSusunBtn(rec);
+    // Tombol Susun/Stik di baris laci DIHAPUS (bikin baris penuh & tumpang tindih). Alat Gerak hanya muncul saat Rekam (tombol Gerak di bar rekam).
+    if (typeof SceneStik !== "undefined" && rec) SceneStik.renderBtn(rec);
+  },
+
+  // Tombol "Gerak" di bar rekam (sebaris Stop / Jeda / Buang). Dipakai selagi merekam.
+  _renderRecBtn(rec) {
+    const show = !!(rec && !rec.retake && !rec.cd && SceneRec._btn && SceneRec._btn.isConnected);
+    if (!show) { if (this._rb) { this._rb.remove(); this._rb = null; } return; }
+    if (!this._rb || !this._rb.isConnected) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "scene-gerak-btn";
+      b.innerHTML = this._ic("susun");
+      b.title = "Gerak";
+      b.setAttribute("aria-label", "Atur gerakan (rekaman dijeda dulu)");
+      b.addEventListener("click", () => this.openInRec());
+      (SceneRec._discBtn || SceneRec._pauseBtn || SceneRec._btn).insertAdjacentElement("afterend", b);
+      this._rb = b;
+    }
+    this._rb.disabled = !!rec.hold;
+    this._rb.style.opacity = rec.hold ? "0.45" : "";
+    this._rb.classList.toggle("on", !!(rec.paused && (this._pz || this._cap || (typeof SceneStik !== "undefined" && (SceneStik._open || SceneStik._draw)))));
+  },
+
+  // Ketuk "Gerak" saat merekam: rekaman dijeda otomatis (jam berhenti, perubahan di sini TIDAK terekam), panel gerakan terbuka.
+  openInRec() {
+    const rec = SceneRec._rec;
+    if (!rec || rec.retake || rec.cd || rec.hold) return;
+    if (!rec.paused) SceneRec._pause();
+    this._pzHide = null;
+    SceneRec._render();
+  },
+
+  _renderSusunBtn(rec) {
+    this._renderRecBtn(rec);
+    if (this.pausePanel(rec)) { if (this._btn) { this._btn.remove(); this._btn = null; } return; }   // saat Jeda: panel gerakan (scenesusun-rec.js)
+    const ok = !rec && !SceneRec._cd && SceneRec._btn && SceneRec._btn.isConnected;
+    if (!ok || !rec) {      // di luar Rekam: tidak ada tombol Susun di laci
+      if (this._btn) { this._btn.remove(); this._btn = null; }
+      if (this.busy() && !(rec && rec.paused)) this.shutdown();
+      if (typeof SceneStik !== "undefined" && SceneStik._btn) { SceneStik._btn.remove(); SceneStik._btn = null; }
+      return;
+    }
+    if (!this._btn || !this._btn.isConnected) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "scene-susun-btn";
+      b.innerHTML = this._ic("susun");
+      b.title = "Susun gerakan";
+      b.setAttribute("aria-label", "Susun gerakan pose per pose");
+      b.addEventListener("click", () => this.toggle());
+      SceneRec._miniPut(b, SceneRec._btn);
+      this._btn = b;
+    }
+    this._btn.classList.toggle("on", !!(this._open || this._cap));
+    const nAct = this.activeCount();
+    if (this._btn.dataset.n !== String(nAct)) { this._btn.dataset.n = String(nAct); this._btn.title = nAct ? "Susun gerakan (" + nAct + " ikut jalan saat Rekam)" : "Susun gerakan"; }
+    this._renderPanel(false);
+  },
+
+  toggle() {
+    if (this._cap) return;
+    this.stopPlay();
+    this._open = !this._open;
+    this._renderPanel(true);
+  },
+
+  // ---------- panel daftar gerakan ----------
+  _renderPanel(force) {
+    const page = document.querySelector(".editor-page");
+    let panel = document.getElementById("scene-susun");
+    if (!this._open || this._cap || !page) {
+      if (panel) panel.remove();
+      this._renderBar();
+      return;
+    }
+    const list = this.list();
+    const sig = (this._pl ? "1" : "0") + "|" + list.map(m => [m.id, m.name, m.poses.length, m.loop.on ? 1 : 0].join(":")).join(",");
+    if (panel && !force && panel.getAttribute("data-sig") === sig) return;
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "scene-susun";
+      page.appendChild(panel);
+    }
+    panel.setAttribute("data-sig", sig);
+    panel.textContent = "";
+    const E = (t, c, x) => SceneRec._el(t, c, x);
+    const head = E("div", "su-head");
+    head.appendChild(E("span", "su-title", "Susun gerakan"));
+    const cl = E("button", "su-x"); cl.type = "button"; cl.innerHTML = this._ic("x"); cl.setAttribute("aria-label", "Tutup");
+    cl.addEventListener("click", () => this.toggle());
+    head.appendChild(cl);
+    panel.appendChild(head);
+    if (!list.length) panel.appendChild(E("div", "su-hint", "Tap + Gerakan baru, geser layer pakai tool Gerak, angkat jari = 1 pose. Geser kecil-kecil = gerakan pelan."));
+    const box = E("div", "su-list");
+    list.forEach(m => box.appendChild(this._card(m, E)));
+    panel.appendChild(box);
+    const foot = E("div", "su-foot");
+    const nb = E("button", "su-btn", "+ Gerakan baru"); nb.type = "button";
+    nb.addEventListener("click", () => this._startCap(this._newMotion()));
+    const sb = E("button", "su-btn su-main", "Buat Scene"); sb.type = "button";
+    sb.addEventListener("click", () => this.buildScene());
+    foot.appendChild(nb); foot.appendChild(sb);
+    panel.appendChild(foot);
+  },
+
+  _card(m, E) {
+    const card = E("div", "su-card");
+    const top = E("div", "su-top");
+    const info = E("div", "su-info");
+    info.appendChild(E("div", "su-name", m.name + " · " + (m.poses.length - 1) + " pose"));
+    info.appendChild(E("div", "su-meta", this._layerNames(m)));
+    top.appendChild(info);
+    const playing = this._pl && this._pl.id === m.id;
+    const pb = E("button", "su-ib" + (playing ? " on" : "")); pb.type = "button";
+    pb.innerHTML = this._ic(playing ? "stop" : "play"); pb.setAttribute("aria-label", playing ? "Berhenti" : "Putar gerakan");
+    pb.addEventListener("click", () => this.play(m));
+    top.appendChild(pb);
+    const eb = E("button", "su-btn su-sm", "Susun"); eb.type = "button";
+    eb.addEventListener("click", () => this._startCap(m));
+    top.appendChild(eb);
+    const db = E("button", "su-ib"); db.type = "button"; db.innerHTML = this._ic("x"); db.setAttribute("aria-label", "Hapus " + m.name);
+    db.addEventListener("click", () => {
+      if (!confirm("Hapus " + m.name + "?")) return;
+      this.stopPlay();
+      const l = this.list(); l.splice(l.indexOf(m), 1);
+      this._renderPanel(true);
+    });
+    top.appendChild(db);
+    card.appendChild(top);
+    card.appendChild(this._slider(E, "Cepat", 0.25, 3, 0.05, m.speed, v => v.toFixed(2).replace(/0$/, "") + "×", v => { m.speed = v; }));
+    const lp = E("div", "su-line");
+    const tg = E("button", "su-toggle" + (m.loop.on ? " on" : ""), m.loop.on ? "Ulang: ON" : "Ulang: OFF"); tg.type = "button";
+    tg.addEventListener("click", () => { m.loop.on = !m.loop.on; this._renderPanel(true); });
+    lp.appendChild(tg);
+    card.appendChild(lp);
+    if (m.loop.on) card.appendChild(this._slider(E, "Lama", 1, 30, 0.5, m.loop.lama, v => v + " dtk", v => { m.loop.lama = v; }));
+    return card;
+  },
+
+  // Slider geser (seperti volume). Label diubah langsung, panel TIDAK dibangun ulang selagi digeser.
+  _slider(E, label, min, max, stepv, val, fmt, set) {
+    const row = E("div", "su-line");
+    row.appendChild(E("span", "su-lab", label));
+    const inp = document.createElement("input");
+    inp.type = "range"; inp.min = String(min); inp.max = String(max); inp.step = String(stepv); inp.value = String(val);
+    inp.className = "su-range";
+    inp.setAttribute("aria-label", label);
+    const out = E("span", "su-val", fmt(Number(val)));
+    inp.addEventListener("input", () => { const v = Number(inp.value); set(v); out.textContent = fmt(v); });
+    row.appendChild(inp); row.appendChild(out);
+    return row;
+  },
+
+  // ---------- ambil pose ----------
+  _startCap(m) {
+    if (!m) return;
+    this.stopPlay();
+    if (typeof ScenePlay !== "undefined" && ScenePlay.stop) ScenePlay.stop(true);
+    // Saat merekam (Jeda): posisi layer yang sedang jalan disimpan SEBELUM ganti tool (tool:changed mengosongkannya), dipulihkan setelah Selesai.
+    const prev = SceneRec._rec ? JSON.parse(JSON.stringify(CanvasEngine.liveTransformOverrides || {})) : {};
+    try { EventBus.emit("tool:changed", "move"); } catch (err) { /* abaikan */ }
+    const cap = this._cap = { m, cur: {}, prev };
+    const last = m.poses[m.poses.length - 1] || {};
+    Object.keys(last).forEach(id => { cap.cur[id] = { x: last[id].x, y: last[id].y }; });
+    CanvasEngine.liveTransformOverrides = Object.assign({}, prev, JSON.parse(JSON.stringify(cap.cur)));
+    cap.seen = JSON.parse(JSON.stringify(CanvasEngine.liveTransformOverrides));
+    CanvasEngine.compositeAll();
+    this._onUp = (e) => {
+      if (!this._cap) return;
+      const t = e.target;
+      if (!t || !t.closest || !t.closest(".editor-canvas-area") || t.closest("button, input, #scene-drawer, #scene-susun-bar")) return;
+      if (CanvasEngine.activeTool !== "move") return;
+      setTimeout(() => this._capGrab(), 0);   // tunggu tool Gerak selesai menulis posisi terakhir
+    };
+    document.addEventListener("pointerup", this._onUp, true);
+    this._open = false;
+    this._renderPanel(true);
+  },
+
+  _capGrab() {
+    const cap = this._cap;
+    if (!cap) return;
+    const m = cap.m;
+    const ov = CanvasEngine.liveTransformOverrides || {};
+    Object.keys(ov).forEach(id => {
+      const o = ov[id], sn = cap.seen[id];
+      if (!(o && isFinite(o.x) && isFinite(o.y) && m.base[id])) return;
+      if (sn && Math.abs(sn.x - o.x) < 0.005 && Math.abs(sn.y - o.y) < 0.005) return;   // tidak digeser (mis. layer lain yang sedang jalan)
+      cap.cur[id] = { x: Math.round(o.x * 100) / 100, y: Math.round(o.y * 100) / 100 };
+      cap.seen[id] = { x: o.x, y: o.y };
+    });
+    const pose = {};
+    Object.keys(cap.cur).forEach(id => {
+      const b = m.base[id];
+      if (Math.abs(cap.cur[id].x - b.x) >= 0.01 || Math.abs(cap.cur[id].y - b.y) >= 0.01) pose[id] = { x: cap.cur[id].x, y: cap.cur[id].y };
+    });
+    const last = m.poses[m.poses.length - 1];
+    if (JSON.stringify(pose) === JSON.stringify(last)) return;   // tidak ada yang berubah (mis. cubit zoom)
+    m.poses.push(pose);
+    this._renderBar();
+  },
+
+  _capUndo() {
+    const cap = this._cap;
+    if (!cap || cap.m.poses.length <= 1) return;
+    const m = cap.m;
+    const gone = m.poses.pop();
+    const last = m.poses[m.poses.length - 1] || {};
+    cap.cur = {};
+    const ov = {};
+    Object.keys(last).forEach(id => { cap.cur[id] = { x: last[id].x, y: last[id].y }; ov[id] = { x: last[id].x, y: last[id].y }; });
+    Object.keys(gone).forEach(id => { if (!ov[id] && m.base[id]) ov[id] = { x: m.base[id].x, y: m.base[id].y }; });
+    CanvasEngine.liveTransformOverrides = Object.assign({}, cap.prev || {}, ov);
+    cap.seen = JSON.parse(JSON.stringify(CanvasEngine.liveTransformOverrides));
+    CanvasEngine.compositeAll();
+    this._renderBar();
+  },
+
+  _endCap(silent) {
+    if (this._onUp) { document.removeEventListener("pointerup", this._onUp, true); this._onUp = null; }
+    const prev = (SceneRec._rec && this._cap) ? this._cap.prev : null;
+    this._cap = null;
+    try { CanvasEngine.liveTransformOverrides = prev || {}; CanvasEngine.compositeAll(); } catch (err) { /* abaikan */ }
+    if (SceneRec._rec) { this._pzHide = null; this._renderBar(); SceneRec._render(); return; }   // masih merekam (Jeda): kembali ke panel Jeda
+    if (!silent) { this._open = true; this._renderPanel(true); } else this._renderBar();
+  },
+
+  _renderBar() {
+    const page = document.querySelector(".editor-page");
+    let bar = document.getElementById("scene-susun-bar");
+    const cap = this._cap;
+    if (!cap || !page) { if (bar) bar.remove(); return; }
+    if (!bar) { bar = document.createElement("div"); bar.id = "scene-susun-bar"; page.appendChild(bar); }
+    bar.textContent = "";
+    const E = (t, c, x) => SceneRec._el(t, c, x);
+    const info = E("div", "sb-info");
+    info.appendChild(E("div", "sb-title", "Menyusun: " + cap.m.name + " · " + (cap.m.poses.length - 1) + " pose"));
+    info.appendChild(E("div", "sb-hint", "Geser layer pakai Gerak, angkat jari = 1 pose"));
+    bar.appendChild(info);
+    const u = E("button", "su-btn su-sm"); u.type = "button"; u.innerHTML = this._ic("undo") + "<span>Undo</span>";
+    u.disabled = cap.m.poses.length <= 1;
+    u.addEventListener("click", () => this._capUndo());
+    const d = E("button", "su-btn su-sm su-main", "Selesai"); d.type = "button";
+    d.addEventListener("click", () => this._endCap(false));
+    bar.appendChild(u); bar.appendChild(d);
+  }
+}, "SceneSusun");
+
+/* ======================================================================
+   FILE ASAL: scenesusun-rec.js   (160 baris)   [95/523]
+   ====================================================================== */
+/*
+  scenesusun-rec.js
+  TUGAS     : saat REKAM, gerakan Susun jalan sendiri (ikut terekam); saat JEDA (tombol Gerak): atur / tambah / susun gerakan dan buka Stik tanpa terekam, lalu Lanjut
+  BAGIAN DARI: SceneSusun
+  DIPANGGIL OLEH: scenerec-tick.js (_tick -> drive, _resume -> onResume), scenesusun-ui.js (renderBtn -> pausePanel)
+  MEMANGGIL : SceneSusun._build/_valAt/_slider/list, SceneRec._frameNow/_el, CanvasEngine.liveTransformOverrides/compositeAll
+  EVENT     : tidak ada
+  KALAU RUSAK: Gerakan tidak ikut terekam / loncat saat Lanjut / panel Jeda tidak muncul / ubahan Ulang tidak berlaku setelah Lanjut
+*/
+Modul.extend(SceneSusun, "scenesusun-rec.js", {
+  activeCount() {
+    const project = ProjectStore.getProject();
+    const fps = project && project.fps > 0 ? project.fps : 12;
+    let n = 0;
+    this.list().forEach(m => { if (this._build(m, fps)) n++; });
+    return n;
+  },
+
+  _snap(m) { return [m.speed, m.loop.on ? 1 : 0, m.loop.lama, m.poses.length].join("|"); },
+
+  // Susun daftar gerakan yang jalan di sesi rekam ini (sekali, di cuplikan pertama).
+  _ensure(rec) {
+    if (rec.susun) return rec.susun;
+    const items = [];
+    this.list().forEach(m => {
+      const c = this._build(m, rec.fps);
+      if (c) items.push({ m, c, t0f: 0, snap: this._snap(m) });
+    });
+    return (rec.susun = { items });
+  },
+
+  // Dipanggil tiap cuplikan rekam. f = frame rekam (waktu jeda tidak dihitung).
+  drive(rec, project, f) {
+    if (rec.retake || !this._on()) return;
+    const S = this._ensure(rec);
+    if (!S.items.length) return;
+    const ids = new Set(project.layers.map(l => l.id));
+    const ov = CanvasEngine.liveTransformOverrides || (CanvasEngine.liveTransformOverrides = {});
+    let changed = false;
+    S.items.forEach(it => {
+      const lf = f - it.t0f;
+      it.c.tracks.forEach(t => {
+        if (!ids.has(t.layerId)) return;
+        const v = this._valAt(t.samples, lf);
+        const cur = ov[t.layerId];
+        if (cur && Math.abs(cur.x - v.x) < 0.01 && Math.abs(cur.y - v.y) < 0.01) return;
+        ov[t.layerId] = { x: v.x, y: v.y };
+        changed = true;
+      });
+    });
+    if (changed) { try { CanvasEngine.compositeAll(); } catch (err) { /* abaikan */ } }
+  },
+
+  // Lanjut dari Jeda: (1) sesi Susun/Stik yang masih terbuka ditutup, (2) gerakan baru ikut jalan mulai sekarang,
+  // gerakan yang dihapus berhenti, (3) gerakan yang pengaturannya diubah dibangun ulang dan MELANJUT dari titik siklus sekarang.
+  onResume(rec) {
+    if (rec.retake || !this._on()) return;
+    if (this._cap) this._endCap(true);
+    if (typeof SceneStik !== "undefined" && (SceneStik._draw || SceneStik._open)) SceneStik.shutdown();
+    const S = this._ensure(rec);
+    const f = SceneRec._frameNow(rec);
+    const list = this.list();
+    const keep = [];
+    list.forEach(m => {
+      const it = S.items.find(x => x.m === m);
+      if (!it) {
+        const c0 = this._build(m, rec.fps);
+        if (c0) keep.push({ m, c: c0, t0f: f, snap: this._snap(m) });
+        return;
+      }
+      if (this._snap(m) !== it.snap) {
+        const lf = f - it.t0f;
+        const finished = lf >= it.c.total;
+        const stepOld = it.c.step, stepNew = this.step(m);
+        let cyc = finished ? 0 : (lf % it.c.L) * stepOld / stepNew;
+        let c;
+        if (m.loop.on) c = this._build(m, rec.fps, { extra: Math.ceil(cyc) });
+        else if (finished) { c = this._build(m, rec.fps); if (c) cyc = c.total; }
+        else c = this._build(m, rec.fps, { settle: true });
+        if (!c) return;                                  // pose dihapus sampai kurang dari 2: gerakan berhenti
+        cyc = Math.min(cyc, c.total);
+        it.c = c;
+        it.t0f = f - Math.round(cyc);
+        it.snap = this._snap(m);
+      }
+      keep.push(it);
+    });
+    S.items = keep;
+  },
+
+  // ---- panel saat Jeda ----
+  // true = panel Jeda tampil (tombol Susun diam disembunyikan). Dipanggil dari renderBtn(rec).
+  pausePanel(rec) {
+    const page = document.querySelector(".editor-page");
+    let panel = document.getElementById("scene-susun");
+    const stikOpen = typeof SceneStik !== "undefined" && !!(SceneStik._open || SceneStik._draw);
+    const inPause = !!(rec && rec.paused && !rec.retake && !rec.cd && page);
+    if (this._pzHide && (!rec || this._pzHide !== rec.pausedAt)) this._pzHide = null;
+    const show = inPause && !this._cap && !stikOpen && !(this._pzHide === rec.pausedAt);
+    if (!show) {
+      if (this._pz && panel) panel.remove();
+      this._pz = false;
+      return inPause;       // tetap Jeda (panel disembunyikan / sedang menyusun): tombol Susun diam tidak tampil
+    }
+    this._pz = true;
+    this._open = false;
+    if (!panel) { panel = document.createElement("div"); panel.id = "scene-susun"; page.appendChild(panel); }
+    const list = this.list();
+    const sig = "pz|" + rec.pausedAt + "|" + list.map(m => [m.id, m.name, m.poses.length, m.loop.on ? 1 : 0].join(":")).join(",");
+    if (panel.getAttribute("data-sig") === sig) return true;
+    panel.setAttribute("data-sig", sig);
+    panel.textContent = "";
+    const E = (t, c, x) => SceneRec._el(t, c, x);
+    const redo = () => { panel.removeAttribute("data-sig"); this.pausePanel(rec); };
+    const head = E("div", "su-head");
+    head.appendChild(E("span", "su-title", "Gerak saat Jeda (tidak terekam)"));
+    const cl = E("button", "su-x"); cl.type = "button"; cl.innerHTML = this._ic("x"); cl.setAttribute("aria-label", "Sembunyikan");
+    cl.addEventListener("click", () => { this._pzHide = rec.pausedAt; panel.remove(); this._pz = false; });
+    head.appendChild(cl);
+    panel.appendChild(head);
+    panel.appendChild(E("div", "su-hint", list.length ? "Ubah lalu tekan Lanjut. Gerakan baru mulai jalan dari Lanjut. Ulang OFF = siklus berjalan diselesaikan dulu." : "Belum ada gerakan. Tap + Gerakan baru, geser layer lalu angkat jari = 1 pose, Selesai, lalu Lanjut."));
+    const box = E("div", "su-list");
+    list.forEach(m => {
+      const card = E("div", "su-card");
+      const top = E("div", "su-top");
+      const info = E("div", "su-info");
+      const running = rec.susun && rec.susun.items.some(it => it.m === m);
+      info.appendChild(E("div", "su-name", m.name + " · " + (m.poses.length - 1) + " pose"));
+      info.appendChild(E("div", "su-meta", this._layerNames(m) + (running ? " · jalan" : (m.poses.length > 2 ? " · mulai saat Lanjut" : ""))));
+      top.appendChild(info);
+      const eb = E("button", "su-btn su-sm", "Susun"); eb.type = "button";
+      eb.addEventListener("click", () => this._startCap(m));
+      top.appendChild(eb);
+      const db = E("button", "su-ib"); db.type = "button"; db.innerHTML = this._ic("x"); db.setAttribute("aria-label", "Hapus " + m.name);
+      db.addEventListener("click", () => { if (!confirm("Hapus " + m.name + "?")) return; list.splice(list.indexOf(m), 1); redo(); });
+      top.appendChild(db);
+      card.appendChild(top);
+      card.appendChild(this._slider(E, "Cepat", 0.25, 3, 0.05, m.speed, v => v.toFixed(2).replace(/0$/, "") + "×", v => { m.speed = v; }));
+      const lp = E("div", "su-line");
+      const tg = E("button", "su-toggle" + (m.loop.on ? " on" : ""), m.loop.on ? "Ulang: ON" : "Ulang: OFF"); tg.type = "button";
+      tg.addEventListener("click", () => { m.loop.on = !m.loop.on; redo(); });
+      lp.appendChild(tg);
+      card.appendChild(lp);
+      if (m.loop.on) card.appendChild(this._slider(E, "Lama", 1, 30, 0.5, m.loop.lama, v => v + " dtk", v => { m.loop.lama = v; }));
+      box.appendChild(card);
+    });
+    panel.appendChild(box);
+    const foot = E("div", "su-foot");
+    const nb = E("button", "su-btn", "+ Gerakan baru"); nb.type = "button";
+    nb.addEventListener("click", () => this._startCap(this._newMotion()));
+    foot.appendChild(nb);
+    if (typeof SceneStik !== "undefined") {
+      const sb = E("button", "su-btn", "Stik pose"); sb.type = "button";
+      sb.addEventListener("click", () => { SceneStik._open = true; SceneStik._renderPanel(); this.pausePanel(rec); });
+      foot.appendChild(sb);
+    }
+    panel.appendChild(foot);
+    return true;
+  }
+}, "SceneSusun");
+
+/* ======================================================================
+   FILE ASAL: scenestik.js   (142 baris)   [96/523]
+   ====================================================================== */
+/*
+  scenestik.js
+  TUGAS     : cangkang SceneStik (Stik pose) + hitungan: cocokkan goresan stik awal dengan stik pose, lalu lengkungkan gambar karakter
+  BAGIAN DARI: SceneStik
+  DIPANGGIL OLEH: scenesusun-ui.js (renderBtn), scenestik-ui.js (tombol Buat pose)
+  MEMANGGIL : tidak ada (hitungan murni; layar & layer ada di scenestik-ui.js)
+  EVENT     : tidak ada
+  KALAU RUSAK: hasil pose melar / meleset / kosong -> lihat _match (pencocokan goresan) atau _backMap (rumus lengkung)
+*/
+/*
+  STIK POSE (prototipe): gambar stik di atas karakter (pena stik warna oranye, TIDAK menempel ke layer mana pun),
+  lalu gambar stik lagi untuk pose baru. Gambar karakter pindah dan menyesuaikan bentuk mengikuti stik baru.
+  Cara kerja: tiap goresan stik awal dicocokkan dengan goresan stik baru (urutan sama), dipotong jadi titik-titik rapat,
+  lalu tiap piksel gambar mengikuti titik stik terdekat dengan lengkungan KAKU (rigid MLS, Schaefer 2006):
+  bagian gambar berputar & berpindah, tidak melar. Dihitung terbalik (dari hasil ke asal) supaya tidak ada lubang.
+*/
+const SceneStik = {
+  COLOR: "#ff7a00",
+  GRID: 8,          // jarak titik jaring lengkung (px). Kecil = halus tapi lambat
+  S: { layerId: null, layerName: "", rest: [], pose: [] },   // data sesi (di memori)
+  _btn: null,
+  _open: false,
+  _draw: null,
+  _busy: false
+};
+Modul.extend(SceneStik, "scenestik-math.js", {
+  _len(pts) { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); return L; },
+
+  // Potong satu goresan jadi n titik berjarak sama sepanjang garis.
+  _resample(pts, n) {
+    const out = [];
+    const total = this._len(pts);
+    if (pts.length < 2 || total <= 0 || n < 2) return pts.length ? [pts[0]] : [];
+    let seg = 1, acc = 0;
+    for (let k = 0; k < n; k++) {
+      const target = total * k / (n - 1);
+      while (seg < pts.length - 1 && acc + Math.hypot(pts[seg].x - pts[seg - 1].x, pts[seg].y - pts[seg - 1].y) < target) {
+        acc += Math.hypot(pts[seg].x - pts[seg - 1].x, pts[seg].y - pts[seg - 1].y);
+        seg++;
+      }
+      const a = pts[seg - 1], b = pts[seg];
+      const d = Math.hypot(b.x - a.x, b.y - a.y);
+      const t = d > 0 ? Math.min(1, Math.max(0, (target - acc) / d)) : 0;
+      out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+    }
+    return out;
+  },
+
+  // Cocokkan goresan ke-i stik awal dengan goresan ke-i stik pose. Hasil: { R:[titik awal], Q:[titik pose] } sama panjang.
+  // Arah goresan dibalik otomatis kalau kebalikan dari stik awal.
+  _match(rest, pose) {
+    if (!rest.length || rest.length !== pose.length) return null;
+    const R = [], Q = [];
+    for (let i = 0; i < rest.length; i++) {
+      const a = rest[i], b = pose[i];
+      const n = Math.max(4, Math.min(40, Math.round(this._len(a) / 10)));
+      const ra = this._resample(a, n);
+      let qb = this._resample(b, n);
+      if (ra.length < 2 || qb.length < 2) continue;
+      const va = { x: ra[n - 1].x - ra[0].x, y: ra[n - 1].y - ra[0].y };
+      const vb = { x: qb[n - 1].x - qb[0].x, y: qb[n - 1].y - qb[0].y };
+      const closed = Math.hypot(va.x, va.y) < this._len(a) * 0.25;   // goresan melingkar (kepala): arah tidak bisa dibaca dari ujung
+      if (!closed && va.x * vb.x + va.y * vb.y < 0) qb = qb.reverse();
+      for (let k = 0; k < n; k++) { R.push(ra[k]); Q.push(qb[k]); }
+    }
+    return R.length >= 2 ? { R, Q } : null;
+  },
+
+  // Peta terbalik: untuk tiap titik jaring di GAMBAR HASIL, di mana letaknya di gambar ASAL. Lengkungan kaku (rigid MLS).
+  _backMap(R, Q, W, H) {
+    const G = this.GRID;
+    const gx = Math.ceil(W / G) + 1, gy = Math.ceil(H / G) + 1;
+    const map = new Float32Array(gx * gy * 2);
+    const n = R.length;
+    const px = new Float64Array(n), py = new Float64Array(n), qx = new Float64Array(n), qy = new Float64Array(n);
+    for (let i = 0; i < n; i++) { px[i] = Q[i].x; py[i] = Q[i].y; qx[i] = R[i].x; qy[i] = R[i].y; }   // terbalik: titik pose = "awal", titik awal = "tujuan"
+    const w = new Float64Array(n);
+    let o = 0;
+    for (let j = 0; j < gy; j++) {
+      const vy = j * G;
+      for (let i = 0; i < gx; i++) {
+        const vx = i * G;
+        let sw = 0, spx = 0, spy = 0, sqx = 0, sqy = 0;
+        for (let k = 0; k < n; k++) {
+          const dx = px[k] - vx, dy = py[k] - vy;
+          const wk = 1 / (dx * dx + dy * dy + 1e-3);
+          w[k] = wk; sw += wk; spx += wk * px[k]; spy += wk * py[k]; sqx += wk * qx[k]; sqy += wk * qy[k];
+        }
+        const ps_x = spx / sw, ps_y = spy / sw, qs_x = sqx / sw, qs_y = sqy / sw;
+        let ar = 0, ai = 0;      // a = sum w * qhat * conj(phat)  (bilangan kompleks)
+        for (let k = 0; k < n; k++) {
+          const phx = px[k] - ps_x, phy = py[k] - ps_y, qhx = qx[k] - qs_x, qhy = qy[k] - qs_y;
+          ar += w[k] * (qhx * phx + qhy * phy);
+          ai += w[k] * (qhy * phx - qhx * phy);
+        }
+        const m = Math.hypot(ar, ai);
+        const cr = m > 1e-9 ? ar / m : 1, ci = m > 1e-9 ? ai / m : 0;
+        const ux = vx - ps_x, uy = vy - ps_y;
+        map[o++] = cr * ux - ci * uy + qs_x;
+        map[o++] = ci * ux + cr * uy + qs_y;
+      }
+    }
+    return { map, gx, gy };
+  },
+
+  // Gambar hasil: tiap piksel tujuan mengambil warna dari gambar asal (bilinear, alfa premultiplied).
+  _render(src, bm, W, H) {
+    const G = this.GRID, { map, gx } = bm;
+    const out = new Uint8ClampedArray(W * H * 4);
+    const sd = src.data;
+    for (let y = 0; y < H; y++) {
+      const j = Math.min(Math.floor(y / G), bm.gy - 2), fy = y / G - j;
+      for (let x = 0; x < W; x++) {
+        const i = Math.min(Math.floor(x / G), gx - 2), fx = x / G - i;
+        const a = (j * gx + i) * 2, b = a + 2, c = a + gx * 2, d = c + 2;
+        const sx = (map[a] * (1 - fx) + map[b] * fx) * (1 - fy) + (map[c] * (1 - fx) + map[d] * fx) * fy;
+        const sy = (map[a + 1] * (1 - fx) + map[b + 1] * fx) * (1 - fy) + (map[c + 1] * (1 - fx) + map[d + 1] * fx) * fy;
+        if (sx < 0 || sy < 0 || sx > W - 1 || sy > H - 1) continue;
+        const x0 = Math.floor(sx), y0 = Math.floor(sy), x1 = Math.min(W - 1, x0 + 1), y1 = Math.min(H - 1, y0 + 1);
+        const tx = sx - x0, ty = sy - y0;
+        const i00 = (y0 * W + x0) * 4, i10 = (y0 * W + x1) * 4, i01 = (y1 * W + x0) * 4, i11 = (y1 * W + x1) * 4;
+        const w00 = (1 - tx) * (1 - ty), w10 = tx * (1 - ty), w01 = (1 - tx) * ty, w11 = tx * ty;
+        const a00 = sd[i00 + 3] * w00, a10 = sd[i10 + 3] * w10, a01 = sd[i01 + 3] * w01, a11 = sd[i11 + 3] * w11;
+        const A = a00 + a10 + a01 + a11;
+        if (A < 0.5) continue;
+        const o = (y * W + x) * 4;
+        out[o] = (sd[i00] * a00 + sd[i10] * a10 + sd[i01] * a01 + sd[i11] * a11) / A;
+        out[o + 1] = (sd[i00 + 1] * a00 + sd[i10 + 1] * a10 + sd[i01 + 1] * a01 + sd[i11 + 1] * a11) / A;
+        out[o + 2] = (sd[i00 + 2] * a00 + sd[i10 + 2] * a10 + sd[i01 + 2] * a01 + sd[i11 + 2] * a11) / A;
+        out[o + 3] = A;
+      }
+    }
+    return out;
+  },
+
+  // Semuanya sekaligus. src = ImageData karakter. Null kalau stik tidak cocok.
+  warp(src, rest, pose, W, H) {
+    const m = this._match(rest, pose);
+    if (!m) return null;
+    return this._render(src, this._backMap(m.R, m.Q, W, H), W, H);
+  }
+}, "SceneStik");
+
+/* ======================================================================
+   FILE ASAL: scenestik-ui.js   (247 baris)   [97/523]
+   ====================================================================== */
+/*
+  scenestik-ui.js
+  TUGAS     : tombol Stik di laci Scene, panel Stik pose, pena stik (gambar goresan di atas layar) dan tombol Buat pose (layer baru)
+  BAGIAN DARI: SceneStik
+  DIPANGGIL OLEH: scenesusun-ui.js (renderBtn / destroy)
+  MEMANGGIL : scenestik.js (warp), SceneRec._miniPut/_el, CanvasEngine (getPointerPos, getViewRect, ensureLayerCanvas, layerLoadPromises, encodeLayerCanvas, compositeAll), ProjectStore (getActiveLayer, addLayer, updateLayer)
+  EVENT     : tidak ada
+  KALAU RUSAK: Tombol Stik hilang / goresan stik meleset dari jari / Buat pose tidak membuat layer
+*/
+Modul.extend(SceneStik, "scenestik-ui.js", {
+  _ic(n) {
+    const P = {
+      stik: '<circle cx="12" cy="5" r="2.2"/><path d="M12 7.5v6M12 9.5l-5 3M12 9.5l5 3M12 13.5l-3.5 6M12 13.5l3.5 6"/>',
+      x: '<path d="M6 6l12 12M18 6L6 18"/>',
+      undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'
+    };
+    return '<svg class="sd-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || "") + "</svg>";
+  },
+
+  // Dipanggil dari SceneSusun.renderBtn (tiap SceneRec._render).
+  renderBtn(rec) {
+    const ok = !rec && !SceneRec._cd && SceneRec._btn && SceneRec._btn.isConnected;
+    if (!ok) {
+      if (this._btn) { this._btn.remove(); this._btn = null; }
+      if ((this._open || this._draw) && !(rec && rec.paused)) this.shutdown();   // saat Jeda rekam: panel Stik boleh tetap terbuka
+      return;
+    }
+    if (!this._btn || !this._btn.isConnected) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "scene-susun-btn scene-stik-btn";
+      b.innerHTML = this._ic("stik");
+      b.title = "Stik pose";
+      b.setAttribute("aria-label", "Stik pose");
+      b.addEventListener("click", () => this.toggle());
+      SceneRec._miniPut(b, (typeof SceneSusun !== "undefined" && SceneSusun._btn) || SceneRec._btn);
+      this._btn = b;
+    }
+    this._btn.classList.toggle("on", !!(this._open || this._draw));
+  },
+
+  shutdown() {
+    if (this._draw) this._endDraw(true);
+    this._open = false;
+    this._renderPanel();
+  },
+
+  destroy() {
+    this.shutdown();
+    if (this._btn) { this._btn.remove(); this._btn = null; }
+    document.querySelectorAll("#stik-panel, #stik-shield, #stik-bar, .scene-stik-btn").forEach(e => e.remove());
+  },
+
+  toggle() {
+    if (this._draw || this._busy) return;
+    this._open = !this._open;
+    this._renderPanel();
+    if (!this._open && SceneRec._rec) SceneRec._render();   // saat Jeda rekam: kembali ke panel Gerak
+  },
+
+  // ---------- panel ----------
+  _renderPanel() {
+    const page = document.querySelector(".editor-page");
+    let p = document.getElementById("stik-panel");
+    if (!this._open || this._draw || !page) { if (p) p.remove(); return; }
+    if (!p) { p = document.createElement("div"); p.id = "stik-panel"; page.appendChild(p); }
+    p.textContent = "";
+    const E = (t, c, x) => SceneRec._el(t, c, x);
+    const S = this.S;
+    const head = E("div", "su-head");
+    head.appendChild(E("span", "su-title", "Stik pose (prototipe)"));
+    const cl = E("button", "su-x"); cl.type = "button"; cl.innerHTML = this._ic("x"); cl.setAttribute("aria-label", "Tutup");
+    cl.addEventListener("click", () => this.toggle());
+    head.appendChild(cl);
+    p.appendChild(head);
+    p.appendChild(E("div", "su-hint", "Pilih layer karakter, gambar stik awal di atasnya, lalu gambar stik pose baru. Hasilnya jadi layer baru."));
+    const row = (label, val, btnText, fn, dis) => {
+      const r = E("div", "su-line st-row");
+      const t = E("div", "st-info");
+      t.appendChild(E("div", "st-lab", label));
+      t.appendChild(E("div", "st-val", val));
+      r.appendChild(t);
+      const b = E("button", "su-btn su-sm", btnText); b.type = "button"; b.disabled = !!dis;
+      b.addEventListener("click", fn);
+      r.appendChild(b);
+      p.appendChild(r);
+    };
+    row("1. Karakter", S.layerId ? S.layerName : "belum dipilih", "Pakai layer aktif", () => this._pickLayer());
+    row("2. Stik awal", S.rest.length ? S.rest.length + " goresan" : "belum digambar", "Gambar", () => this._startDraw("rest"), !S.layerId);
+    row("3. Stik pose baru", S.pose.length ? S.pose.length + " goresan" : "belum digambar", "Gambar", () => this._startDraw("pose"), !S.rest.length);
+    const foot = E("div", "su-foot");
+    const rs = E("button", "su-btn", "Reset"); rs.type = "button";
+    rs.addEventListener("click", () => { S.layerId = null; S.layerName = ""; S.rest = []; S.pose = []; this._renderPanel(); });
+    const mk = E("button", "su-btn su-main", this._busy ? "Menghitung…" : "Buat pose"); mk.type = "button";
+    mk.disabled = this._busy || !S.pose.length || S.pose.length !== S.rest.length;
+    mk.addEventListener("click", () => this.build());
+    foot.appendChild(rs); foot.appendChild(mk);
+    p.appendChild(foot);
+    if (S.pose.length && S.pose.length !== S.rest.length) p.appendChild(E("div", "su-hint", "Jumlah goresan stik pose (" + S.pose.length + ") harus sama dengan stik awal (" + S.rest.length + "), dengan urutan yang sama."));
+  },
+
+  _pickLayer() {
+    const l = ProjectStore.getActiveLayer();
+    if (!l) { alert("Pilih layer karakter dulu di panel Layer."); return; }
+    this.S.layerId = l.id;
+    this.S.layerName = l.name || "Layer";
+    this._renderPanel();
+  },
+
+  // ---------- pena stik ----------
+  _toScreen(p) {
+    const c = CanvasEngine.visibleCanvas, r = CanvasEngine.getViewRect();
+    let x = p.x, y = p.y;
+    if (CanvasEngine.canvasFlip && CanvasEngine.canvasFlip.h) x = c.width - x;
+    if (CanvasEngine.canvasFlip && CanvasEngine.canvasFlip.v) y = c.height - y;
+    return { x: r.left + x * r.width / c.width, y: r.top + y * r.height / c.height };
+  },
+
+  _startDraw(kind) {
+    const page = document.querySelector(".editor-page");
+    if (!page || this._draw) return;
+    const S = this.S;
+    const d = this._draw = { kind, strokes: [], cur: null, pid: null, cv: null };
+    if (kind === "rest") S.rest = []; else S.pose = [];
+    const sh = document.createElement("div");
+    sh.id = "stik-shield";
+    const cv = document.createElement("canvas");
+    const dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
+    cv.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none";
+    sh.appendChild(cv);
+    d.cv = cv; d.dpr = dpr;
+    sh.addEventListener("pointerdown", (e) => {
+      if (d.pid !== null) return;
+      e.preventDefault();
+      d.pid = e.pointerId;
+      try { sh.setPointerCapture(e.pointerId); } catch (err) { /* abaikan */ }
+      d.cur = [CanvasEngine.getPointerPos(e)];
+      this._redraw();
+    });
+    sh.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== d.pid || !d.cur) return;
+      e.preventDefault();
+      const p = CanvasEngine.getPointerPos(e), l = d.cur[d.cur.length - 1];
+      if (Math.hypot(p.x - l.x, p.y - l.y) >= 2) { d.cur.push(p); this._redraw(); }
+    });
+    const up = (e) => {
+      if (e.pointerId !== d.pid) return;
+      d.pid = null;
+      if (d.cur && this._len(d.cur) >= 8) d.strokes.push(d.cur);
+      d.cur = null;
+      this._redraw(); this._renderBar();
+    };
+    sh.addEventListener("pointerup", up);
+    sh.addEventListener("pointercancel", up);
+    page.appendChild(sh);
+    this._open = false;
+    this._renderPanel();
+    this._renderBar();
+    this._redraw();
+  },
+
+  _redraw() {
+    const d = this._draw;
+    if (!d) return;
+    const ctx = d.cv.getContext("2d");
+    ctx.setTransform(d.dpr, 0, 0, d.dpr, 0, 0);
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    const path = (pts) => { ctx.beginPath(); pts.forEach((p, i) => { const s = this._toScreen(p); if (i) ctx.lineTo(s.x, s.y); else ctx.moveTo(s.x, s.y); }); ctx.stroke(); };
+    const tag = (pts, n, col) => { const s = this._toScreen(pts[0]); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(s.x, s.y, 9, 0, 6.3); ctx.fill(); ctx.fillStyle = "#fff"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(n), s.x, s.y + 0.5); };
+    if (d.kind === "pose") {      // stik awal jadi bayangan abu-abu bernomor, sebagai contoh urutan
+      ctx.setLineDash([6, 6]); ctx.lineWidth = 3; ctx.strokeStyle = "rgba(90,90,90,0.55)";
+      this.S.rest.forEach(st => path(st));
+      ctx.setLineDash([]);
+      this.S.rest.forEach((st, i) => tag(st, i + 1, "rgba(90,90,90,0.8)"));
+    }
+    ctx.lineWidth = 5; ctx.strokeStyle = this.COLOR;
+    d.strokes.forEach(st => path(st));
+    if (d.cur && d.cur.length > 1) path(d.cur);
+    d.strokes.forEach((st, i) => tag(st, i + 1, this.COLOR));
+  },
+
+  _renderBar() {
+    const page = document.querySelector(".editor-page");
+    let bar = document.getElementById("stik-bar");
+    const d = this._draw;
+    if (!d || !page) { if (bar) bar.remove(); return; }
+    if (!bar) { bar = document.createElement("div"); bar.id = "stik-bar"; page.appendChild(bar); }
+    bar.textContent = "";
+    const E = (t, c, x) => SceneRec._el(t, c, x);
+    const info = E("div", "sb-info");
+    info.appendChild(E("div", "sb-title", (d.kind === "rest" ? "Stik awal" : "Stik pose") + " · " + d.strokes.length + (d.kind === "pose" ? " / " + this.S.rest.length : "") + " goresan"));
+    info.appendChild(E("div", "sb-hint", d.kind === "rest" ? "Satu goresan per bagian (tulang), mulai dari pangkal" : "Urutan & arah sama dengan stik awal (nomor abu-abu)"));
+    bar.appendChild(info);
+    const u = E("button", "su-btn su-sm"); u.type = "button"; u.innerHTML = this._ic("undo") + "<span>Undo</span>"; u.disabled = !d.strokes.length;
+    u.addEventListener("click", () => { d.strokes.pop(); this._redraw(); this._renderBar(); });
+    const f = E("button", "su-btn su-sm su-main", "Selesai"); f.type = "button";
+    f.addEventListener("click", () => this._endDraw(false));
+    bar.appendChild(u); bar.appendChild(f);
+  },
+
+  _endDraw(silent) {
+    const d = this._draw;
+    if (!d) return;
+    if (d.kind === "rest") this.S.rest = d.strokes; else this.S.pose = d.strokes;
+    this._draw = null;
+    document.querySelectorAll("#stik-shield, #stik-bar").forEach(e => e.remove());
+    if (!silent) { this._open = true; this._renderPanel(); }
+  },
+
+  // ---------- Buat pose ----------
+  async build() {
+    const S = this.S;
+    if (this._busy) return;
+    const project = ProjectStore.getProject();
+    const layer = project && project.layers.find(l => l.id === S.layerId);
+    if (!layer) { alert("Layer karakter tidak ditemukan. Pilih ulang di langkah 1."); return; }
+    if (S.pose.length !== S.rest.length) { alert("Jumlah goresan stik pose harus sama dengan stik awal."); return; }
+    this._busy = true; this._renderPanel();
+    try {
+      const src = CanvasEngine.ensureLayerCanvas(layer);
+      if (CanvasEngine.layerLoadPromises[layer.id]) await CanvasEngine.layerLoadPromises[layer.id];
+      const W = src.width, H = src.height;
+      await new Promise(r => setTimeout(r, 30));       // biar tulisan "Menghitung…" sempat tampil
+      const data = src.getContext("2d").getImageData(0, 0, W, H);
+      const out = this.warp(data, S.rest, S.pose, W, H);
+      if (!out) { alert("Stik tidak bisa dicocokkan. Gambar stik lebih panjang / pastikan jumlah goresan sama."); return; }
+      const n = project.layers.filter(l => /^Pose stik/.test(l.name || "")).length + 1;
+      const nl = ProjectStore.addLayer({ name: "Pose stik " + n });
+      const oc = CanvasEngine.ensureLayerCanvas(nl);
+      const c2 = oc.getContext("2d");
+      c2.clearRect(0, 0, W, H);
+      c2.putImageData(new ImageData(out, W, H), 0, 0);
+      const imageData = await CanvasEngine.encodeLayerCanvas(oc);
+      ProjectStore.updateLayer(nl.id, { imageData });
+      CanvasEngine.compositeAll();
+      S.pose = [];
+      alert("Selesai: layer \"Pose stik " + n + "\" dibuat. Sembunyikan layer karakter asli kalau mau melihat hasilnya saja.");
+    } catch (err) {
+      console.error("Stik pose gagal:", err);
+      alert("Stik pose gagal: " + (err && err.message ? err.message : err));
+    } finally {
+      this._busy = false; this._renderPanel();
+    }
+  }
+}, "SceneStik");
+
+/* ======================================================================
+   FILE ASAL: scenerecorde.js   (234 baris)   [98/523]
+   ====================================================================== */
+/*
+  scenerecorde.js
+  TUGAS     : cangkang SceneRecorde (Mode Scene TIPE 2: halaman Recorde = persiapan + Stik) + hitungan stik -> gerakan Mesh per karakter
+  BAGIAN DARI: SceneRecorde
+  DIPANGGIL OLEH: scenerecorde-ui.js (halaman & tombol), scenerec-tick.js (drive saat merekam)
+  MEMANGGIL : SceneStik (_match/_resample/_len: pencocokan goresan), MeshEngine.createMeshArea/warpMeshArea, ProjectStore.updateLayer, SceneRec._pose
+  EVENT     : tidak ada
+  KALAU RUSAK: Gerakan stik tidak jalan saat rekam / Mesh numpuk di layer / Lihat tidak bergerak -> lihat _motionFor, _apply, drive
+*/
+/*
+  RECORDE (Tipe 2). Alur:
+    1. Tap Rekam = rekam biasa seperti Tipe 1 (zoom, geser, Lasso, Mesh live langsung terekam). Tombol slot (Stik/Lapis/Mata) ada di bar rekam.
+    2. Stik: tiap KARAKTER (kelompok layer, warna stik sendiri) punya stik awal + stik pose 1, 2, 3... Lihat = putar gerakannya. Centang = simpan.
+    3. Lanjut (setelah Jeda otomatis) = gerakan stik yang baru dipakai mulai jalan sendiri dan ikut terekam; yang belum dipakai tidak aktif.
+  Tiap layer karakter diberi satu Mesh Area berisi jaring titik rapat. Titik jaring dipindah menurut stik (lengkungan KAKU: berputar & berpindah,
+  tidak melar), bertahap dengan perantara (ease). Saat rekam, titik Mesh dipasang per frame; perekam Mesh bawaan yang mencatatnya.
+  Mesh Area tetap ada di layer (Scene memerlukannya untuk diputar); boleh dihapus lewat panel Mesh kalau Scene-nya dibuang.
+*/
+const SceneRecorde = {
+  SECS: 1,                 // detik untuk satu perpindahan (pose ke pose)
+  PALETTE: ["#ff7a00", "#1e88e5", "#43a047", "#8e24aa", "#e53935", "#00acc1"],   // warna stik per karakter
+  stage: null,             // null | "stik" (menggambar stik; rekam sedang Jeda)
+  page: false,             // true selama di halaman Recorde (laci jadi bar rekam)
+  active: false,           // true hanya saat menggambar stik (Undo/Redo topbar membatalkan goresan)
+  groups: [],              // karakter: { id, color, layerIds[], steps[[goresan]], k, redo[] }
+  gi: 0,                   // indeks karakter yang sedang dipakai
+  motions: [],             // gerakan siap pakai: { layers:[{layerId, meshId, samples}], total }
+  made: {},                // { layerId: { meshId, lattice } } Mesh Area yang dibuat sesi ini
+  _tool: "stik",           // fitur di tombol slot: "stik" | "lapis" | "mata" (lapis/mata dipakai saat merekam)
+  _busy: false,
+  _d: null,
+  _pv: null
+};
+Modul.extend(SceneRecorde, "scenerecorde-math.js", {
+  // Posisi baru titik-titik pts bila stik R digeser jadi Q. Lengkungan kaku (rigid MLS, Schaefer 2006), arah maju.
+  _fwd(R, Q, pts) {
+    const n = R.length;
+    const out = new Array(pts.length);
+    const w = new Float64Array(n);
+    for (let i = 0; i < pts.length; i++) {
+      const vx = pts[i].x, vy = pts[i].y;
+      let sw = 0, spx = 0, spy = 0, sqx = 0, sqy = 0;
+      for (let k = 0; k < n; k++) {
+        const dx = R[k].x - vx, dy = R[k].y - vy;
+        const wk = 1 / (dx * dx + dy * dy + 1e-3);
+        w[k] = wk; sw += wk; spx += wk * R[k].x; spy += wk * R[k].y; sqx += wk * Q[k].x; sqy += wk * Q[k].y;
+      }
+      const psx = spx / sw, psy = spy / sw, qsx = sqx / sw, qsy = sqy / sw;
+      let ar = 0, ai = 0;
+      for (let k = 0; k < n; k++) {
+        const phx = R[k].x - psx, phy = R[k].y - psy, qhx = Q[k].x - qsx, qhy = Q[k].y - qsy;
+        ar += w[k] * (qhx * phx + qhy * phy);
+        ai += w[k] * (qhy * phx - qhx * phy);
+      }
+      const m = Math.hypot(ar, ai);
+      const cr = m > 1e-9 ? ar / m : 1, ci = m > 1e-9 ? ai / m : 0;
+      const ux = vx - psx, uy = vy - psy;
+      out[i] = { x: Math.round((cr * ux - ci * uy + qsx) * 100) / 100, y: Math.round((ci * ux + cr * uy + qsy) * 100) / 100 };
+    }
+    return out;
+  },
+
+  _ease(t) { return t * t * (3 - 2 * t); },
+
+  // Kotak isi gambar layer (piksel tidak transparan) + bantalan. Null kalau layer kosong.
+  _bbox(canvas) {
+    const W = canvas.width, H = canvas.height;
+    const d = canvas.getContext("2d").getImageData(0, 0, W, H).data;
+    let x0 = W, y0 = H, x1 = -1, y1 = -1;
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        if (d[(y * W + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      }
+    }
+    if (x1 < 0) return null;
+    const pad = 8;
+    x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(W - 1, x1 + pad); y1 = Math.min(H - 1, y1 + pad);
+    return { x: x0, y: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 };
+  },
+
+  // Jaring titik rapat di dalam kotak.
+  _lattice(b) {
+    const cols = Math.max(4, Math.min(12, Math.round(b.width / 40) + 1));
+    const rows = Math.max(4, Math.min(12, Math.round(b.height / 40) + 1));
+    const pts = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) pts.push({ x: b.x + b.width * c / (cols - 1), y: b.y + b.height * r / (rows - 1) });
+    return pts;
+  },
+
+  // Cocokkan stik awal dengan tiap stik pose. { R, Qs:[Q per pose] } atau null.
+  _matchAll(steps) {
+    const rest = steps[0];
+    const Qs = [];
+    let R = null;
+    for (let i = 1; i < steps.length; i++) {
+      const m = SceneStik._match(rest, steps[i]);
+      if (!m) return null;
+      if (!R) R = m.R;
+      Qs.push(m.Q);
+    }
+    return R ? { R, Qs } : null;
+  },
+
+  // Jalur satu layer: sampel Mesh tiap frame. off = geseran layer (kanvas -> lokal layer).
+  _samples(R, Qs, lattice, T) {
+    const samples = [{ f: 0, v: lattice.map(p => ({ x: p.x, y: p.y })) }];
+    let from = R;
+    Qs.forEach((Q, s) => {
+      for (let j = 1; j <= T; j++) {
+        const t = this._ease(j / T);
+        const Qt = R.map((_, i) => ({ x: from[i].x + (Q[i].x - from[i].x) * t, y: from[i].y + (Q[i].y - from[i].y) * t }));
+        samples.push({ f: s * T + j, v: this._fwd(R, Qt, lattice) });
+      }
+      from = Q;
+    });
+    return samples;
+  }
+
+}, "SceneRecorde");
+
+Modul.extend(SceneRecorde, "scenerecorde-motion.js", {
+  // Langkah stik yang lengkap (jumlah goresan sama dengan stik awal), berurutan dari pose 1.
+  _poses(g) {
+    const rest = g.steps[0];
+    const out = [];
+    for (let i = 1; i < g.steps.length; i++) { if (g.steps[i].length && g.steps[i].length === rest.length) out.push(g.steps[i]); else break; }
+    return out;
+  },
+
+  // Karakter siap dipakai: ada stik awal, minimal satu pose lengkap, dan ada layer.
+  _valid(g) { return g.layerIds.length > 0 && g.steps[0].length > 0 && this._poses(g).length > 0; },
+
+  _validAll() { return this.groups.filter(g => this._valid(g)); },
+
+  // Pastikan layer punya Mesh Area untuk gerakan stik (dibuat sekali per sesi).
+  async _ensureMesh(layer, project) {
+    if (this.made[layer.id]) return this.made[layer.id];
+    const canvas = CanvasEngine.ensureLayerCanvas(layer);
+    if (CanvasEngine.layerLoadPromises[layer.id]) await CanvasEngine.layerLoadPromises[layer.id];
+    const b = this._bbox(canvas);
+    if (!b) return null;
+    const area = await MeshEngine.createMeshArea(layer, b);
+    const lay = project.layers.find(l => l.id === layer.id);
+    const live = (lay.meshAreas || []).find(m => m.id === area.id) || area;
+    const lat = this._lattice(b);
+    live.vertices = lat.map(p => ({ x: p.x, y: p.y }));
+    live.originalVertices = lat.map(p => ({ x: p.x, y: p.y }));
+    live.name = "Stik · " + (layer.name || "Layer");
+    ProjectStore.updateLayer(layer.id, { meshAreas: lay.meshAreas });
+    return (this.made[layer.id] = { meshId: live.id, lattice: lat });
+  },
+
+  // Satu karakter -> gerakan: sampel titik Mesh tiap frame (indeks sampel = nomor frame).
+  async _motionFor(g, project, T) {
+    const poses = this._poses(g);
+    const m = this._matchAll([g.steps[0]].concat(poses));
+    if (!m) return null;
+    const layers = [];
+    for (const id of g.layerIds) {
+      const layer = project.layers.find(l => l.id === id);
+      if (!layer) continue;
+      const info = await this._ensureMesh(layer, project);
+      if (!info) continue;
+      const off = SceneRec._pose(layer, project);        // layer yang sedang bergeser: stik (kanvas) -> koordinat lokal layer
+      const sh = (p) => ({ x: p.x - off.x, y: p.y - off.y });
+      layers.push({ layerId: id, meshId: info.meshId, samples: this._samples(m.R.map(sh), m.Qs.map(Q => Q.map(sh)), info.lattice, T) });
+    }
+    return layers.length ? { layers, total: poses.length * T + 1 } : null;
+  },
+
+  // Hitung gerakan semua karakter yang siap. Null kalau tidak ada.
+  async prepare() {
+    const project = ProjectStore.getProject();
+    if (!project) return null;
+    const fps = project.fps > 0 ? project.fps : 12;
+    const T = Math.max(6, Math.round(fps * this.SECS));
+    const ms = [];
+    for (const g of this._validAll()) {
+      const m = await this._motionFor(g, project, T);
+      if (m) ms.push(m);
+    }
+    return ms.length ? ms : null;
+  },
+
+  // Pasang bentuk Mesh frame f untuk semua gerakan (dipakai Lihat dan saat merekam).
+  _apply(ms, f) {
+    const project = ProjectStore.getProject();
+    if (!project) return;
+    let changed = false;
+    ms.forEach(m => m.layers.forEach(L => {
+      const layer = project.layers.find(l => l.id === L.layerId);
+      if (!layer) return;
+      const mesh = (layer.meshAreas || []).find(a => a.id === L.meshId);
+      if (!mesh) return;
+      const i = Math.max(0, Math.min(L.samples.length - 1, Math.floor(f)));
+      if (L._i === i) return;
+      L._i = i;
+      mesh.vertices = L.samples[i].v.map(p => ({ x: p.x, y: p.y }));
+      try { MeshEngine.warpMeshArea(layer, mesh); changed = true; } catch (err) { console.error("Recorde warp gagal:", err); }
+    }));
+    if (changed) { try { CanvasEngine.compositeAll(); } catch (err) { /* abaikan */ } }
+  },
+
+  _reset(ms) { ms.forEach(m => m.layers.forEach(L => { L._i = -1; })); },
+
+  // Dipanggil tiap cuplikan rekam (scenerec-tick.js), SEBELUM Mesh dicuplik. Tiap gerakan stik mulai jalan di frame saat pertama
+  // terlihat di sini (= saat Lanjut setelah dipakai), lalu berjalan sendiri dan ikut terekam. Gerakan yang sudah jalan tidak diulang.
+  drive(rec, project, f) {
+    if (rec.retake || !(typeof SceneType !== "undefined" && SceneType.isTwo())) return;
+    const run = rec.rcRun || (rec.rcRun = []);
+    this.motions.forEach(m => {
+      if (run.some(r => r.m === m)) return;
+      this._reset([m]);
+      run.push({ m, t0f: f });
+    });
+    run.forEach(r => this._apply([r.m], Math.max(0, Math.min(f - r.t0f, r.m.total - 1))));
+  },
+
+  // Hapus Mesh Area yang dibuat sesi ini dan tidak dipakai (keep = Set id Mesh yang dipertahankan).
+  discardMeshes(keep) {
+    const project = ProjectStore.getProject();
+    if (!project) { this.made = {}; return; }
+    Object.keys(this.made).forEach(id => {
+      const layer = project.layers.find(l => l.id === id);
+      if (!layer) { delete this.made[id]; return; }
+      const mid = this.made[id].meshId;
+      if (keep && keep.has(mid)) return;
+      ProjectStore.updateLayer(id, { meshAreas: (layer.meshAreas || []).filter(m => m.id !== mid) });
+      try { delete CanvasEngine.meshPreviewCanvases[id]; } catch (err) { /* abaikan */ }
+      delete this.made[id];
+    });
+    try { CanvasEngine.compositeAll(); } catch (err) { /* abaikan */ }
+  }
+}, "SceneRecorde");
+
+/* ======================================================================
+   FILE ASAL: scenerecorde-ui.js   (497 baris)   [99/523]
+   ====================================================================== */
+/*
+  scenerecorde-ui.js
+  TUGAS     : Recorde (Mode Scene Tipe 2): rekam SAMA seperti Tipe 1; tombol slot (Stik/Lapis/Mata) saat merekam; Stik = Jeda otomatis, gambar stik per karakter, Lihat, centang; Undo/Redo biasa
+  BAGIAN DARI: SceneRecorde
+  DIPANGGIL OLEH: scenesusun-ui.js (renderBtn), history-buttons.js (canUndo/canRedo), topbar-bind-history.js (undoStroke/redoStroke), scenerec-render.js (page)
+  MEMANGGIL : scenerecorde.js (prepare/_apply/_reset/discardMeshes), SceneType.isTwo, SceneRec (_btn/_rec/_cd/_pend/_begin/_render/_el), CanvasEngine.getPointerPos/getViewRect, HistoryEngine.updateButtons
+  EVENT     : pointer (lapisan stik: 2 jari diteruskan ke ZoomEngine supaya canvas bisa di-zoom)
+  KALAU RUSAK: Tombol Rekam tidak membuka halaman Recorde / goresan stik meleset / Undo-Redo topbar tidak membatalkan stik / Lihat tidak bergerak / layar terkunci setelah keluar
+*/
+Modul.extend(SceneRecorde, "scenerecorde-ui.js", {
+  _ic(n) {
+    const P = {
+      x: '<path d="M6 6l12 12M18 6L6 18"/>',
+      trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
+      play: '<path d="M8 5l11 7-11 7z"/>',
+      stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',
+      ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+      stik: '<circle cx="12" cy="5" r="2.2"/><path d="M12 7.5v6M12 9.5l-5 3M12 9.5l5 3M12 13.5l-3.5 6M12 13.5l3.5 6"/>',
+      arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>'
+    };
+    return '<svg class="sd-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || "") + "</svg>";
+  },
+
+  _two() { return typeof SceneType !== "undefined" && SceneType.isTwo(); },
+  _g() { return this.groups[this.gi]; },
+
+  // Dipanggil tiap SceneRec._render() (lewat SceneSusun.renderBtn).
+  renderBtn(rec) {
+    const two = this._two();
+    document.body.classList.toggle("rc-two", two);
+    if (rec) this._wasRec = true;
+    else if (this._wasRec) {          // rekaman selesai: gerakan stik sekali pakai
+      this._wasRec = false;
+      this.motions = []; this.groups = []; this.gi = 0; this.made = {};
+    }
+    if (this.page && (!two || !rec) && !this._busy) this._leaveStik();
+    this._slotBtns(two ? rec : null, !two);
+  },
+
+  // ---------- tombol slot (gaya Ibis Paint: 1 tombol, ketuk 2 kali = pilih fitur lain, ikon ikut berganti) ----------
+  // Persiapan: [Rekam] [Sampah] [slot = Stik]. Saat merekam: [Stop] [Jeda] [Buang] [slot = Lapis / Mata] (menggantikan tombol Lapis + Mata bawaan, disembunyikan lewat CSS).
+  _isLive() { const r = SceneRec._rec; return !!(r && !r.retake && !r.cd); },
+  _eff() { return this._tool === "lapis" || this._tool === "mata" ? this._tool : "stik"; },
+
+  _slotBtns(rec, off) {
+    const b = SceneRec._btn;
+    const live = !!(!off && b && b.isConnected && rec && !rec.retake && !rec.cd);
+    if (!live) {
+      if (this._slotBtn) { this._slotBtn.remove(); this._slotBtn = null; }
+      this._closePop();
+      return;
+    }
+    const anchor = SceneRec._discBtn || SceneRec._pauseBtn || b;
+    if (!this._slotBtn || !this._slotBtn.isConnected) {
+      const k = document.createElement("button");
+      k.type = "button"; k.className = "scene-take-btn scene-view-btn rc-slot";
+      k.addEventListener("click", () => this._slotTap());
+      this._slotBtn = k;
+    }
+    if (this._slotBtn.previousElementSibling !== anchor) anchor.insertAdjacentElement("afterend", this._slotBtn);
+    const t = this._eff();
+    let lbl, name;
+    if (t === "stik") { const n = this.motions.length; lbl = this._ic("stik") + (n ? "<span>" + n + "</span>" : ""); name = "Stik"; }
+    else if (t === "lapis") { lbl = SceneRec._lapisIc("layers") + "<span>" + ((rec.takes ? rec.takes.length : 0) + 1) + "</span>"; name = "Lapis baru"; }
+    else { lbl = SceneRec._lapisIc("eye"); name = "Lihat dan atur lapis"; }
+    if (this._slotBtn.dataset.l !== lbl) { this._slotBtn.dataset.l = lbl; this._slotBtn.innerHTML = lbl; }
+    this._slotBtn.title = name;
+    this._slotBtn.setAttribute("aria-label", name + ". Ketuk 2 kali untuk ganti fitur");
+    this._slotBtn.classList.toggle("on", t === "mata" && !!SceneRec._lpOpen);
+    this._slotBtn.disabled = !!this._busy;
+  },
+
+  _hasData() { return this.motions.length > 0 || this.groups.some(g => g.steps.some(st => st.length)); },
+
+  // Ketuk 1x = jalankan fitur di slot. Ketuk 2x cepat = buka pilihan fitur.
+  _slotTap() {
+    const now = performance.now();
+    if (this._tapT && now - this._tapT < 350) {
+      clearTimeout(this._tapId); this._tapT = 0;
+      if (this._pop) this._closePop(); else this._openPop();
+      return;
+    }
+    this._tapT = now;
+    this._tapId = setTimeout(() => {
+      this._tapT = 0;
+      if (this._pop) { this._closePop(); return; }
+      const t = this._eff();
+      if (t === "stik") this.enterStik();
+      else if (t === "lapis") SceneRec._takeNew();
+      else SceneRec._viewOpen();
+    }, 320);
+  },
+
+  _openPop() {
+    const page = document.querySelector(".editor-page");
+    if (!page || !this._slotBtn) return;
+    if (!this._popBound) {
+      this._popBound = true;
+      document.addEventListener("pointerdown", (e) => { if (this._pop && !(e.target.closest && e.target.closest("#rc-pop, .rc-slot"))) this._closePop(); }, true);
+    }
+    const live = this._isLive();
+    const cur = this._eff();
+    const pop = document.createElement("div");
+    pop.id = "rc-pop";
+    [["stik", "Stik", this._ic("stik"), live], ["lapis", "Lapis", SceneRec._lapisIc("layers"), live], ["mata", "Mata", SceneRec._lapisIc("eye"), live]].forEach(o => {
+      const bt = document.createElement("button");
+      bt.type = "button";
+      bt.className = "rc-pop-btn" + (o[0] === cur ? " on" : "");
+      bt.innerHTML = o[2] + "<span>" + o[1] + "</span>";
+      bt.disabled = !o[3];
+      bt.title = o[1];
+      bt.addEventListener("click", () => {
+        this._tool = o[0];
+        this._closePop();
+        try { SceneRec._render(); } catch (err) { /* abaikan */ }
+      });
+      pop.appendChild(bt);
+    });
+    page.appendChild(pop);
+    this._pop = pop;
+  },
+
+  _closePop() {
+    if (this._pop) { this._pop.remove(); this._pop = null; }
+  },
+
+  // ---------- pindah tahap ----------
+  _go(stage) {
+    this.stage = stage;
+    this.page = stage !== null;
+    this.active = stage === "stik";
+    if (this.active) this._mount(); else this._unmount();
+    try { SceneRec._render(); } catch (err) { /* abaikan */ }
+    this._renderBar();
+    try { if (typeof HistoryEngine !== "undefined") HistoryEngine.updateButtons(); } catch (err) { /* abaikan */ }
+  },
+
+  // Stik saat merekam: Jeda otomatis (jam rekam berhenti), lalu gambar stik. Setelah selesai tekan Lanjut seperti biasa.
+  enterStik() {
+    const rec = SceneRec._rec;
+    if (this.page || this._busy || !rec || rec.retake || rec.cd) return;
+    if (!rec.paused) SceneRec._pause();
+    if (!SceneRec._rec || !SceneRec._rec.paused) return;
+    this.openStik();
+  },
+
+  // Keluar dari tahap stik (kembali ke Jeda). Mesh yang dibuat tapi tidak dipakai dibuang; gerakan yang sudah dipakai tetap.
+  _leaveStik() {
+    this.stopPreview(true);
+    this._unmount();
+    const keep = new Set();
+    this.motions.forEach(m => m.layers.forEach(L => keep.add(L.meshId)));
+    this.discardMeshes(keep);
+    this.groups = []; this.gi = 0;
+    this.stage = null; this.page = false; this.active = false;
+    this._renderBar();
+    try { SceneRec._render(); } catch (err) { /* abaikan */ }
+    try { if (typeof HistoryEngine !== "undefined") HistoryEngine.updateButtons(); } catch (err) { /* abaikan */ }
+  },
+
+  cancelAll() { this._leaveStik(); },
+
+  // ---------- karakter ----------
+  _newGroup() {
+    const used = this.groups.map(g => g.color);
+    const color = this.PALETTE.find(c => used.indexOf(c) < 0) || this.PALETTE[this.groups.length % this.PALETTE.length];
+    const g = { id: "g" + Date.now().toString(36) + this.groups.length, color, layerIds: [], steps: [[]], k: 0, redo: [] };
+    this.groups.push(g);
+    this.gi = this.groups.length - 1;
+    this._pickLayers(g);
+    return g;
+  },
+
+  // Layer karakter diambil dari panel Layer asli: layer aktif, atau yang dicentang kalau panel sedang multi-pilih.
+  // Terkunci begitu stik awal mulai digambar. Layer milik karakter lain tidak ikut.
+  _pickLayers(g) {
+    const proj = ProjectStore.getProject();
+    if (!g || !proj || g.k > 0 || g.steps[0].length) return;
+    let ids = [];
+    try { if (typeof LayerPanel !== "undefined" && LayerPanel.multiSelectMode && LayerPanel.selectedLayerIds.length) ids = LayerPanel.selectedLayerIds.slice(); } catch (err) { /* abaikan */ }
+    if (!ids.length) { const l = ProjectStore.getActiveLayer(); if (l) ids = [l.id]; }
+    g.layerIds = ids.filter(id => proj.layers.some(l => l.id === id && !l.seqEdit) && !this.groups.some(o => o !== g && o.layerIds.indexOf(id) >= 0));
+  },
+
+  openStik() {
+    if (this._busy) return;
+    if (!this.groups.length) this._newGroup();
+    this._go("stik");
+    this._changed();
+  },
+
+  // ---------- Undo / Redo biasa (tombol topbar) ----------
+  canUndo() { const g = this._g(); return !!(this.active && g && (g.steps[g.k].length > 0 || g.k > 0)); },
+  canRedo() { const g = this._g(); return !!(this.active && g && g.redo.length > 0 && g.redo[g.redo.length - 1].k === g.k); },
+
+  undoStroke() {
+    const g = this._g();
+    if (!this.active || !g) return;
+    const cur = g.steps[g.k];
+    if (cur.length) g.redo.push({ k: g.k, s: cur.pop() });
+    else if (g.k > 0) { g.steps.pop(); g.k--; g.redo = []; }
+    this._changed();
+  },
+
+  redoStroke() {
+    const g = this._g();
+    if (!this.canRedo()) return;
+    g.steps[g.k].push(g.redo.pop().s);
+    this._changed();
+  },
+
+  _changed() {
+    this._redraw();
+    this._renderBar();
+    try { if (typeof HistoryEngine !== "undefined") HistoryEngine.updateButtons(); } catch (err) { /* abaikan */ }
+  },
+
+  // ---------- pena stik ----------
+  // Saat merekam, canvas di layar tidak di-zoom: yang di-zoom/digeser isi layer lewat kamera Scene (Zoom Isi).
+  // Stik disimpan di koordinat ISI (kamera dibalik waktu menggambar) dan dikenai kamera yang sama saat ditampilkan,
+  // jadi garis stik ikut zoom/geser gambar. Kamera diambil dari layer pertama karakter (atau layer aktif).
+  _camFor(g) {
+    try {
+      const proj = ProjectStore.getProject();
+      const id = g && g.layerIds[0];
+      const layer = (id && proj.layers.find(l => l.id === id)) || ProjectStore.getActiveLayer();
+      const ef = layer && CanvasEngine._camEffFor ? CanvasEngine._camEffFor(layer) : null;
+      return ef && ef.s > 0 ? ef : null;
+    } catch (err) { return null; }
+  },
+  _fwd(p, ef) {
+    if (!ef) return p;
+    const W = CanvasEngine.visibleCanvas.width, H = CanvasEngine.visibleCanvas.height;
+    const dx = p.x - W / 2, dy = p.y - H / 2, co = Math.cos(ef.r), sn = Math.sin(ef.r);
+    return { x: W / 2 + ef.tx + ef.s * (co * dx - sn * dy), y: H / 2 + ef.ty + ef.s * (sn * dx + co * dy) };
+  },
+  _toContent(p, g) {
+    const ef = this._camFor(g);
+    if (!ef) return p;
+    const W = CanvasEngine.visibleCanvas.width, H = CanvasEngine.visibleCanvas.height;
+    const dx = p.x - W / 2 - ef.tx, dy = p.y - H / 2 - ef.ty, co = Math.cos(-ef.r), sn = Math.sin(-ef.r);
+    return { x: W / 2 + (co * dx - sn * dy) / ef.s, y: H / 2 + (sn * dx + co * dy) / ef.s };
+  },
+
+  _toScreen(p, g) {
+    const c = CanvasEngine.visibleCanvas, r = CanvasEngine.getViewRect();
+    const q = this._fwd(p, this._camFor(g));
+    let x = q.x, y = q.y;
+    if (CanvasEngine.canvasFlip && CanvasEngine.canvasFlip.h) x = c.width - x;
+    if (CanvasEngine.canvasFlip && CanvasEngine.canvasFlip.v) y = c.height - y;
+    return { x: r.left + x * r.width / c.width, y: r.top + y * r.height / c.height };
+  },
+
+  _mount() {
+    if (this._d) return;
+    const page = document.querySelector(".editor-page");
+    if (!page) return;
+    const cv = document.createElement("canvas");
+    cv.id = "recorde-cv";
+    const dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
+    page.appendChild(cv);
+    const sh = document.createElement("div");
+    sh.id = "recorde-shield";
+    const ub = document.getElementById("topbar-undo");
+    sh.style.top = (ub ? Math.max(0, Math.round(ub.getBoundingClientRect().bottom + 4)) : 56) + "px";   // topbar (Undo/Redo) tetap bisa diketuk
+    const d = this._d = { cv, sh, dpr, pid: null, cur: null };
+    const Z = () => (typeof ZoomEngine !== "undefined" ? ZoomEngine : null);
+    const two = () => { const z = Z(); return !!(z && z.pointers && z.pointers.size >= 2); };
+    sh.addEventListener("pointerdown", (e) => {
+      const z = Z();
+      if (z) { try { z.onPointerDown(e); } catch (err) { /* abaikan */ } }
+      if (two()) { d.cur = null; d.pinched = true; this._redraw(); return; }      // 2 jari = zoom/geser canvas, bukan gambar
+      if (d.pid !== null || this._pv) return;
+      d.pinched = false;
+      e.preventDefault();
+      this._pickLayers(this._g());          // ambil layer terpilih di panel Layer sebelum goresan pertama
+      d.pid = e.pointerId;
+      try { sh.setPointerCapture(e.pointerId); } catch (err) { /* abaikan */ }
+      d.cur = [this._toContent(CanvasEngine.getPointerPos(e), this._g())];
+      this._redraw();
+    });
+    sh.addEventListener("pointermove", (e) => {
+      const z = Z();
+      if (z) { try { z.onPointerMove(e); } catch (err) { /* abaikan */ } }
+      if (two()) return;
+      if (e.pointerId !== d.pid || !d.cur) return;
+      e.preventDefault();
+      const p = this._toContent(CanvasEngine.getPointerPos(e), this._g()), l = d.cur[d.cur.length - 1];
+      if (Math.hypot(p.x - l.x, p.y - l.y) >= 2) { d.cur.push(p); this._redraw(); }
+    });
+    const up = (e) => {
+      const z = Z();
+      if (z) { try { z.onPointerUp(e); } catch (err) { /* abaikan */ } }
+      if (e.pointerId !== d.pid) return;
+      d.pid = null;
+      const g = this._g();
+      if (g && !d.pinched && d.cur && SceneStik._len(d.cur) >= 8) { g.steps[g.k].push(d.cur); g.redo = []; }
+      d.cur = null;
+      this._changed();
+    };
+    sh.addEventListener("pointerup", up);
+    sh.addEventListener("pointercancel", up);
+    page.appendChild(sh);
+    // Gambar stik mengikuti zoom/geser canvas: gambar ulang tiap tampilan berubah.
+    let last = "";
+    const loop = () => {
+      if (this._d !== d) return;
+      try {
+        const r = CanvasEngine.getViewRect();
+        const ef = this._camFor(this._g());      // saat rekam: yang berubah itu kamera isi layer, bukan ukuran canvas
+        const key = [r.left, r.top, r.width, r.height, ef ? ef.s : 1, ef ? ef.tx : 0, ef ? ef.ty : 0, ef ? ef.r : 0].map(v => Math.round(v * 1000)).join("|");
+        if (key !== last) { last = key; this._redraw(); }
+      } catch (err) { /* abaikan */ }
+      d.raf = requestAnimationFrame(loop);
+    };
+    d.raf = requestAnimationFrame(loop);
+  },
+
+  _unmount() {
+    if (this._d && this._d.raf) cancelAnimationFrame(this._d.raf);
+    try { if (typeof ZoomEngine !== "undefined") ZoomEngine._justEndedPinch = false; } catch (err) { /* abaikan */ }
+    this._d = null;
+    document.querySelectorAll("#recorde-shield, #recorde-cv, #recorde-pvshield").forEach(e => e.remove());
+  },
+
+  _redraw() {
+    const d = this._d, g = this._g();
+    if (!d || !g) return;
+    const ctx = d.cv.getContext("2d");
+    ctx.setTransform(d.dpr, 0, 0, d.dpr, 0, 0);
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    if (this._pv) return;
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    let gg = g;      // karakter yang sedang digambar (kameranya dipakai tiap garis)
+    const path = (pts) => { ctx.beginPath(); pts.forEach((p, i) => { const s = this._toScreen(p, gg); if (i) ctx.lineTo(s.x, s.y); else ctx.moveTo(s.x, s.y); }); ctx.stroke(); };
+    const tag = (pts, n, col) => { const s = this._toScreen(pts[0], gg); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(s.x, s.y, 9, 0, 6.3); ctx.fill(); ctx.fillStyle = "#fff"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(n), s.x, s.y + 0.5); };
+    // karakter lain: stik awalnya samar, dengan warna masing-masing
+    this.groups.forEach((o, i) => {
+      if (i === this.gi) return;
+      ctx.globalAlpha = 0.35; ctx.lineWidth = 4; ctx.strokeStyle = o.color;
+      gg = o;
+      o.steps[0].forEach(st => path(st));
+      gg = g;
+      ctx.globalAlpha = 1;
+    });
+    if (g.k > 0) {      // stik sebelumnya (karakter ini): bayangan abu-abu bernomor
+      const prev = g.steps[g.k - 1];
+      ctx.setLineDash([6, 6]); ctx.lineWidth = 3; ctx.strokeStyle = "rgba(90,90,90,0.55)";
+      prev.forEach(st => path(st));
+      ctx.setLineDash([]);
+      prev.forEach((st, i) => tag(st, i + 1, "rgba(90,90,90,0.8)"));
+    }
+    ctx.lineWidth = 5; ctx.strokeStyle = g.color;
+    const cur = g.steps[g.k];
+    cur.forEach(st => path(st));
+    if (d.cur && d.cur.length > 1) path(d.cur);
+    cur.forEach((st, i) => tag(st, i + 1, g.color));
+  },
+
+  // ---------- Lihat (pratinjau gerakan) ----------
+  async togglePreview() {
+    if (this._pv) { this.stopPreview(); return; }
+    if (this._busy) return;
+    this._busy = true; this._renderBar();
+    let ms = null;
+    try { ms = await this.prepare(); } catch (err) { console.error("Recorde prepare gagal:", err); alert("Gagal menghitung gerakan: " + (err && err.message ? err.message : err)); }
+    this._busy = false;
+    if (!ms) { this._renderBar(); alert("Belum ada karakter yang siap. Tiap karakter butuh stik awal + minimal satu stik pose dengan jumlah goresan sama."); return; }
+    const project = ProjectStore.getProject();
+    const fps = project && project.fps > 0 ? project.fps : 12;
+    const total = Math.max.apply(null, ms.map(m => m.total));
+    this._reset(ms);
+    const page = document.querySelector(".editor-page");
+    const sh = document.createElement("div");
+    sh.id = "recorde-pvshield";
+    sh.addEventListener("pointerdown", (e) => { e.preventDefault(); this.stopPreview(); });
+    if (page) page.appendChild(sh);
+    const pv = this._pv = { ms, total, fps, t0: performance.now(), raf: 0 };
+    const loop = () => {
+      if (this._pv !== pv) return;
+      const f = (performance.now() - pv.t0) / 1000 * fps;
+      if (f >= total + fps * 0.4) { this.stopPreview(); return; }    // tahan sebentar di pose akhir lalu berhenti
+      this._apply(ms, Math.min(f, total - 1));
+      pv.raf = requestAnimationFrame(loop);
+    };
+    pv.raf = requestAnimationFrame(loop);
+    this._redraw(); this._renderBar();
+  },
+
+  stopPreview(silent) {
+    const pv = this._pv;
+    if (!pv) return;
+    this._pv = null;
+    if (pv.raf) cancelAnimationFrame(pv.raf);
+    document.querySelectorAll("#recorde-pvshield").forEach(e => e.remove());
+    this._reset(pv.ms);
+    this._apply(pv.ms, 0);          // balik ke bentuk awal
+    if (!silent) { this._redraw(); this._renderBar(); }
+  },
+
+  // ---------- centang: simpan gerakan lalu kembali ke halaman persiapan ----------
+  async commit() {
+    if (this._busy) return;
+    this.stopPreview(true);
+    this._busy = true; this._renderBar();
+    let ms = null;
+    try { ms = await this.prepare(); } catch (err) { console.error("Recorde prepare gagal:", err); alert("Gagal menghitung gerakan: " + (err && err.message ? err.message : err)); }
+    this._busy = false;
+    if (!ms) { this._renderBar(); alert("Belum ada karakter yang siap."); return; }
+    const rec = SceneRec._rec;      // Mesh baru dibuat setelah rekam mulai: catat bentuk aslinya supaya Stop membalikkannya
+    if (rec && Array.isArray(rec.mOrig)) ms.forEach(m => m.layers.forEach(L => {
+      if (!rec.mOrig.some(o => o.meshId === L.meshId)) rec.mOrig.push({ kind: "mesh", layerId: L.layerId, meshId: L.meshId, v: L.samples[0].v.map(p => ({ x: p.x, y: p.y })) });
+    }));
+    this.motions = this.motions.concat(ms);      // gerakan baru mulai jalan saat Lanjut; yang lama tetap berjalan
+    this._leaveStik();
+  },
+
+// ---------- bar ----------
+  // Persiapan: tidak ada bar sendiri (semuanya di laci rekam). Stik: bar menutupi laci (lihat scenerecorde.css, body.rc-stik).
+  _renderBar() {
+    const page = document.querySelector(".editor-page");
+    let bar = document.getElementById("recorde-bar");
+    document.body.classList.toggle("rc-stik", !!(this.page && this.stage === "stik"));
+    if (!this.page || this.stage !== "stik" || !page) { if (bar) bar.remove(); return; }
+    if (!bar) { bar = document.createElement("div"); bar.id = "recorde-bar"; page.appendChild(bar); }
+    bar.textContent = "";
+    this._barStik(bar, (t, c, x) => SceneRec._el(t, c, x));
+  },
+
+  _barStik(bar, E) {
+    const proj = ProjectStore.getProject();
+    const g = this._g();
+    if (!g || !proj) return;
+    this._pickLayers(g);
+    const lock = this._busy || !!this._pv;
+    const rest = g.steps[0].length, cur = g.steps[g.k].length;
+    // Baris 1: petunjuk + keluar ke persiapan
+    const head = E("div", "rc-row");
+    const info = E("div", "rc-info");
+    info.appendChild(E("div", "rc-title", g.k === 0 ? "Gambar stik awal di atas karakter" : "Gambar stik pose " + g.k + " (" + cur + "/" + rest + " goresan)"));
+    const names = g.layerIds.map(id => { const l = proj.layers.find(x => x.id === id); return l && l.name ? l.name : "Layer"; });
+    const nm = names.length ? names.slice(0, 2).join(", ") + (names.length > 2 ? " +" + (names.length - 2) : "") : "Pilih layer di panel Layer";
+    info.appendChild(E("div", "rc-hint", nm + (g.k === 0 ? " · satu goresan per bagian" : " · urutan sama dengan nomor abu-abu")));
+    head.appendChild(info);
+    const back = E("button", "su-btn su-sm"); back.type = "button"; back.innerHTML = this._ic("x"); back.setAttribute("aria-label", "Keluar dari stik"); back.disabled = lock;
+    back.addEventListener("click", () => this._leaveStik());
+    head.appendChild(back);
+    bar.appendChild(head);
+    // Baris 2: karakter | hapus karakter | panah lanjut
+    const row = E("div", "rc-row");
+    const tabs = E("div", "rc-chips");
+    this.groups.forEach((o, i) => {
+      const t = E("button", "rc-chip rc-tab" + (i === this.gi ? " on" : ""), "● Karakter " + (i + 1)); t.type = "button";
+      t.style.borderColor = o.color; t.style.color = i === this.gi ? "#fff" : o.color;
+      if (i === this.gi) t.style.background = o.color;
+      t.addEventListener("click", () => { if (lock) return; this.gi = i; this._pickLayers(this._g()); this._changed(); });
+      tabs.appendChild(t);
+    });
+    const add = E("button", "rc-chip", "+ Karakter"); add.type = "button";
+    add.addEventListener("click", () => { if (lock) return; this._newGroup(); this._changed(); });
+    tabs.appendChild(add);
+    row.appendChild(tabs);
+    if (this.groups.length > 1 || g.steps[0].length) {
+      const del = E("button", "su-btn su-sm"); del.type = "button"; del.innerHTML = this._ic("trash"); del.setAttribute("aria-label", "Hapus karakter ini");
+      del.disabled = lock;
+      del.addEventListener("click", () => {
+        if (!confirm("Hapus Karakter " + (this.gi + 1) + "?")) return;
+        this.groups.splice(this.gi, 1);
+        if (!this.groups.length) this._newGroup();
+        this.gi = Math.min(this.gi, this.groups.length - 1);
+        this._changed();
+      });
+      row.appendChild(del);
+    }
+    const nx = E("button", "su-btn su-sm su-main"); nx.type = "button"; nx.innerHTML = this._ic("arrow");
+    nx.setAttribute("aria-label", g.k === 0 ? "Lanjut ke stik pose" : "Tambah stik pose berikutnya");
+    nx.disabled = lock || (g.k === 0 ? cur < 1 : cur !== rest);
+    nx.addEventListener("click", () => { g.steps.push([]); g.k++; g.redo = []; this._changed(); });
+    row.appendChild(nx);
+    bar.appendChild(row);
+    // Baris 3: Lihat + centang (muncul kalau ada karakter yang siap)
+    if (this._validAll().length) {
+      const r2 = E("div", "rc-row");
+      const lihat = E("button", "su-btn su-sm", ""); lihat.type = "button";
+      lihat.innerHTML = this._ic(this._pv ? "stop" : "play") + "<span>" + (this._busy && !this._pv ? "Menghitung…" : (this._pv ? "Berhenti" : "Lihat")) + "</span>";
+      lihat.disabled = this._busy && !this._pv;
+      lihat.addEventListener("click", () => this.togglePreview());
+      const ok = E("button", "su-btn su-sm su-main", ""); ok.type = "button";
+      ok.innerHTML = this._ic("ok") + "<span>Pakai gerakan ini</span>";
+      ok.disabled = lock;
+      ok.addEventListener("click", () => this.commit());
+      r2.appendChild(lihat); r2.appendChild(ok);
+      bar.appendChild(r2);
+    }
+  }
+}, "SceneRecorde");
+
+/* ======================================================================
+   FILE ASAL: sceneline.js   (76 baris)   [100/523]
    ====================================================================== */
 /*
   sceneline.js
@@ -9664,7 +12139,7 @@ const SceneLine = {
 };
 
 /* ======================================================================
-   FILE ASAL: sceneline-open.js   (77 baris)   [90/492]
+   FILE ASAL: sceneline-open.js   (77 baris)   [101/523]
    ====================================================================== */
 /*
   sceneline-open.js
@@ -9745,7 +12220,7 @@ Modul.extend(SceneLine, "sceneline-open.js", {
 }, "SceneLine");
 
 /* ======================================================================
-   FILE ASAL: sceneline-base.js   (76 baris)   [91/492]
+   FILE ASAL: sceneline-base.js   (76 baris)   [102/523]
    ====================================================================== */
 /*
   sceneline-base.js
@@ -9825,7 +12300,7 @@ Modul.extend(SceneLine, "sceneline-base.js", {
 }, "SceneLine");
 
 /* ======================================================================
-   FILE ASAL: sceneline-build.js   (98 baris)   [92/492]
+   FILE ASAL: sceneline-build.js   (98 baris)   [103/523]
    ====================================================================== */
 /*
   sceneline-build.js
@@ -9927,7 +12402,7 @@ Modul.extend(SceneLine, "sceneline-build.js", {
 }, "SceneLine");
 
 /* ======================================================================
-   FILE ASAL: sceneline-buildmenu.js   (107 baris)   [93/492]
+   FILE ASAL: sceneline-buildmenu.js   (109 baris)   [104/523]
    ====================================================================== */
 /*
   sceneline-buildmenu.js
@@ -9960,6 +12435,7 @@ Modul.extend(SceneLine, "sceneline-buildmenu.js", {
       speed: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 3h5"/>',
       move: '<path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18"/>',
       del: '<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/>',
+      repeat: '<path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>',
       cancel: '<path d="M6 6l12 12M18 6L6 18"/>'
     };
     return '<svg class="sl-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
@@ -9986,6 +12462,7 @@ Modul.extend(SceneLine, "sceneline-buildmenu.js", {
     this._mbtn(menu, "content", "Edit isi", "Buang gerakan satu layer atau satu Mesh dari bagian yang dipilih", "", () => this._openTracks());
     this._mbtn(menu, "reposition", "Reposisi", "Geser posisi satu layer di bagian yang dipilih", "", () => this._openPos());
     this._mbtn(menu, "retake", "Retake", "Rekam ulang bagian yang dipilih", "", () => this._retakeSel());
+    this._mbtn(menu, "repeat", "Ulangi", "Ulangi gerakan bagian yang dipilih", "", () => this._openRepeat());
     this._mbtn(menu, "name", "Nama", "Ganti nama Scene ini", "", () => { if (this._sel) SceneRec._rename(this._sel.id); });
     this._mbtn(menu, "dup", "Duplikat", "Duplikat bagian yang dipilih", "", () => this._dupSel());
     this._mbtn(menu, "speed", "Kecepatan", "Atur kecepatan bagian yang dipilih", "", () => { this._speedMode = true; this._syncMenu(); });
@@ -10038,7 +12515,7 @@ Modul.extend(SceneLine, "sceneline-buildmenu.js", {
 }, "SceneLine");
 
 /* ======================================================================
-   FILE ASAL: sceneline-draw.js   (126 baris)   [94/492]
+   FILE ASAL: sceneline-draw.js   (126 baris)   [105/523]
    ====================================================================== */
 /*
   sceneline-draw.js
@@ -10168,7 +12645,7 @@ Modul.extend(SceneLine, "sceneline-draw.js", {
 }, "SceneLine");
 
 /* ======================================================================
-   FILE ASAL: sceneline-select.js   (229 baris)   [95/492]
+   FILE ASAL: sceneline-select.js   (229 baris)   [106/523]
    ====================================================================== */
 /*
   sceneline-select.js
@@ -10401,7 +12878,7 @@ Modul.extend(SceneLine, "sceneline-select.js", {
 }, "SceneLine");
 
 /* ======================================================================
-   FILE ASAL: sceneline-gesture.js   (162 baris)   [96/492]
+   FILE ASAL: sceneline-gesture.js   (162 baris)   [107/523]
    ====================================================================== */
 /*
   sceneline-gesture.js
@@ -10567,7 +13044,7 @@ Modul.extend(SceneLine, "sceneline-gesture.js", {
 }, "SceneLine");
 
 /* ======================================================================
-   FILE ASAL: sceneline-play.js   (74 baris)   [97/492]
+   FILE ASAL: sceneline-play.js   (74 baris)   [108/523]
    ====================================================================== */
 /*
   sceneline-play.js
@@ -10645,7 +13122,7 @@ Modul.extend(SceneLine, "sceneline-play.js", {
 }, "SceneLine");
 
 /* ======================================================================
-   FILE ASAL: sceneline-history.js   (114 baris)   [98/492]
+   FILE ASAL: sceneline-history.js   (114 baris)   [109/523]
    ====================================================================== */
 /*
   sceneline-history.js
@@ -10763,7 +13240,7 @@ Modul.extend(SceneLine, "sceneline-history.js", {
 }, "SceneLine");
 
 /* ======================================================================
-   FILE ASAL: sceneline-edit.js   (183 baris)   [99/492]
+   FILE ASAL: sceneline-edit.js   (183 baris)   [110/523]
    ====================================================================== */
 /*
   sceneline-edit.js
@@ -10950,7 +13427,7 @@ Modul.extend(SceneLine, "sceneline-edit.js", {
 }, "SceneLine");
 
 /* ======================================================================
-   FILE ASAL: sceneline-pos.js   (154 baris)   [100/492]
+   FILE ASAL: sceneline-pos.js   (154 baris)   [111/523]
    ====================================================================== */
 /*
   sceneline-pos.js
@@ -11108,7 +13585,140 @@ Modul.extend(SceneLine, "sceneline-pos.js", {
 }, "SceneLine");
 
 /* ======================================================================
-   FILE ASAL: sceneline-audio.js   (105 baris)   [101/492]
+   FILE ASAL: sceneline-repeat.js   (129 baris)   [112/523]
+   ====================================================================== */
+/*
+  sceneline-repeat.js
+  TUGAS     : panel Ulangi Gerak di menu timeline: pilih layer/Mesh, lalu pilih sampai mana diulang (xN, sampai playhead, sampai ujung Scene)
+  BAGIAN DARI: SceneLine
+  DIPANGGIL OLEH: sceneline-buildmenu.js (tombol Ulangi)
+  MEMANGGIL : SceneEdit.repeatRange, SceneEdit._span/_toFrame, sceneline-history (_afterEdit, _toast), SceneLine._time
+  EVENT     : tidak ada
+  KALAU RUSAK: Panel Ulangi tidak muncul / tombol tujuan tidak mengubah Scene / playhead tidak terbaca sebagai tujuan
+  CARA PAKAI: pilih satu siklus gerakan di timeline (geser pegangan), tap Ulangi, centang layer, lalu pilih tujuan.
+              "Sampai playhead": geser timeline sampai garis tengah (playhead) ada di tempat berhenti yang kamu mau, lalu tap.
+*/
+Modul.extend(SceneLine, "sceneline-repeat.js", {
+  _openRepeat() {
+    const sel = this._sel;
+    if (!sel || this._recording()) return;
+    const sc = SceneRec._list().find(s => s.id === sel.id);
+    if (!sc) return;
+    this._rep = { sceneId: sel.id, picks: {} };
+    const rows = this._repRows(sc);
+    if (rows.length === 1) this._rep.picks[rows[0].kind + ":" + rows[0].key] = true;
+    this._speedMode = false; this._moveMode = false; this._extMode = false; this._posMode = false;
+    this._trkMode = true;
+    this._trkScene = sel.id;
+    this._renderRepeat();
+    this._syncMenu();
+  },
+
+  // Jalur yang punya gerakan: layer (pos) dan Mesh / Mesh+ (mesh).
+  _repRows(sc) {
+    const project = ProjectStore.getProject();
+    const rc = (sc && sc.recording) || {};
+    const rows = [];
+    (Array.isArray(rc.tracks) ? rc.tracks : []).forEach(t => {
+      if (!t || !Array.isArray(t.samples) || !t.samples.length) return;
+      const ly = project && project.layers.find(l => l.id === t.layerId);
+      rows.push({ kind: "pos", key: t.layerId, label: (ly ? ly.name : "Layer") + " · gerak" });
+    });
+    (Array.isArray(rc.meshTracks) ? rc.meshTracks : []).forEach(t => {
+      if (!t || !Array.isArray(t.samples) || !t.samples.length) return;
+      let nm = "Mesh";
+      if (t.kind === "meshplus") {
+        const mt = project && (project.meshTransforms || []).find(m => m.id === t.meshId);
+        if (mt && mt.name) nm = mt.name;
+      } else {
+        const ly = project && project.layers.find(l => l.id === t.layerId);
+        const m = ly && (ly.meshAreas || []).find(x => x.id === t.meshId);
+        nm = (ly ? ly.name + " / " : "") + (m && m.name ? m.name : "Mesh");
+      }
+      rows.push({ kind: "mesh", key: [t.kind, t.layerId, t.meshId].join("|"), label: nm + " · bentuk" });
+    });
+    return rows;
+  },
+
+  _renderRepeat() {
+    const pill = document.querySelector(".sl-p-trk");
+    const st = this._rep;
+    if (!pill || !st) return;
+    const sc = SceneRec._list().find(s => s.id === st.sceneId);
+    const rows = this._repRows(sc);
+    pill.textContent = "";
+    const done = this._mk("button", "sl-menu-btn", "Selesai");
+    done.type = "button";
+    done.addEventListener("click", () => { this._trkMode = false; this._rep = null; this._syncMenu(); });
+    if (!rows.length) {
+      pill.appendChild(this._mk("span", "sl-pill-text", "Scene ini belum punya gerakan layer/Mesh"));
+      pill.appendChild(done);
+      return;
+    }
+    pill.appendChild(this._mk("span", "sl-pill-text", "1) Centang yang mau diulang:"));
+    rows.forEach(r => {
+      const k = r.kind + ":" + r.key;
+      const b = this._mk("button", "sl-menu-btn sl-trk-btn" + (st.picks[k] ? " sl-on" : ""), (st.picks[k] ? "✓ " : "") + r.label);
+      b.type = "button";
+      b.setAttribute("aria-label", "Ulangi " + r.label);
+      b.setAttribute("aria-pressed", st.picks[k] ? "true" : "false");
+      b.addEventListener("click", () => { st.picks[k] = !st.picks[k]; this._renderRepeat(); });
+      pill.appendChild(b);
+    });
+    pill.appendChild(this._mk("span", "sl-pill-text", "2) Ulangi sampai mana (bagian yang dipilih = 1 siklus):"));
+    [["×2", "x", 2], ["×3", "x", 3], ["×4", "x", 4], ["×6", "x", 6], ["Sampai playhead", "ph", 0], ["Sampai ujung Scene", "end", 0]].forEach(a => {
+      const b = this._mk("button", "sl-menu-btn sl-trk-btn", a[0]);
+      b.type = "button";
+      b.setAttribute("aria-label", "Ulangi gerakan: " + a[0]);
+      b.addEventListener("click", () => this._repeatApply(a[1], a[2]));
+      pill.appendChild(b);
+    });
+    pill.appendChild(done);
+  },
+
+  _repeatApply(mode, n) {
+    const sel = this._sel;
+    const st = this._rep;
+    if (!sel || !st || this._recording() || typeof SceneEdit === "undefined") return;
+    const picks = Object.keys(st.picks).filter(k => st.picks[k]).map(k => {
+      const i = k.indexOf(":");
+      return { kind: k.slice(0, i), key: k.slice(i + 1) };
+    });
+    if (!picks.length) { this._toast("Centang dulu layer yang mau diulang", false); return; }
+    const list = SceneRec._list();
+    const sc = list.find(s => s.id === sel.id);
+    const l = this._lay(sel.id);
+    if (!sc || !l) return;
+    const { len, fa, fb } = SceneEdit._span(sc, sel.a, sel.b);
+    const L = fb - fa;
+    let E = 0;
+    if (mode === "x") E = fa + n * L;
+    else if (mode === "end") E = len;
+    else E = SceneEdit._toFrame(sc, this._time() - l.start);   // playhead (dijepit ke ujung Scene)
+    if (!(E > fb)) {
+      this._toast(mode === "ph"
+        ? "Geser timeline supaya garis tengah (playhead) ada di kanan bagian yang dipilih"
+        : "Tidak ada ruang untuk mengulang (bagian yang dipilih sudah di ujung Scene)", false);
+      return;
+    }
+    const res = SceneEdit.repeatRange(sc, sel.a, sel.b, E, picks);
+    if (!res) { this._toast("Gerakan itu tidak ketemu di Scene ini", false); return; }
+    const next = list.map(s => s.id === sc.id ? res : s);
+    if (typeof ScenePlay !== "undefined") ScenePlay.stop(true);
+    const startSec = l.start + sel.a;
+    const grew = res.lengthFrames > len;
+    this._sel = null;
+    this._trkMode = false;
+    this._rep = null;
+    SceneRec._save(next);
+    this._undo = { before: list, after: next };
+    this._afterEdit(startSec);
+    this._toast("Gerakan diulang" + (grew ? " (Scene jadi lebih panjang)" : ""), true);
+  }
+}, "SceneLine");
+
+/* ======================================================================
+   FILE ASAL: sceneline-audio.js   (105 baris)   [113/523]
    ====================================================================== */
 /*
   sceneline-audio.js
@@ -11217,7 +13827,7 @@ Modul.extend(SceneLine, "sceneline-audio.js", {
 }, "SceneLine");
 
 /* ======================================================================
-   FILE ASAL: sceneline-audiodraw.js   (109 baris)   [102/492]
+   FILE ASAL: sceneline-audiodraw.js   (109 baris)   [114/523]
    ====================================================================== */
 /*
   sceneline-audiodraw.js
@@ -11330,7 +13940,7 @@ Modul.extend(SceneLine, "sceneline-audiodraw.js", {
 }, "SceneLine");
 
 /* ======================================================================
-   FILE ASAL: sceneline-audiosum.js   (122 baris)   [103/492]
+   FILE ASAL: sceneline-audiosum.js   (122 baris)   [115/523]
    ====================================================================== */
 /*
   sceneline-audiosum.js
@@ -11456,7 +14066,7 @@ Modul.extend(SceneLine, "sceneline-audiosum.js", {
 }, "SceneLine");
 
 /* ======================================================================
-   FILE ASAL: sceneline-audioclip.js   (154 baris)   [104/492]
+   FILE ASAL: sceneline-audioclip.js   (154 baris)   [116/523]
    ====================================================================== */
 /*
   sceneline-audioclip.js
@@ -11614,7 +14224,7 @@ Modul.extend(SceneLine, "sceneline-audioclip.js", {
 }, "SceneLine");
 
 /* ======================================================================
-   FILE ASAL: sceneedit.js   (27 baris)   [105/492]
+   FILE ASAL: sceneedit.js   (27 baris)   [117/523]
    ====================================================================== */
 /*
   sceneedit.js
@@ -11645,7 +14255,7 @@ Modul.extend(SceneLine, "sceneline-audioclip.js", {
 const SceneEdit = {};
 
 /* ======================================================================
-   FILE ASAL: sceneedit-time.js   (35 baris)   [106/492]
+   FILE ASAL: sceneedit-time.js   (35 baris)   [118/523]
    ====================================================================== */
 /*
   sceneedit-time.js
@@ -11684,7 +14294,7 @@ Modul.extend(SceneEdit, "sceneedit-time.js", {
 }, "SceneEdit");
 
 /* ======================================================================
-   FILE ASAL: sceneedit-mix.js   (63 baris)   [107/492]
+   FILE ASAL: sceneedit-mix.js   (63 baris)   [119/523]
    ====================================================================== */
 /*
   sceneedit-mix.js
@@ -11751,7 +14361,7 @@ Modul.extend(SceneEdit, "sceneedit-mix.js", {
 }, "SceneEdit");
 
 /* ======================================================================
-   FILE ASAL: sceneedit-cut.js   (96 baris)   [108/492]
+   FILE ASAL: sceneedit-cut.js   (96 baris)   [120/523]
    ====================================================================== */
 /*
   sceneedit-cut.js
@@ -11851,7 +14461,7 @@ Modul.extend(SceneEdit, "sceneedit-cut.js", {
 }, "SceneEdit");
 
 /* ======================================================================
-   FILE ASAL: sceneedit-join.js   (45 baris)   [109/492]
+   FILE ASAL: sceneedit-join.js   (45 baris)   [121/523]
    ====================================================================== */
 /*
   sceneedit-join.js
@@ -11900,7 +14510,7 @@ Modul.extend(SceneEdit, "sceneedit-join.js", {
 }, "SceneEdit");
 
 /* ======================================================================
-   FILE ASAL: sceneedit-delete.js   (35 baris)   [110/492]
+   FILE ASAL: sceneedit-delete.js   (35 baris)   [122/523]
    ====================================================================== */
 /*
   sceneedit-delete.js
@@ -11939,7 +14549,7 @@ Modul.extend(SceneEdit, "sceneedit-delete.js", {
 }, "SceneEdit");
 
 /* ======================================================================
-   FILE ASAL: sceneedit-split.js   (71 baris)   [111/492]
+   FILE ASAL: sceneedit-split.js   (71 baris)   [123/523]
    ====================================================================== */
 /*
   sceneedit-split.js
@@ -12014,7 +14624,7 @@ Modul.extend(SceneEdit, "sceneedit-split.js", {
 }, "SceneEdit");
 
 /* ======================================================================
-   FILE ASAL: sceneedit-duplicate.js   (19 baris)   [112/492]
+   FILE ASAL: sceneedit-duplicate.js   (19 baris)   [124/523]
    ====================================================================== */
 /*
   sceneedit-duplicate.js
@@ -12037,7 +14647,7 @@ Modul.extend(SceneEdit, "sceneedit-duplicate.js", {
 }, "SceneEdit");
 
 /* ======================================================================
-   FILE ASAL: sceneedit-trim.js   (22 baris)   [113/492]
+   FILE ASAL: sceneedit-trim.js   (22 baris)   [125/523]
    ====================================================================== */
 /*
   sceneedit-trim.js
@@ -12063,7 +14673,7 @@ Modul.extend(SceneEdit, "sceneedit-trim.js", {
 }, "SceneEdit");
 
 /* ======================================================================
-   FILE ASAL: sceneedit-retake.js   (127 baris)   [114/492]
+   FILE ASAL: sceneedit-retake.js   (127 baris)   [126/523]
    ====================================================================== */
 /*
   sceneedit-retake.js
@@ -12194,7 +14804,77 @@ Modul.extend(SceneEdit, "sceneedit-retake.js", {
 }, "SceneEdit");
 
 /* ======================================================================
-   FILE ASAL: sceneedit-shift.js   (49 baris)   [115/492]
+   FILE ASAL: sceneedit-repeat.js   (66 baris)   [127/523]
+   ====================================================================== */
+/*
+  sceneedit-repeat.js
+  TUGAS     : Ulangi Gerak: satu siklus gerakan (bagian yang dipilih) digandakan berurutan sampai frame tujuan
+  BAGIAN DARI: SceneEdit
+  DIPANGGIL OLEH: sceneline-repeat.js (_repeatApply)
+  MEMANGGIL : sceneedit-retake (_replaceSamples, _replaceMeshSamples), sceneedit-mix (_at, _mixPos, _mixMesh), sceneedit-time (_span, _clone)
+  EVENT     : tidak ada
+  KALAU RUSAK: Gerakan tidak berulang / sambungan antar siklus loncat / Scene tidak memanjang saat diulang melewati ujung
+  CATATAN   : hasilnya jadi gerakan biasa (sampel biasa), bisa di-Urungkan. Cuma layer / Mesh yang dipilih yang diulang.
+*/
+Modul.extend(SceneEdit, "sceneedit-repeat.js", {
+  // Satu siklus = frame [fa, fb) dari jalur ini, dinormalkan ke frame 0..L-1.
+  _cycleOf(samples, fa, fb, mix) {
+    const L = fb - fa;
+    const out = [{ f: 0, ...this._at(samples, fa, mix) }];
+    if (L > 1) {
+      samples.forEach(s => { if (s.f > fa && s.f < fb - 1) { const c = this._clone(s); c.f = s.f - fa; out.push(c); } });
+      out.push({ f: L - 1, ...this._at(samples, fb - 1, mix) });
+    }
+    return out;
+  },
+
+  // Siklus digandakan di frame relatif 0..R-1 (R = E - fb): siklus ke-1 mulai tepat di fb.
+  _tileCycle(cycle, L, R) {
+    const out = [];
+    for (let base = 0; base < R; base += L) {
+      cycle.forEach(c => {
+        const f = base + c.f;
+        if (f >= R) return;
+        const s = this._clone(c);
+        s.f = f;
+        out.push(s);
+      });
+    }
+    return out;
+  },
+
+  // picks = [{ kind: "pos" | "mesh", key }]  (key sama seperti Edit isi: layerId, atau kind|layerId|meshId)
+  // E = frame tujuan (tidak termasuk). Scene memanjang kalau E melewati ujung.
+  // -> Scene baru, atau null kalau tidak ada yang bisa diulang.
+  repeatRange(sc, aSec, bSec, E, picks) {
+    const { len, fa, fb } = this._span(sc, aSec, bSec);
+    const L = fb - fa;
+    E = Math.round(Number(E) || 0);
+    if (!(L >= 1) || !(E > fb) || !Array.isArray(picks) || !picks.length) return null;
+    const newLen = Math.max(len, E);
+    const R = E - fb;
+    const rc = sc.recording || {};
+    let found = false;
+    const has = (kind, key) => picks.some(p => p && p.kind === kind && p.key === key);
+    const tracks = (Array.isArray(rc.tracks) ? rc.tracks : []).map(t => {
+      if (!t || !Array.isArray(t.samples) || !t.samples.length || !has("pos", t.layerId)) return t;
+      found = true;
+      const rep = this._tileCycle(this._cycleOf(t.samples, fa, fb, this._mixPos), L, R);
+      return { ...t, samples: this._replaceSamples(t.samples, rep, fb, E, newLen) };
+    });
+    const meshTracks = (Array.isArray(rc.meshTracks) ? rc.meshTracks : []).map(t => {
+      if (!t || !Array.isArray(t.samples) || !t.samples.length || !has("mesh", [t.kind, t.layerId, t.meshId].join("|"))) return t;
+      found = true;
+      const rep = this._tileCycle(this._cycleOf(t.samples, fa, fb, this._mixMesh), L, R);
+      return { ...t, samples: this._replaceMeshSamples(t.samples, rep, fb, E, newLen) };
+    });
+    if (!found) return null;
+    return { ...sc, lengthFrames: newLen, recording: { ...rc, tracks, meshTracks } };
+  }
+}, "SceneEdit");
+
+/* ======================================================================
+   FILE ASAL: sceneedit-shift.js   (49 baris)   [128/523]
    ====================================================================== */
 /*
   sceneedit-shift.js
@@ -12247,7 +14927,7 @@ Modul.extend(SceneEdit, "sceneedit-shift.js", {
 }, "SceneEdit");
 
 /* ======================================================================
-   FILE ASAL: sceneedit-freeze.js   (45 baris)   [116/492]
+   FILE ASAL: sceneedit-freeze.js   (45 baris)   [129/523]
    ====================================================================== */
 /*
   sceneedit-freeze.js
@@ -12296,7 +14976,7 @@ Modul.extend(SceneEdit, "sceneedit-freeze.js", {
 }, "SceneEdit");
 
 /* ======================================================================
-   FILE ASAL: sceneedit-speed.js   (43 baris)   [117/492]
+   FILE ASAL: sceneedit-speed.js   (43 baris)   [130/523]
    ====================================================================== */
 /*
   sceneedit-speed.js
@@ -12343,7 +15023,7 @@ Modul.extend(SceneEdit, "sceneedit-speed.js", {
 }, "SceneEdit");
 
 /* ======================================================================
-   FILE ASAL: sceneedit-merge.js   (113 baris)   [118/492]
+   FILE ASAL: sceneedit-merge.js   (113 baris)   [131/523]
    ====================================================================== */
 /*
   sceneedit-merge.js
@@ -12460,7 +15140,7 @@ Modul.extend(SceneEdit, "sceneedit-merge.js", {
 }, "SceneEdit");
 
 /* ======================================================================
-   FILE ASAL: sceneplay.js   (42 baris)   [119/492]
+   FILE ASAL: sceneplay.js   (42 baris)   [132/523]
    ====================================================================== */
 /*
   sceneplay.js
@@ -12506,7 +15186,7 @@ const ScenePlay = {
 };
 
 /* ======================================================================
-   FILE ASAL: sceneplay-play.js   (169 baris)   [120/492]
+   FILE ASAL: sceneplay-play.js   (169 baris)   [133/523]
    ====================================================================== */
 /*
   sceneplay-play.js
@@ -12679,7 +15359,7 @@ Modul.extend(ScenePlay, "sceneplay-play.js", {
 }, "ScenePlay");
 
 /* ======================================================================
-   FILE ASAL: sceneplay-stop.js   (67 baris)   [121/492]
+   FILE ASAL: sceneplay-stop.js   (67 baris)   [134/523]
    ====================================================================== */
 /*
   sceneplay-stop.js
@@ -12750,7 +15430,7 @@ Modul.extend(ScenePlay, "sceneplay-stop.js", {
 }, "ScenePlay");
 
 /* ======================================================================
-   FILE ASAL: sceneplay-preview.js   (112 baris)   [122/492]
+   FILE ASAL: sceneplay-preview.js   (112 baris)   [135/523]
    ====================================================================== */
 /*
   sceneplay-preview.js
@@ -12866,7 +15546,7 @@ Modul.extend(ScenePlay, "sceneplay-preview.js", {
 }, "ScenePlay");
 
 /* ======================================================================
-   FILE ASAL: sceneplay-pvbind.js   (55 baris)   [123/492]
+   FILE ASAL: sceneplay-pvbind.js   (55 baris)   [136/523]
    ====================================================================== */
 /*
   sceneplay-pvbind.js
@@ -12925,7 +15605,7 @@ Modul.extend(ScenePlay, "sceneplay-pvbind.js", {
 }, "ScenePlay");
 
 /* ======================================================================
-   FILE ASAL: sceneplay-seqsteps.js   (51 baris)   [124/492]
+   FILE ASAL: sceneplay-seqsteps.js   (51 baris)   [137/523]
    ====================================================================== */
 /*
   sceneplay-seqsteps.js
@@ -12980,7 +15660,7 @@ Modul.extend(ScenePlay, "sceneplay-seqsteps.js", {
 }, "ScenePlay");
 
 /* ======================================================================
-   FILE ASAL: sceneplay-hold.js   (125 baris)   [125/492]
+   FILE ASAL: sceneplay-hold.js   (125 baris)   [138/523]
    ====================================================================== */
 /*
   sceneplay-hold.js
@@ -13109,7 +15789,7 @@ Modul.extend(ScenePlay, "sceneplay-hold.js", {
 }, "ScenePlay");
 
 /* ======================================================================
-   FILE ASAL: sceneplay-bind.js   (51 baris)   [126/492]
+   FILE ASAL: sceneplay-bind.js   (51 baris)   [139/523]
    ====================================================================== */
 /*
   sceneplay-bind.js
@@ -13164,7 +15844,7 @@ Modul.extend(ScenePlay, "sceneplay-bind.js", {
 }, "ScenePlay");
 
 /* ======================================================================
-   FILE ASAL: sceneplay-loop.js   (65 baris)   [127/492]
+   FILE ASAL: sceneplay-loop.js   (65 baris)   [140/523]
    ====================================================================== */
 /*
   sceneplay-loop.js
@@ -13233,7 +15913,7 @@ Modul.extend(ScenePlay, "sceneplay-loop.js", {
 }, "ScenePlay");
 
 /* ======================================================================
-   FILE ASAL: sceneplay-sample.js   (57 baris)   [128/492]
+   FILE ASAL: sceneplay-sample.js   (57 baris)   [141/523]
    ====================================================================== */
 /*
   sceneplay-sample.js
@@ -13294,7 +15974,7 @@ Modul.extend(ScenePlay, "sceneplay-sample.js", {
 }, "ScenePlay");
 
 /* ======================================================================
-   FILE ASAL: sceneplay-frame.js   (71 baris)   [129/492]
+   FILE ASAL: sceneplay-frame.js   (71 baris)   [142/523]
    ====================================================================== */
 /*
   sceneplay-frame.js
@@ -13369,7 +16049,7 @@ Modul.extend(ScenePlay, "sceneplay-frame.js", {
 }, "ScenePlay");
 
 /* ======================================================================
-   FILE ASAL: sceneplay-apply-mesh.js   (62 baris)   [130/492]
+   FILE ASAL: sceneplay-apply-mesh.js   (62 baris)   [143/523]
    ====================================================================== */
 /*
   sceneplay-apply-mesh.js
@@ -13435,7 +16115,7 @@ Modul.extend(ScenePlay, "sceneplay-apply-mesh.js", {
 }, "ScenePlay");
 
 /* ======================================================================
-   FILE ASAL: paintlock.js   (45 baris)   [131/492]
+   FILE ASAL: paintlock.js   (45 baris)   [144/523]
    ====================================================================== */
 /*
   paintlock.js
@@ -13484,7 +16164,7 @@ const PaintLockEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: paintlock-ants.js   (38 baris)   [132/492]
+   FILE ASAL: paintlock-ants.js   (38 baris)   [145/523]
    ====================================================================== */
 /*
   paintlock-ants.js
@@ -13526,7 +16206,7 @@ const MarchingAntsEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: paintlock-mask.js   (78 baris)   [133/492]
+   FILE ASAL: paintlock-mask.js   (78 baris)   [146/523]
    ====================================================================== */
 /*
   paintlock-mask.js
@@ -13608,7 +16288,7 @@ Modul.extend(PaintLockEngine, "paintlock-mask.js", {
 }, "PaintLockEngine");
 
 /* ======================================================================
-   FILE ASAL: paintlock-bar.js   (31 baris)   [134/492]
+   FILE ASAL: paintlock-bar.js   (31 baris)   [147/523]
    ====================================================================== */
 /*
   paintlock-bar.js
@@ -13643,7 +16323,7 @@ Modul.extend(PaintLockEngine, "paintlock-bar.js", {
 }, "PaintLockEngine");
 
 /* ======================================================================
-   FILE ASAL: paintlock-overlay.js   (42 baris)   [135/492]
+   FILE ASAL: paintlock-overlay.js   (42 baris)   [148/523]
    ====================================================================== */
 /*
   paintlock-overlay.js
@@ -13689,7 +16369,7 @@ Modul.extend(PaintLockEngine, "paintlock-overlay.js", {
 }, "PaintLockEngine");
 
 /* ======================================================================
-   FILE ASAL: lasso.js   (93 baris)   [136/492]
+   FILE ASAL: lasso.js   (93 baris)   [149/523]
    ====================================================================== */
 /*
   lasso.js
@@ -13786,7 +16466,7 @@ sourcePath: null,   // titik lasso koordinat LOKAL layer -- null kalau hasil "Te
 };
 
 /* ======================================================================
-   FILE ASAL: lasso-state.js   (48 baris)   [137/492]
+   FILE ASAL: lasso-state.js   (48 baris)   [150/523]
    ====================================================================== */
 /*
   lasso-state.js
@@ -13838,7 +16518,7 @@ Modul.extend(LassoEngine, "lasso-state.js", {
 }, "LassoEngine");
 
 /* ======================================================================
-   FILE ASAL: lasso-draw.js   (146 baris)   [138/492]
+   FILE ASAL: lasso-draw.js   (146 baris)   [151/523]
    ====================================================================== */
 /*
   lasso-draw.js
@@ -13988,7 +16668,7 @@ Modul.extend(LassoEngine, "lasso-draw.js", {
 }, "LassoEngine");
 
 /* ======================================================================
-   FILE ASAL: lasso-selectall.js   (51 baris)   [139/492]
+   FILE ASAL: lasso-selectall.js   (51 baris)   [152/523]
    ====================================================================== */
 /*
   lasso-selectall.js
@@ -14043,7 +16723,7 @@ Modul.extend(LassoEngine, "lasso-selectall.js", {
 }, "LassoEngine");
 
 /* ======================================================================
-   FILE ASAL: lasso-begin.js   (107 baris)   [140/492]
+   FILE ASAL: lasso-begin.js   (107 baris)   [153/523]
    ====================================================================== */
 /*
   lasso-begin.js
@@ -14154,7 +16834,7 @@ Modul.extend(LassoEngine, "lasso-begin.js", {
 }, "LassoEngine");
 
 /* ======================================================================
-   FILE ASAL: lasso-wand.js   (209 baris)   [141/492]
+   FILE ASAL: lasso-wand.js   (209 baris)   [154/523]
    ====================================================================== */
 /*
   lasso-wand.js
@@ -14367,7 +17047,7 @@ Modul.extend(LassoEngine, "lasso-wand.js", {
 }, "LassoEngine");
 
 /* ======================================================================
-   FILE ASAL: lasso-contour.js   (100 baris)   [142/492]
+   FILE ASAL: lasso-contour.js   (100 baris)   [155/523]
    ====================================================================== */
 /*
   lasso-contour.js
@@ -14471,7 +17151,7 @@ Modul.extend(LassoEngine, "lasso-contour.js", {
 }, "LassoEngine");
 
 /* ======================================================================
-   FILE ASAL: lasso-pathmask.js   (27 baris)   [143/492]
+   FILE ASAL: lasso-pathmask.js   (27 baris)   [156/523]
    ====================================================================== */
 /*
   lasso-pathmask.js
@@ -14502,7 +17182,7 @@ Modul.extend(LassoEngine, "lasso-pathmask.js", {
 }, "LassoEngine");
 
 /* ======================================================================
-   FILE ASAL: lasso-invert.js   (60 baris)   [144/492]
+   FILE ASAL: lasso-invert.js   (60 baris)   [157/523]
    ====================================================================== */
 /*
   lasso-invert.js
@@ -14566,7 +17246,7 @@ Modul.extend(LassoEngine, "lasso-invert.js", {
 }, "LassoEngine");
 
 /* ======================================================================
-   FILE ASAL: lasso-clipboard.js   (44 baris)   [145/492]
+   FILE ASAL: lasso-clipboard.js   (44 baris)   [158/523]
    ====================================================================== */
 /*
   lasso-clipboard.js
@@ -14614,7 +17294,7 @@ Modul.extend(LassoEngine, "lasso-clipboard.js", {
 }, "LassoEngine");
 
 /* ======================================================================
-   FILE ASAL: lasso-preview.js   (46 baris)   [146/492]
+   FILE ASAL: lasso-preview.js   (46 baris)   [159/523]
    ====================================================================== */
 /*
   lasso-preview.js
@@ -14664,7 +17344,7 @@ Modul.extend(LassoEngine, "lasso-preview.js", {
 }, "LassoEngine");
 
 /* ======================================================================
-   FILE ASAL: lasso-lock.js   (50 baris)   [147/492]
+   FILE ASAL: lasso-lock.js   (50 baris)   [160/523]
    ====================================================================== */
 /*
   lasso-lock.js
@@ -14718,7 +17398,7 @@ Modul.extend(LassoEngine, "lasso-lock.js", {
 }, "LassoEngine");
 
 /* ======================================================================
-   FILE ASAL: lasso-importimage.js   (57 baris)   [148/492]
+   FILE ASAL: lasso-importimage.js   (57 baris)   [161/523]
    ====================================================================== */
 /*
   lasso-importimage.js
@@ -14779,7 +17459,7 @@ Modul.extend(LassoEngine, "lasso-importimage.js", {
 }, "LassoEngine");
 
 /* ======================================================================
-   FILE ASAL: lasso-adjust.js   (125 baris)   [149/492]
+   FILE ASAL: lasso-adjust.js   (125 baris)   [162/523]
    ====================================================================== */
 /*
   LASSO-ADJUST.JS
@@ -14908,7 +17588,7 @@ Object.assign(LassoEngine, {
 });
 
 /* ======================================================================
-   FILE ASAL: lasso-transform.js   (183 baris)   [150/492]
+   FILE ASAL: lasso-transform.js   (183 baris)   [163/523]
    ====================================================================== */
 /*
   LASSO-TRANSFORM.JS
@@ -15095,7 +17775,7 @@ Object.assign(LassoEngine, {
 });
 
 /* ======================================================================
-   FILE ASAL: lasso-commit.js   (124 baris)   [151/492]
+   FILE ASAL: lasso-commit.js   (124 baris)   [164/523]
    ====================================================================== */
 /*
   lasso-commit.js
@@ -15223,7 +17903,7 @@ Modul.extend(LassoEngine, "lasso-commit.js", {
 }, "LassoEngine");
 
 /* ======================================================================
-   FILE ASAL: lasso-drawbar.js   (35 baris)   [152/492]
+   FILE ASAL: lasso-drawbar.js   (35 baris)   [165/523]
    ====================================================================== */
 /*
   lasso-drawbar.js
@@ -15262,7 +17942,7 @@ Modul.extend(LassoEngine, "lasso-drawbar.js", {
 }, "LassoEngine");
 
 /* ======================================================================
-   FILE ASAL: lasso-transformbar.js   (114 baris)   [153/492]
+   FILE ASAL: lasso-transformbar.js   (114 baris)   [166/523]
    ====================================================================== */
 /*
   lasso-transformbar.js
@@ -15380,7 +18060,7 @@ Modul.extend(LassoEngine, "lasso-transformbar.js", {
 }, "LassoEngine");
 
 /* ======================================================================
-   FILE ASAL: lasso-overlay.js   (150 baris)   [154/492]
+   FILE ASAL: lasso-overlay.js   (150 baris)   [167/523]
    ====================================================================== */
 /*
   lasso-overlay.js
@@ -15534,7 +18214,7 @@ Modul.extend(LassoEngine, "lasso-overlay.js", {
 }, "LassoEngine");
 
 /* ======================================================================
-   FILE ASAL: meshtransformpanel.js   (46 baris)   [155/492]
+   FILE ASAL: meshtransformpanel.js   (46 baris)   [168/523]
    ====================================================================== */
 /*
   meshtransformpanel.js
@@ -15584,7 +18264,7 @@ const MeshTransformPanel = {
 };
 
 /* ======================================================================
-   FILE ASAL: mtpanel-bind.js   (31 baris)   [156/492]
+   FILE ASAL: mtpanel-bind.js   (31 baris)   [169/523]
    ====================================================================== */
 /*
   mtpanel-bind.js
@@ -15619,7 +18299,7 @@ Modul.extend(MeshTransformPanel, "mtpanel-bind.js", {
 }, "MeshTransformPanel");
 
 /* ======================================================================
-   FILE ASAL: mtpanel-delete.js   (42 baris)   [157/492]
+   FILE ASAL: mtpanel-delete.js   (42 baris)   [170/523]
    ====================================================================== */
 /*
   mtpanel-delete.js
@@ -15665,7 +18345,7 @@ Modul.extend(MeshTransformPanel, "mtpanel-delete.js", {
 }, "MeshTransformPanel");
 
 /* ======================================================================
-   FILE ASAL: mtpanel-list.js   (80 baris)   [158/492]
+   FILE ASAL: mtpanel-list.js   (80 baris)   [171/523]
    ====================================================================== */
 /*
   mtpanel-list.js
@@ -15749,7 +18429,7 @@ Modul.extend(MeshTransformPanel, "mtpanel-list.js", {
 }, "MeshTransformPanel");
 
 /* ======================================================================
-   FILE ASAL: mtpanel-lock.js   (24 baris)   [159/492]
+   FILE ASAL: mtpanel-lock.js   (24 baris)   [172/523]
    ====================================================================== */
 /*
   mtpanel-lock.js
@@ -15777,7 +18457,7 @@ Modul.extend(MeshTransformPanel, "mtpanel-lock.js", {
 }, "MeshTransformPanel");
 
 /* ======================================================================
-   FILE ASAL: mtpanel-rename.js   (27 baris)   [160/492]
+   FILE ASAL: mtpanel-rename.js   (27 baris)   [173/523]
    ====================================================================== */
 /*
   mtpanel-rename.js
@@ -15808,7 +18488,7 @@ Modul.extend(MeshTransformPanel, "mtpanel-rename.js", {
 }, "MeshTransformPanel");
 
 /* ======================================================================
-   FILE ASAL: mtpanel-save.js   (14 baris)   [161/492]
+   FILE ASAL: mtpanel-save.js   (14 baris)   [174/523]
    ====================================================================== */
 /*
   mtpanel-save.js
@@ -15826,7 +18506,7 @@ Modul.extend(MeshTransformPanel, "mtpanel-save.js", {
 }, "MeshTransformPanel");
 
 /* ======================================================================
-   FILE ASAL: mtpanel-toggle.js   (25 baris)   [162/492]
+   FILE ASAL: mtpanel-toggle.js   (25 baris)   [175/523]
    ====================================================================== */
 /*
   mtpanel-toggle.js
@@ -15855,7 +18535,7 @@ Modul.extend(MeshTransformPanel, "mtpanel-toggle.js", {
 }, "MeshTransformPanel");
 
 /* ======================================================================
-   FILE ASAL: meshtransform.js   (50 baris)   [163/492]
+   FILE ASAL: meshtransform.js   (50 baris)   [176/523]
    ====================================================================== */
 /*
   meshtransform.js
@@ -15909,7 +18589,7 @@ const MeshTransformEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: mt-bake.js   (32 baris)   [164/492]
+   FILE ASAL: mt-bake.js   (32 baris)   [177/523]
    ====================================================================== */
 /*
   mt-bake.js
@@ -15945,7 +18625,7 @@ Modul.extend(MeshTransformEngine, "mt-bake.js", {
 }, "MeshTransformEngine");
 
 /* ======================================================================
-   FILE ASAL: mt-create.js   (83 baris)   [165/492]
+   FILE ASAL: mt-create.js   (83 baris)   [178/523]
    ====================================================================== */
 /*
   mt-create.js
@@ -16032,7 +18712,7 @@ Modul.extend(MeshTransformEngine, "mt-create.js", {
 }, "MeshTransformEngine");
 
 /* ======================================================================
-   FILE ASAL: mt-drag.js   (49 baris)   [166/492]
+   FILE ASAL: mt-drag.js   (49 baris)   [179/523]
    ====================================================================== */
 /*
   mt-drag.js
@@ -16085,7 +18765,7 @@ Modul.extend(MeshTransformEngine, "mt-drag.js", {
 }, "MeshTransformEngine");
 
 /* ======================================================================
-   FILE ASAL: mt-group.js   (105 baris)   [167/492]
+   FILE ASAL: mt-group.js   (105 baris)   [180/523]
    ====================================================================== */
 /*
   mt-group.js
@@ -16194,7 +18874,7 @@ Modul.extend(MeshTransformEngine, "mt-group.js", {
 }, "MeshTransformEngine");
 
 /* ======================================================================
-   FILE ASAL: mt-keyframe.js   (67 baris)   [168/492]
+   FILE ASAL: mt-keyframe.js   (67 baris)   [181/523]
    ====================================================================== */
 /*
   mt-keyframe.js
@@ -16265,7 +18945,7 @@ Modul.extend(MeshTransformEngine, "mt-keyframe.js", {
 }, "MeshTransformEngine");
 
 /* ======================================================================
-   FILE ASAL: mt-modebuttons.js   (51 baris)   [169/492]
+   FILE ASAL: mt-modebuttons.js   (51 baris)   [182/523]
    ====================================================================== */
 /*
   mt-modebuttons.js
@@ -16320,7 +19000,7 @@ Modul.extend(MeshTransformEngine, "mt-modebuttons.js", {
 }, "MeshTransformEngine");
 
 /* ======================================================================
-   FILE ASAL: mt-overlay.js   (31 baris)   [170/492]
+   FILE ASAL: mt-overlay.js   (31 baris)   [183/523]
    ====================================================================== */
 /*
   mt-overlay.js
@@ -16355,7 +19035,7 @@ Modul.extend(MeshTransformEngine, "mt-overlay.js", {
 }, "MeshTransformEngine");
 
 /* ======================================================================
-   FILE ASAL: mt-pointer.js   (104 baris)   [171/492]
+   FILE ASAL: mt-pointer.js   (104 baris)   [184/523]
    ====================================================================== */
 /*
   mt-pointer.js
@@ -16463,7 +19143,7 @@ Modul.extend(MeshTransformEngine, "mt-pointer.js", {
 }, "MeshTransformEngine");
 
 /* ======================================================================
-   FILE ASAL: mt-warp.js   (155 baris)   [172/492]
+   FILE ASAL: mt-warp.js   (155 baris)   [185/523]
    ====================================================================== */
 /*
   mt-warp.js
@@ -16622,7 +19302,7 @@ Modul.extend(MeshTransformEngine, "mt-warp.js", {
 }, "MeshTransformEngine");
 
 /* ======================================================================
-   FILE ASAL: meshpart.js   (83 baris)   [173/492]
+   FILE ASAL: meshpart.js   (83 baris)   [186/523]
    ====================================================================== */
 /*
   meshpart.js
@@ -16709,7 +19389,7 @@ const MeshPartEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: meshpart-space.js   (60 baris)   [174/492]
+   FILE ASAL: meshpart-space.js   (60 baris)   [187/523]
    ====================================================================== */
 /*
   meshpart-space.js
@@ -16773,7 +19453,7 @@ Modul.extend(MeshPartEngine, "meshpart-space.js", {
 }, "MeshPartEngine");
 
 /* ======================================================================
-   FILE ASAL: meshpart-detect.js   (278 baris)   [175/492]
+   FILE ASAL: meshpart-detect.js   (278 baris)   [188/523]
    ====================================================================== */
 /*
   meshpart-detect.js
@@ -17055,7 +19735,7 @@ Modul.extend(MeshPartEngine, "meshpart-detect.js", {
 }, "MeshPartEngine");
 
 /* ======================================================================
-   FILE ASAL: meshpart-fill.js   (138 baris)   [176/492]
+   FILE ASAL: meshpart-fill.js   (138 baris)   [189/523]
    ====================================================================== */
 /*
   meshpart-fill.js
@@ -17197,7 +19877,7 @@ Modul.extend(MeshPartEngine, "meshpart-fill.js", {
 }, "MeshPartEngine");
 
 /* ======================================================================
-   FILE ASAL: meshpart-pointer.js   (239 baris)   [177/492]
+   FILE ASAL: meshpart-pointer.js   (239 baris)   [190/523]
    ====================================================================== */
 /*
   meshpart-pointer.js
@@ -17440,7 +20120,7 @@ Modul.extend(MeshPartEngine, "meshpart-pointer.js", {
 }, "MeshPartEngine");
 
 /* ======================================================================
-   FILE ASAL: meshpart-warp.js   (566 baris)   [178/492]
+   FILE ASAL: meshpart-warp.js   (566 baris)   [191/523]
    ====================================================================== */
 /*
   meshpart-warp.js
@@ -18010,7 +20690,7 @@ Modul.extend(MeshPartEngine, "meshpart-warp.js", {
 }, "MeshPartEngine");
 
 /* ======================================================================
-   FILE ASAL: meshpart-capture.js   (322 baris)   [179/492]
+   FILE ASAL: meshpart-capture.js   (322 baris)   [192/523]
    ====================================================================== */
 /*
   meshpart-capture.js
@@ -18336,7 +21016,7 @@ Modul.extend(MeshPartEngine, "meshpart-capture.js", {
 })();
 
 /* ======================================================================
-   FILE ASAL: meshpart-overlay.js   (82 baris)   [180/492]
+   FILE ASAL: meshpart-overlay.js   (82 baris)   [193/523]
    ====================================================================== */
 /*
   meshpart-overlay.js
@@ -18422,7 +21102,7 @@ Modul.extend(MeshPartEngine, "meshpart-overlay.js", {
 }, "MeshPartEngine");
 
 /* ======================================================================
-   FILE ASAL: meshpart-bar.js   (222 baris)   [181/492]
+   FILE ASAL: meshpart-bar.js   (222 baris)   [194/523]
    ====================================================================== */
 /*
   meshpart-bar.js
@@ -18648,7 +21328,7 @@ Modul.extend(MeshPartEngine, "meshpart-bar.js", {
 }, "MeshPartEngine");
 
 /* ======================================================================
-   FILE ASAL: meshpart-follow.js   (272 baris)   [182/492]
+   FILE ASAL: meshpart-follow.js   (272 baris)   [195/523]
    ====================================================================== */
 /*
   meshpart-follow.js
@@ -18924,7 +21604,7 @@ Modul.extend(MeshPartEngine, "meshpart-follow.js", {
 }, "MeshPartEngine");
 
 /* ======================================================================
-   FILE ASAL: meshpart-group.js   (183 baris)   [183/492]
+   FILE ASAL: meshpart-group.js   (183 baris)   [196/523]
    ====================================================================== */
 /*
   meshpart-group.js
@@ -19111,7 +21791,7 @@ Modul.extend(MeshPartEngine, "meshpart-group.js", {
 }, "MeshPartEngine");
 
 /* ======================================================================
-   FILE ASAL: meshpart-prep.js   (439 baris)   [184/492]
+   FILE ASAL: meshpart-prep.js   (439 baris)   [197/523]
    ====================================================================== */
 /*
   meshpart-prep.js
@@ -19554,7 +22234,7 @@ Modul.extend(MeshPartEngine, "meshpart-prep.js", {
 }, "MeshPartEngine");
 
 /* ======================================================================
-   FILE ASAL: meshpart-analyze.js   (255 baris)   [185/492]
+   FILE ASAL: meshpart-analyze.js   (255 baris)   [198/523]
    ====================================================================== */
 /*
   meshpart-analyze.js
@@ -19813,7 +22493,7 @@ Modul.extend(MeshPartEngine, "meshpart-analyze.js", {
 }, "MeshPartEngine");
 
 /* ======================================================================
-   FILE ASAL: meshpart-neon.js   (275 baris)   [186/492]
+   FILE ASAL: meshpart-neon.js   (275 baris)   [199/523]
    ====================================================================== */
 /*
   meshpart-neon.js
@@ -20092,7 +22772,7 @@ Modul.extend(MeshPartEngine, "meshpart-neon.js", {
 }, "MeshPartEngine");
 
 /* ======================================================================
-   FILE ASAL: meshpart-commit.js   (263 baris)   [187/492]
+   FILE ASAL: meshpart-commit.js   (263 baris)   [200/523]
    ====================================================================== */
 /*
   meshpart-commit.js
@@ -20359,7 +23039,7 @@ Modul.extend(MeshPartEngine, "meshpart-commit.js", {
 }, "MeshPartEngine");
 
 /* ======================================================================
-   FILE ASAL: meshpanel.js   (26 baris)   [188/492]
+   FILE ASAL: meshpanel.js   (26 baris)   [201/523]
    ====================================================================== */
 /*
   meshpanel.js
@@ -20389,7 +23069,7 @@ const MeshPanel = {
 };
 
 /* ======================================================================
-   FILE ASAL: meshpanel-bind.js   (37 baris)   [189/492]
+   FILE ASAL: meshpanel-bind.js   (37 baris)   [202/523]
    ====================================================================== */
 /*
   meshpanel-bind.js
@@ -20430,7 +23110,7 @@ Modul.extend(MeshPanel, "meshpanel-bind.js", {
 }, "MeshPanel");
 
 /* ======================================================================
-   FILE ASAL: meshpanel-delete.js   (88 baris)   [190/492]
+   FILE ASAL: meshpanel-delete.js   (88 baris)   [203/523]
    ====================================================================== */
 /*
   meshpanel-delete.js
@@ -20522,7 +23202,7 @@ Modul.extend(MeshPanel, "meshpanel-delete.js", {
 }, "MeshPanel");
 
 /* ======================================================================
-   FILE ASAL: meshpanel-list.js   (80 baris)   [191/492]
+   FILE ASAL: meshpanel-list.js   (80 baris)   [204/523]
    ====================================================================== */
 /*
   meshpanel-list.js
@@ -20606,7 +23286,7 @@ render() {
 }, "MeshPanel");
 
 /* ======================================================================
-   FILE ASAL: meshpanel-lock.js   (23 baris)   [192/492]
+   FILE ASAL: meshpanel-lock.js   (23 baris)   [205/523]
    ====================================================================== */
 /*
   meshpanel-lock.js
@@ -20633,7 +23313,7 @@ Modul.extend(MeshPanel, "meshpanel-lock.js", {
 }, "MeshPanel");
 
 /* ======================================================================
-   FILE ASAL: meshpanel-rename.js   (25 baris)   [193/492]
+   FILE ASAL: meshpanel-rename.js   (25 baris)   [206/523]
    ====================================================================== */
 /*
   meshpanel-rename.js
@@ -20662,7 +23342,7 @@ Modul.extend(MeshPanel, "meshpanel-rename.js", {
 }, "MeshPanel");
 
 /* ======================================================================
-   FILE ASAL: meshpanel-restore.js   (34 baris)   [194/492]
+   FILE ASAL: meshpanel-restore.js   (34 baris)   [207/523]
    ====================================================================== */
 /*
   meshpanel-restore.js
@@ -20700,7 +23380,7 @@ Modul.extend(MeshPanel, "meshpanel-restore.js", {
 }, "MeshPanel");
 
 /* ======================================================================
-   FILE ASAL: meshpanel-save.js   (14 baris)   [195/492]
+   FILE ASAL: meshpanel-save.js   (14 baris)   [208/523]
    ====================================================================== */
 /*
   meshpanel-save.js
@@ -20718,7 +23398,7 @@ Modul.extend(MeshPanel, "meshpanel-save.js", {
 }, "MeshPanel");
 
 /* ======================================================================
-   FILE ASAL: meshpanel-toggle.js   (75 baris)   [196/492]
+   FILE ASAL: meshpanel-toggle.js   (75 baris)   [209/523]
    ====================================================================== */
 /*
   meshpanel-toggle.js
@@ -20797,7 +23477,7 @@ Modul.extend(MeshPanel, "meshpanel-toggle.js", {
 }, "MeshPanel");
 
 /* ======================================================================
-   FILE ASAL: mesh.js   (46 baris)   [197/492]
+   FILE ASAL: mesh.js   (46 baris)   [210/523]
    ====================================================================== */
 /*
   mesh.js
@@ -20847,7 +23527,7 @@ const MeshEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: mesh-create.js   (85 baris)   [198/492]
+   FILE ASAL: mesh-create.js   (85 baris)   [211/523]
    ====================================================================== */
 /*
   mesh-create.js
@@ -20936,7 +23616,7 @@ Modul.extend(MeshEngine, "mesh-create.js", {
 }, "MeshEngine");
 
 /* ======================================================================
-   FILE ASAL: mesh-idw.js   (57 baris)   [199/492]
+   FILE ASAL: mesh-idw.js   (57 baris)   [212/523]
    ====================================================================== */
 /*
   mesh-idw.js
@@ -20997,7 +23677,7 @@ Modul.extend(MeshEngine, "mesh-idw.js", {
 }, "MeshEngine");
 
 /* ======================================================================
-   FILE ASAL: mesh-keyframe.js   (116 baris)   [200/492]
+   FILE ASAL: mesh-keyframe.js   (116 baris)   [213/523]
    ====================================================================== */
 /*
   mesh-keyframe.js
@@ -21117,7 +23797,7 @@ Modul.extend(MeshEngine, "mesh-keyframe.js", {
 }, "MeshEngine");
 
 /* ======================================================================
-   FILE ASAL: mesh-modebuttons.js   (73 baris)   [201/492]
+   FILE ASAL: mesh-modebuttons.js   (73 baris)   [214/523]
    ====================================================================== */
 /*
   mesh-modebuttons.js
@@ -21194,7 +23874,7 @@ Modul.extend(MeshEngine, "mesh-modebuttons.js", {
 }, "MeshEngine");
 
 /* ======================================================================
-   FILE ASAL: mesh-overlay.js   (44 baris)   [202/492]
+   FILE ASAL: mesh-overlay.js   (44 baris)   [215/523]
    ====================================================================== */
 /*
   mesh-overlay.js
@@ -21242,7 +23922,7 @@ Modul.extend(MeshEngine, "mesh-overlay.js", {
 }, "MeshEngine");
 
 /* ======================================================================
-   FILE ASAL: mesh-pointer.js   (117 baris)   [203/492]
+   FILE ASAL: mesh-pointer.js   (117 baris)   [216/523]
    ====================================================================== */
 /*
   mesh-pointer.js
@@ -21363,7 +24043,7 @@ Modul.extend(MeshEngine, "mesh-pointer.js", {
 }, "MeshEngine");
 
 /* ======================================================================
-   FILE ASAL: mesh-vertex.js   (65 baris)   [204/492]
+   FILE ASAL: mesh-vertex.js   (65 baris)   [217/523]
    ====================================================================== */
 /*
   mesh-vertex.js
@@ -21432,7 +24112,7 @@ Modul.extend(MeshEngine, "mesh-vertex.js", {
 }, "MeshEngine");
 
 /* ======================================================================
-   FILE ASAL: mesh-warp.js   (211 baris)   [205/492]
+   FILE ASAL: mesh-warp.js   (211 baris)   [218/523]
    ====================================================================== */
 /*
   mesh-warp.js
@@ -21647,7 +24327,7 @@ Modul.extend(MeshEngine, "mesh-warp.js", {
 }, "MeshEngine");
 
 /* ======================================================================
-   FILE ASAL: floatingmenu.js   (29 baris)   [206/492]
+   FILE ASAL: floatingmenu.js   (29 baris)   [219/523]
    ====================================================================== */
 /*
   floatingmenu.js
@@ -21680,7 +24360,7 @@ const FloatingMenu = {
 };
 
 /* ======================================================================
-   FILE ASAL: floatingmenu-close.js   (27 baris)   [207/492]
+   FILE ASAL: floatingmenu-close.js   (27 baris)   [220/523]
    ====================================================================== */
 /*
   floatingmenu-close.js
@@ -21711,7 +24391,7 @@ Modul.extend(FloatingMenu, "floatingmenu-close.js", {
 }, "FloatingMenu");
 
 /* ======================================================================
-   FILE ASAL: floatingmenu-html.js   (44 baris)   [208/492]
+   FILE ASAL: floatingmenu-html.js   (44 baris)   [221/523]
    ====================================================================== */
 /*
   floatingmenu-html.js
@@ -21759,7 +24439,7 @@ Modul.extend(FloatingMenu, "floatingmenu-html.js", {
 }, "FloatingMenu");
 
 /* ======================================================================
-   FILE ASAL: floatingmenu-open.js   (63 baris)   [209/492]
+   FILE ASAL: floatingmenu-open.js   (63 baris)   [222/523]
    ====================================================================== */
 /*
   floatingmenu-open.js
@@ -21826,7 +24506,7 @@ Modul.extend(FloatingMenu, "floatingmenu-open.js", {
 }, "FloatingMenu");
 
 /* ======================================================================
-   FILE ASAL: floatingmenu-sections.js   (45 baris)   [210/492]
+   FILE ASAL: floatingmenu-sections.js   (45 baris)   [223/523]
    ====================================================================== */
 /*
   floatingmenu-sections.js
@@ -21875,7 +24555,7 @@ Modul.extend(FloatingMenu, "floatingmenu-sections.js", {
 }, "FloatingMenu");
 
 /* ======================================================================
-   FILE ASAL: topbar.js   (11 baris)   [211/492]
+   FILE ASAL: topbar.js   (11 baris)   [224/523]
    ====================================================================== */
 /*
   topbar.js
@@ -21890,7 +24570,7 @@ const TopBar = {
 };
 
 /* ======================================================================
-   FILE ASAL: topbar-backguard.js   (65 baris)   [212/492]
+   FILE ASAL: topbar-backguard.js   (65 baris)   [225/523]
    ====================================================================== */
 /*
   topbar-backguard.js
@@ -21959,7 +24639,7 @@ Modul.extend(TopBar, "topbar-backguard.js", {
 }, "TopBar");
 
 /* ======================================================================
-   FILE ASAL: topbar-bind-actions.js   (24 baris)   [213/492]
+   FILE ASAL: topbar-bind-actions.js   (24 baris)   [226/523]
    ====================================================================== */
 /*
   topbar-bind-actions.js
@@ -21987,7 +24667,7 @@ document.getElementById("topbar-import").addEventListener("click", (e) => {
 }, "TopBar");
 
 /* ======================================================================
-   FILE ASAL: topbar-bind-grid.js   (35 baris)   [214/492]
+   FILE ASAL: topbar-bind-grid.js   (35 baris)   [227/523]
    ====================================================================== */
 /*
   topbar-bind-grid.js
@@ -22026,7 +24706,7 @@ document.getElementById("topbar-grid").addEventListener("click", (e) => {
 }, "TopBar");
 
 /* ======================================================================
-   FILE ASAL: topbar-bind-history.js   (146 baris)   [215/492]
+   FILE ASAL: topbar-bind-history.js   (149 baris)   [228/523]
    ====================================================================== */
 /*
   topbar-bind-history.js
@@ -22058,6 +24738,8 @@ Modul.extend(TopBar, "topbar-bind-history.js", {
     // history.js (nunggu proses SEBELUMNYA kelar, bukan nge-block pakai
     // waktu doang) -- jadi jeda ini dibuang, bukan dikurangi durasinya.
     document.getElementById("topbar-undo").addEventListener("click", () => {
+      // Recorde (Mode Scene Tipe 2) aktif: Undo membatalkan goresan stik, riwayat gambar tidak disentuh.
+      if (typeof SceneRecorde !== "undefined" && SceneRecorde.active) { SceneRecorde.undoStroke(); return; }
       // Garis sambung lagi berjalan: Undo menghapus titik terakhir (bukan riwayat gambar).
       if (typeof SketchClean !== "undefined" && SketchClean.canUndo()) { SketchClean.undoStroke(); return; }
       if (typeof PolylineEngine !== "undefined" && PolylineEngine.canUndo()) { PolylineEngine.undoPoint(); return; }
@@ -22065,6 +24747,7 @@ Modul.extend(TopBar, "topbar-bind-history.js", {
     });
 
    document.getElementById("topbar-redo").addEventListener("click", () => {
+      if (typeof SceneRecorde !== "undefined" && SceneRecorde.active) { SceneRecorde.redoStroke(); return; }
       if (typeof SketchClean !== "undefined" && SketchClean.canRedo()) { SketchClean.redoStroke(); return; }
       if (typeof PolylineEngine !== "undefined" && PolylineEngine.canRedo()) { PolylineEngine.redoPoint(); return; }
       HistoryEngine.redo();
@@ -22176,7 +24859,7 @@ Modul.extend(TopBar, "topbar-bind-history.js", {
 }, "TopBar");
 
 /* ======================================================================
-   FILE ASAL: topbar-bind-nav.js   (41 baris)   [216/492]
+   FILE ASAL: topbar-bind-nav.js   (41 baris)   [229/523]
    ====================================================================== */
 /*
   topbar-bind-nav.js
@@ -22221,7 +24904,7 @@ Modul.extend(TopBar, "topbar-bind-nav.js", {
 }, "TopBar");
 
 /* ======================================================================
-   FILE ASAL: topbar-bind-view.js   (27 baris)   [217/492]
+   FILE ASAL: topbar-bind-view.js   (27 baris)   [230/523]
    ====================================================================== */
 /*
   topbar-bind-view.js
@@ -22252,7 +24935,7 @@ Modul.extend(TopBar, "topbar-bind-view.js", {
 }, "TopBar");
 
 /* ======================================================================
-   FILE ASAL: topbar-escape.js   (25 baris)   [218/492]
+   FILE ASAL: topbar-escape.js   (25 baris)   [231/523]
    ====================================================================== */
 /*
   topbar-escape.js
@@ -22281,7 +24964,7 @@ Modul.extend(TopBar, "topbar-escape.js", {
 }, "TopBar");
 
 /* ======================================================================
-   FILE ASAL: topbar-html.js   (68 baris)   [219/492]
+   FILE ASAL: topbar-html.js   (68 baris)   [232/523]
    ====================================================================== */
 /*
   topbar-html.js
@@ -22353,7 +25036,7 @@ Modul.extend(TopBar, "topbar-html.js", {
 }, "TopBar");
 
 /* ======================================================================
-   FILE ASAL: topbar-init.js   (27 baris)   [220/492]
+   FILE ASAL: topbar-init.js   (27 baris)   [233/523]
    ====================================================================== */
 /*
   topbar-init.js
@@ -22384,7 +25067,7 @@ Modul.extend(TopBar, "topbar-init.js", {
 }, "TopBar");
 
 /* ======================================================================
-   FILE ASAL: toolbar.js   (55 baris)   [221/492]
+   FILE ASAL: toolbar.js   (55 baris)   [234/523]
    ====================================================================== */
 /*
   toolbar.js
@@ -22443,7 +25126,7 @@ const Toolbar = {
 };
 
 /* ======================================================================
-   FILE ASAL: toolbar-bind.js   (58 baris)   [222/492]
+   FILE ASAL: toolbar-bind.js   (58 baris)   [235/523]
    ====================================================================== */
 /*
   toolbar-bind.js
@@ -22505,7 +25188,7 @@ Modul.extend(Toolbar, "toolbar-bind.js", {
 }, "Toolbar");
 
 /* ======================================================================
-   FILE ASAL: toolbar-brushmenu.js   (106 baris)   [223/492]
+   FILE ASAL: toolbar-brushmenu.js   (106 baris)   [236/523]
    ====================================================================== */
 /*
   toolbar-brushmenu.js
@@ -22615,7 +25298,7 @@ Modul.extend(Toolbar, "toolbar-brushmenu.js", {
 }, "Toolbar");
 
 /* ======================================================================
-   FILE ASAL: toolbar-bubble.js   (67 baris)   [224/492]
+   FILE ASAL: toolbar-bubble.js   (67 baris)   [237/523]
    ====================================================================== */
 /*
   toolbar-bubble.js
@@ -22686,7 +25369,7 @@ Modul.extend(Toolbar, "toolbar-bubble.js", {
 }, "Toolbar");
 
 /* ======================================================================
-   FILE ASAL: toolbar-bubbledrag.js   (51 baris)   [225/492]
+   FILE ASAL: toolbar-bubbledrag.js   (51 baris)   [238/523]
    ====================================================================== */
 /*
   toolbar-bubbledrag.js
@@ -22741,7 +25424,7 @@ Modul.extend(Toolbar, "toolbar-bubbledrag.js", {
 }, "Toolbar");
 
 /* ======================================================================
-   FILE ASAL: toolbar-bubblepanel.js   (151 baris)   [226/492]
+   FILE ASAL: toolbar-bubblepanel.js   (151 baris)   [239/523]
    ====================================================================== */
 /*
   toolbar-bubblepanel.js
@@ -22896,7 +25579,7 @@ Modul.extend(Toolbar, "toolbar-bubblepanel.js", {
 }, "Toolbar");
 
 /* ======================================================================
-   FILE ASAL: toolbar-color.js   (20 baris)   [227/492]
+   FILE ASAL: toolbar-color.js   (20 baris)   [240/523]
    ====================================================================== */
 /*
   toolbar-color.js
@@ -22920,7 +25603,7 @@ Modul.extend(Toolbar, "toolbar-color.js", {
 }, "Toolbar");
 
 /* ======================================================================
-   FILE ASAL: toolbar-fill.js   (57 baris)   [228/492]
+   FILE ASAL: toolbar-fill.js   (57 baris)   [241/523]
    ====================================================================== */
 /*
   toolbar-fill.js
@@ -22981,7 +25664,7 @@ Modul.extend(Toolbar, "toolbar-fill.js", {
 }, "Toolbar");
 
 /* ======================================================================
-   FILE ASAL: toolbar-flyout.js   (84 baris)   [229/492]
+   FILE ASAL: toolbar-flyout.js   (84 baris)   [242/523]
    ====================================================================== */
 /*
   toolbar-flyout.js
@@ -23069,7 +25752,7 @@ _handleFlyoutOutsideClick(e) {
 }, "Toolbar");
 
 /* ======================================================================
-   FILE ASAL: toolbar-init.js   (24 baris)   [230/492]
+   FILE ASAL: toolbar-init.js   (24 baris)   [243/523]
    ====================================================================== */
 /*
   toolbar-init.js
@@ -23097,7 +25780,7 @@ Modul.extend(Toolbar, "toolbar-init.js", {
 }, "Toolbar");
 
 /* ======================================================================
-   FILE ASAL: toolbar-render.js   (70 baris)   [231/492]
+   FILE ASAL: toolbar-render.js   (70 baris)   [244/523]
    ====================================================================== */
 /*
   toolbar-render.js
@@ -23171,7 +25854,7 @@ Modul.extend(Toolbar, "toolbar-render.js", {
 }, "Toolbar");
 
 /* ======================================================================
-   FILE ASAL: toolbar-select.js   (108 baris)   [232/492]
+   FILE ASAL: toolbar-select.js   (108 baris)   [245/523]
    ====================================================================== */
 /*
   toolbar-select.js
@@ -23283,7 +25966,7 @@ Modul.extend(Toolbar, "toolbar-select.js", {
 }, "Toolbar");
 
 /* ======================================================================
-   FILE ASAL: toolbar-submenus.js   (61 baris)   [233/492]
+   FILE ASAL: toolbar-submenus.js   (61 baris)   [246/523]
    ====================================================================== */
 /*
   toolbar-submenus.js
@@ -23348,7 +26031,7 @@ Modul.extend(Toolbar, "toolbar-submenus.js", {
 }, "Toolbar");
 
 /* ======================================================================
-   FILE ASAL: toolbar-wand.js   (58 baris)   [234/492]
+   FILE ASAL: toolbar-wand.js   (58 baris)   [247/523]
    ====================================================================== */
 /*
   toolbar-wand.js
@@ -23410,7 +26093,7 @@ Modul.extend(Toolbar, "toolbar-wand.js", {
 }, "Toolbar");
 
 /* ======================================================================
-   FILE ASAL: layer.js   (26 baris)   [235/492]
+   FILE ASAL: layer.js   (26 baris)   [248/523]
    ====================================================================== */
 /*
   layer.js
@@ -23440,7 +26123,7 @@ const LayerPanel = {
 };
 
 /* ======================================================================
-   FILE ASAL: layer-delete.js   (37 baris)   [236/492]
+   FILE ASAL: layer-delete.js   (37 baris)   [249/523]
    ====================================================================== */
 /*
   layer-delete.js
@@ -23481,7 +26164,7 @@ Modul.extend(LayerPanel, "layer-delete.js", {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: layer-duplicate.js   (16 baris)   [237/492]
+   FILE ASAL: layer-duplicate.js   (16 baris)   [250/523]
    ====================================================================== */
 /*
   layer-duplicate.js
@@ -23501,7 +26184,7 @@ Modul.extend(LayerPanel, "layer-duplicate.js", {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: layer-events.js   (21 baris)   [238/492]
+   FILE ASAL: layer-events.js   (21 baris)   [251/523]
    ====================================================================== */
 /*
   layer-events.js
@@ -23526,7 +26209,7 @@ Modul.extend(LayerPanel, "layer-events.js", {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: layer-header.js   (34 baris)   [239/492]
+   FILE ASAL: layer-header.js   (34 baris)   [252/523]
    ====================================================================== */
 /*
   layer-header.js
@@ -23564,7 +26247,7 @@ document.getElementById("layer-add-btn").addEventListener("click", () => {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: layer-init.js   (53 baris)   [240/492]
+   FILE ASAL: layer-init.js   (53 baris)   [253/523]
    ====================================================================== */
 /*
   layer-init.js
@@ -23621,7 +26304,7 @@ Modul.extend(LayerPanel, "layer-init.js", {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: layer-list.js   (159 baris)   [241/492]
+   FILE ASAL: layer-list.js   (159 baris)   [254/523]
    ====================================================================== */
 /*
   layer-list.js
@@ -23784,7 +26467,7 @@ Modul.extend(LayerPanel, "layer-list.js", {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: layer-menu.js   (38 baris)   [242/492]
+   FILE ASAL: layer-menu.js   (38 baris)   [255/523]
    ====================================================================== */
 /*
   layer-menu.js
@@ -23826,7 +26509,7 @@ Modul.extend(LayerPanel, "layer-menu.js", {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: layer-multiselect.js   (55 baris)   [243/492]
+   FILE ASAL: layer-multiselect.js   (55 baris)   [256/523]
    ====================================================================== */
 /*
   layer-multiselect.js
@@ -23885,7 +26568,7 @@ Modul.extend(LayerPanel, "layer-multiselect.js", {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: layer-props.js   (128 baris)   [244/492]
+   FILE ASAL: layer-props.js   (128 baris)   [257/523]
    ====================================================================== */
 /*
   layer-props.js
@@ -24017,7 +26700,7 @@ Modul.extend(LayerPanel, "layer-props.js", {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: layer-reorder.js   (139 baris)   [245/492]
+   FILE ASAL: layer-reorder.js   (139 baris)   [258/523]
    ====================================================================== */
 /*
   layer-reorder.js
@@ -24160,7 +26843,7 @@ bindLongPress(item, layer) {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: layer-scroll.js   (53 baris)   [246/492]
+   FILE ASAL: layer-scroll.js   (53 baris)   [259/523]
    ====================================================================== */
 /*
   layer-scroll.js
@@ -24217,7 +26900,7 @@ Modul.extend(LayerPanel, "layer-scroll.js", {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: layer-select.js   (26 baris)   [247/492]
+   FILE ASAL: layer-select.js   (26 baris)   [260/523]
    ====================================================================== */
 /*
   layer-select.js
@@ -24247,7 +26930,7 @@ Modul.extend(LayerPanel, "layer-select.js", {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: layer-thumbs.js   (37 baris)   [248/492]
+   FILE ASAL: layer-thumbs.js   (37 baris)   [261/523]
    ====================================================================== */
 /*
   layer-thumbs.js
@@ -24288,7 +26971,7 @@ Modul.extend(LayerPanel, "layer-thumbs.js", {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: layer-timelinebtn.js   (63 baris)   [249/492]
+   FILE ASAL: layer-timelinebtn.js   (63 baris)   [262/523]
    ====================================================================== */
 /*
   layer-timelinebtn.js
@@ -24355,7 +27038,7 @@ Modul.extend(LayerPanel, "layer-timelinebtn.js", {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: layer-toggles.js   (48 baris)   [250/492]
+   FILE ASAL: layer-toggles.js   (48 baris)   [263/523]
    ====================================================================== */
 /*
   layer-toggles.js
@@ -24407,7 +27090,7 @@ Modul.extend(LayerPanel, "layer-toggles.js", {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: props-blend.js   (42 baris)   [251/492]
+   FILE ASAL: props-blend.js   (42 baris)   [264/523]
    ====================================================================== */
 /*
   props-blend.js
@@ -24453,7 +27136,7 @@ Modul.extend(LayerPanel, "props-blend.js", {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: props-clip.js   (28 baris)   [252/492]
+   FILE ASAL: props-clip.js   (28 baris)   [265/523]
    ====================================================================== */
 /*
   props-clip.js
@@ -24485,7 +27168,7 @@ Modul.extend(LayerPanel, "props-clip.js", {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: props-filter.js   (58 baris)   [253/492]
+   FILE ASAL: props-filter.js   (58 baris)   [266/523]
    ====================================================================== */
 /*
   props-filter.js
@@ -24547,7 +27230,7 @@ Modul.extend(LayerPanel, "props-filter.js", {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: props-lock.js   (50 baris)   [254/492]
+   FILE ASAL: props-lock.js   (50 baris)   [267/523]
    ====================================================================== */
 /*
   props-lock.js
@@ -24601,7 +27284,7 @@ Modul.extend(LayerPanel, "props-lock.js", {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: props-opacity.js   (33 baris)   [255/492]
+   FILE ASAL: props-opacity.js   (33 baris)   [268/523]
    ====================================================================== */
 /*
   props-opacity.js
@@ -24638,7 +27321,7 @@ Modul.extend(LayerPanel, "props-opacity.js", {
 }, "LayerPanel");
 
 /* ======================================================================
-   FILE ASAL: history-clone.js   (83 baris)   [256/492]
+   FILE ASAL: history-clone.js   (83 baris)   [269/523]
    ====================================================================== */
 /*
   history-clone.js
@@ -24725,7 +27408,7 @@ function historyMetaSignature(meta) {
 }
 
 /* ======================================================================
-   FILE ASAL: history.js   (26 baris)   [257/492]
+   FILE ASAL: history.js   (26 baris)   [270/523]
    ====================================================================== */
 /*
   history.js
@@ -24755,7 +27438,7 @@ const HistoryEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: history-hook.js   (94 baris)   [258/492]
+   FILE ASAL: history-hook.js   (94 baris)   [271/523]
    ====================================================================== */
 /*
   history-hook.js
@@ -24853,7 +27536,7 @@ if (typeof EventBus !== "undefined") {
 }
 
 /* ======================================================================
-   FILE ASAL: history-snapshot.js   (154 baris)   [259/492]
+   FILE ASAL: history-snapshot.js   (154 baris)   [272/523]
    ====================================================================== */
 /*
   history-snapshot.js
@@ -25011,7 +27694,7 @@ Modul.extend(HistoryEngine, "history-snapshot.js", {
 }, "HistoryEngine");
 
 /* ======================================================================
-   FILE ASAL: history-budget.js   (48 baris)   [260/492]
+   FILE ASAL: history-budget.js   (48 baris)   [273/523]
    ====================================================================== */
 /*
   history-budget.js
@@ -25063,7 +27746,7 @@ Modul.extend(HistoryEngine, "history-budget.js", {
 }, "HistoryEngine");
 
 /* ======================================================================
-   FILE ASAL: history-patch.js   (128 baris)   [261/492]
+   FILE ASAL: history-patch.js   (128 baris)   [274/523]
    ====================================================================== */
 /*
   history-patch.js
@@ -25195,7 +27878,7 @@ Modul.extend(HistoryEngine, "history-patch.js", {
 }, "HistoryEngine");
 
 /* ======================================================================
-   FILE ASAL: history-buttons.js   (24 baris)   [262/492]
+   FILE ASAL: history-buttons.js   (25 baris)   [275/523]
    ====================================================================== */
 /*
   history-buttons.js
@@ -25213,8 +27896,9 @@ Modul.extend(HistoryEngine, "history-buttons.js", {
     const lt = typeof LassoEngine !== "undefined" && LassoEngine.phase === "transform";
     const pl = typeof PolylineEngine !== "undefined" ? PolylineEngine : null;
     const sk = typeof SketchClean !== "undefined" ? SketchClean : null;
-    const canUndo = this.undoStack.length > 0 || (lt && LassoEngine._tfHist.length > 0) || !!(pl && pl.canUndo()) || !!(sk && sk.canUndo());
-    const canRedo = this.redoStack.length > 0 || (lt && LassoEngine._tfRedo.length > 0) || !!(pl && pl.canRedo()) || !!(sk && sk.canRedo());
+    const rc = typeof SceneRecorde !== "undefined" && SceneRecorde.active;   // Recorde (Mode Scene Tipe 2): Undo/Redo membatalkan goresan stik
+    const canUndo = (rc ? SceneRecorde.canUndo() : this.undoStack.length > 0) || (lt && LassoEngine._tfHist.length > 0) || !!(pl && pl.canUndo()) || !!(sk && sk.canUndo());
+    const canRedo = (rc ? SceneRecorde.canRedo() : this.redoStack.length > 0) || (lt && LassoEngine._tfRedo.length > 0) || !!(pl && pl.canRedo()) || !!(sk && sk.canRedo());
     if (undoBtn) undoBtn.disabled = this.isRestoring || !canUndo;
     if (redoBtn) redoBtn.disabled = this.isRestoring || !canRedo;
     if (undoBtn) undoBtn.classList.toggle("topbar-btn-processing", this.isRestoring);
@@ -25223,7 +27907,7 @@ Modul.extend(HistoryEngine, "history-buttons.js", {
 }, "HistoryEngine");
 
 /* ======================================================================
-   FILE ASAL: history-restore.js   (196 baris)   [263/492]
+   FILE ASAL: history-restore.js   (196 baris)   [276/523]
    ====================================================================== */
 /*
   history-restore.js
@@ -25423,7 +28107,7 @@ Modul.extend(HistoryEngine, "history-restore.js", {
 }, "HistoryEngine");
 
 /* ======================================================================
-   FILE ASAL: history-persist.js   (52 baris)   [264/492]
+   FILE ASAL: history-persist.js   (52 baris)   [277/523]
    ====================================================================== */
 /*
   history-persist.js
@@ -25479,7 +28163,7 @@ Modul.extend(HistoryEngine, "history-persist.js", {
 }, "HistoryEngine");
 
 /* ======================================================================
-   FILE ASAL: history-undo.js   (98 baris)   [265/492]
+   FILE ASAL: history-undo.js   (98 baris)   [278/523]
    ====================================================================== */
 /*
   history-undo.js
@@ -25581,7 +28265,7 @@ Modul.extend(HistoryEngine, "history-undo.js", {
 }, "HistoryEngine");
 
 /* ======================================================================
-   FILE ASAL: history-disk.js   (220 baris)   [266/492]
+   FILE ASAL: history-disk.js   (220 baris)   [279/523]
    ====================================================================== */
 /*
   history-disk.js
@@ -25805,7 +28489,7 @@ if (typeof FinalizationRegistry !== "undefined") {
 HistoryEngine._diskInit();
 
 /* ======================================================================
-   FILE ASAL: history-panel.js   (100 baris)   [267/492]
+   FILE ASAL: history-panel.js   (100 baris)   [280/523]
    ====================================================================== */
 /*
   history-panel.js
@@ -25909,7 +28593,7 @@ const HistoryPanel = {
 };
 
 /* ======================================================================
-   FILE ASAL: zoom.js   (38 baris)   [268/492]
+   FILE ASAL: zoom.js   (38 baris)   [281/523]
    ====================================================================== */
 /*
   zoom.js
@@ -25951,7 +28635,7 @@ scale: 1,
 };
 
 /* ======================================================================
-   FILE ASAL: zoom-pan.js   (48 baris)   [269/492]
+   FILE ASAL: zoom-pan.js   (48 baris)   [282/523]
    ====================================================================== */
 /*
   zoom-pan.js
@@ -26003,7 +28687,7 @@ Modul.extend(ZoomEngine, "zoom-pan.js", {
 }, "ZoomEngine");
 
 /* ======================================================================
-   FILE ASAL: zoom-pinch.js   (143 baris)   [270/492]
+   FILE ASAL: zoom-pinch.js   (143 baris)   [283/523]
    ====================================================================== */
 /*
   zoom-pinch.js
@@ -26150,7 +28834,7 @@ Modul.extend(ZoomEngine, "zoom-pinch.js", {
 }, "ZoomEngine");
 
 /* ======================================================================
-   FILE ASAL: zoom-transform.js   (58 baris)   [271/492]
+   FILE ASAL: zoom-transform.js   (58 baris)   [284/523]
    ====================================================================== */
 /*
   zoom-transform.js
@@ -26212,7 +28896,7 @@ Modul.extend(ZoomEngine, "zoom-transform.js", {
 }, "ZoomEngine");
 
 /* ======================================================================
-   FILE ASAL: zoom-indicator.js   (33 baris)   [272/492]
+   FILE ASAL: zoom-indicator.js   (33 baris)   [285/523]
    ====================================================================== */
 /*
   zoom-indicator.js
@@ -26249,7 +28933,7 @@ Modul.extend(ZoomEngine, "zoom-indicator.js", {
 }, "ZoomEngine");
 
 /* ======================================================================
-   FILE ASAL: zoom-reset.js   (33 baris)   [273/492]
+   FILE ASAL: zoom-reset.js   (33 baris)   [286/523]
    ====================================================================== */
 /*
   zoom-reset.js
@@ -26286,7 +28970,7 @@ const ZoomResetButton = {
 document.addEventListener("DOMContentLoaded", () => ZoomResetButton.init());
 
 /* ======================================================================
-   FILE ASAL: canvas.js   (114 baris)   [274/492]
+   FILE ASAL: canvas.js   (114 baris)   [287/523]
    ====================================================================== */
 /*
   canvas.js
@@ -26404,7 +29088,7 @@ layerCanvases: {},
 };
 
 /* ======================================================================
-   FILE ASAL: canvas-events.js   (93 baris)   [275/492]
+   FILE ASAL: canvas-events.js   (93 baris)   [288/523]
    ====================================================================== */
 /*
   canvas-events.js
@@ -26501,7 +29185,7 @@ EventBus.on("layer:added", () => this.compositeAll());
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-input.js   (70 baris)   [276/492]
+   FILE ASAL: canvas-input.js   (70 baris)   [289/523]
    ====================================================================== */
 /*
   canvas-input.js
@@ -26575,7 +29259,7 @@ bindPointerEvents() {
 }, "CanvasEngine");
 ;
 /* ======================================================================
-   FILE ASAL: canvas-input-guard.js   (87 baris)   [277/492]
+   FILE ASAL: canvas-input-guard.js   (87 baris)   [290/523]
    ====================================================================== */
 /*
   canvas-input-guard.js
@@ -26666,7 +29350,7 @@ Modul.extend(CanvasEngine, "canvas-input-guard.js", {
 })();
 
 /* ======================================================================
-   FILE ASAL: canvas-tap.js   (93 baris)   [278/492]
+   FILE ASAL: canvas-tap.js   (93 baris)   [291/523]
    ====================================================================== */
 /*
   canvas-tap.js
@@ -26763,7 +29447,7 @@ Modul.extend(CanvasEngine, "canvas-tap.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-coords.js   (125 baris)   [279/492]
+   FILE ASAL: canvas-coords.js   (125 baris)   [292/523]
    ====================================================================== */
 /*
   canvas-coords.js
@@ -26892,7 +29576,7 @@ getTouchRadius() {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-pressure.js   (24 baris)   [280/492]
+   FILE ASAL: canvas-pressure.js   (24 baris)   [293/523]
    ====================================================================== */
 /*
   canvas-pressure.js
@@ -26920,7 +29604,7 @@ Modul.extend(CanvasEngine, "canvas-pressure.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-active.js   (37 baris)   [281/492]
+   FILE ASAL: canvas-active.js   (37 baris)   [294/523]
    ====================================================================== */
 /*
   canvas-active.js
@@ -26961,7 +29645,7 @@ Modul.extend(CanvasEngine, "canvas-active.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-input-route.js   (269 baris)   [282/492]
+   FILE ASAL: canvas-input-route.js   (269 baris)   [295/523]
    ====================================================================== */
 /*
   canvas-input-route.js
@@ -27234,7 +29918,7 @@ async handlePointerUp(e) {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-layerstore.js   (104 baris)   [283/492]
+   FILE ASAL: canvas-layerstore.js   (104 baris)   [296/523]
    ====================================================================== */
 /*
   canvas-layerstore.js
@@ -27342,7 +30026,7 @@ Modul.extend(CanvasEngine, "canvas-layerstore.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-layerdecode.js   (104 baris)   [284/492]
+   FILE ASAL: canvas-layerdecode.js   (104 baris)   [297/523]
    ====================================================================== */
 /*
   canvas-layerdecode.js
@@ -27450,7 +30134,7 @@ Modul.extend(CanvasEngine, "canvas-layerdecode.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-layerlive.js   (81 baris)   [285/492]
+   FILE ASAL: canvas-layerlive.js   (81 baris)   [298/523]
    ====================================================================== */
 /*
   canvas-layerlive.js
@@ -27535,7 +30219,7 @@ waitForLayersReady(project) {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-layerencode.js   (49 baris)   [286/492]
+   FILE ASAL: canvas-layerencode.js   (49 baris)   [299/523]
    ====================================================================== */
 /*
   canvas-layerencode.js
@@ -27588,7 +30272,7 @@ Modul.extend(CanvasEngine, "canvas-layerencode.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-layerfilter.js   (62 baris)   [287/492]
+   FILE ASAL: canvas-layerfilter.js   (62 baris)   [300/523]
    ====================================================================== */
 /*
   canvas-layerfilter.js
@@ -27654,7 +30338,7 @@ Modul.extend(CanvasEngine, "canvas-layerfilter.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-layerdraw.js   (62 baris)   [288/492]
+   FILE ASAL: canvas-layerdraw.js   (62 baris)   [301/523]
    ====================================================================== */
 /*
   canvas-layerdraw.js
@@ -27720,7 +30404,7 @@ Modul.extend(CanvasEngine, "canvas-layerdraw.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-clip.js   (89 baris)   [289/492]
+   FILE ASAL: canvas-clip.js   (89 baris)   [302/523]
    ====================================================================== */
 /*
   canvas-clip.js
@@ -27813,7 +30497,7 @@ Modul.extend(CanvasEngine, "canvas-clip.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-compose.js   (187 baris)   [290/492]
+   FILE ASAL: canvas-compose.js   (187 baris)   [303/523]
    ====================================================================== */
 /*
   canvas-compose.js
@@ -28004,7 +30688,7 @@ const soloLayerId = (this.soloLayerId && project.layers.some(l => l.id === this.
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-frame.js   (70 baris)   [291/492]
+   FILE ASAL: canvas-frame.js   (70 baris)   [304/523]
    ====================================================================== */
 /*
   canvas-frame.js
@@ -28078,7 +30762,7 @@ Modul.extend(CanvasEngine, "canvas-frame.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-thumb.js   (43 baris)   [292/492]
+   FILE ASAL: canvas-thumb.js   (43 baris)   [305/523]
    ====================================================================== */
 /*
   canvas-thumb.js
@@ -28125,7 +30809,7 @@ Modul.extend(CanvasEngine, "canvas-thumb.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: fill-brushregion.js   (96 baris)   [293/492]
+   FILE ASAL: fill-brushregion.js   (96 baris)   [306/523]
    ====================================================================== */
 /*
   fill-brushregion.js
@@ -28225,7 +30909,7 @@ Modul.extend(CanvasEngine, "fill-brushregion.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: fill-color.js   (35 baris)   [294/492]
+   FILE ASAL: fill-color.js   (35 baris)   [307/523]
    ====================================================================== */
 /*
   fill-color.js
@@ -28264,7 +30948,7 @@ Modul.extend(CanvasEngine, "fill-color.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: fill-flood.js   (209 baris)   [295/492]
+   FILE ASAL: fill-flood.js   (209 baris)   [308/523]
    ====================================================================== */
 /*
   fill-flood.js
@@ -28477,7 +31161,7 @@ const startIdx = (startY * w + startX) * 4;
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: fill-sample.js   (32 baris)   [296/492]
+   FILE ASAL: fill-sample.js   (32 baris)   [309/523]
    ====================================================================== */
 /*
   fill-sample.js
@@ -28513,7 +31197,7 @@ Modul.extend(CanvasEngine, "fill-sample.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: mask-bbox.js   (31 baris)   [297/492]
+   FILE ASAL: mask-bbox.js   (31 baris)   [310/523]
    ====================================================================== */
 /*
   mask-bbox.js
@@ -28548,7 +31232,7 @@ Modul.extend(CanvasEngine, "mask-bbox.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: mask-build-global.js   (65 baris)   [298/492]
+   FILE ASAL: mask-build-global.js   (65 baris)   [311/523]
    ====================================================================== */
 /*
   mask-build-global.js
@@ -28617,7 +31301,7 @@ Modul.extend(CanvasEngine, "mask-build-global.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: mask-build.js   (110 baris)   [299/492]
+   FILE ASAL: mask-build.js   (110 baris)   [312/523]
    ====================================================================== */
 /*
   mask-build.js
@@ -28731,7 +31415,7 @@ Modul.extend(CanvasEngine, "mask-build.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: mask-combine.js   (43 baris)   [300/492]
+   FILE ASAL: mask-combine.js   (43 baris)   [313/523]
    ====================================================================== */
 /*
   mask-combine.js
@@ -28778,7 +31462,7 @@ Modul.extend(CanvasEngine, "mask-combine.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: mask-feather.js   (80 baris)   [301/492]
+   FILE ASAL: mask-feather.js   (80 baris)   [314/523]
    ====================================================================== */
 /*
   mask-feather.js
@@ -28862,7 +31546,7 @@ Modul.extend(CanvasEngine, "mask-feather.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: mask-invert.js   (27 baris)   [302/492]
+   FILE ASAL: mask-invert.js   (27 baris)   [315/523]
    ====================================================================== */
 /*
   mask-invert.js
@@ -28893,7 +31577,7 @@ Modul.extend(CanvasEngine, "mask-invert.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: mask-morph.js   (69 baris)   [303/492]
+   FILE ASAL: mask-morph.js   (69 baris)   [316/523]
    ====================================================================== */
 /*
   mask-morph.js
@@ -28966,7 +31650,7 @@ Modul.extend(CanvasEngine, "mask-morph.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-onion.js   (39 baris)   [304/492]
+   FILE ASAL: canvas-onion.js   (39 baris)   [317/523]
    ====================================================================== */
 /*
   canvas-onion.js
@@ -29009,7 +31693,7 @@ Modul.extend(CanvasEngine, "canvas-onion.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-snapshot.js   (126 baris)   [305/492]
+   FILE ASAL: canvas-snapshot.js   (126 baris)   [318/523]
    ====================================================================== */
 /*
   canvas-snapshot.js
@@ -29139,7 +31823,7 @@ Modul.extend(CanvasEngine, "canvas-snapshot.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-flip.js   (23 baris)   [306/492]
+   FILE ASAL: canvas-flip.js   (23 baris)   [319/523]
    ====================================================================== */
 /*
   canvas-flip.js
@@ -29166,7 +31850,7 @@ Modul.extend(CanvasEngine, "canvas-flip.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-grid.js   (44 baris)   [307/492]
+   FILE ASAL: canvas-grid.js   (44 baris)   [320/523]
    ====================================================================== */
 /*
   canvas-grid.js
@@ -29214,7 +31898,7 @@ Modul.extend(CanvasEngine, "canvas-grid.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: selection-all.js   (39 baris)   [308/492]
+   FILE ASAL: selection-all.js   (39 baris)   [321/523]
    ====================================================================== */
 /*
   selection-all.js
@@ -29257,7 +31941,7 @@ Modul.extend(CanvasEngine, "selection-all.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: selection-meshbutton.js   (97 baris)   [309/492]
+   FILE ASAL: selection-meshbutton.js   (97 baris)   [322/523]
    ====================================================================== */
 /*
   selection-meshbutton.js
@@ -29358,7 +32042,7 @@ Modul.extend(CanvasEngine, "selection-meshbutton.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: timeline.js   (43 baris)   [310/492]
+   FILE ASAL: timeline.js   (43 baris)   [323/523]
    ====================================================================== */
 /*
   timeline.js
@@ -29405,7 +32089,7 @@ moreMenuOpen: false, // laci "⋮" (Loop/Marker/Durasi&FPS/Zoom) -- ketutup defa
 };
 
 /* ======================================================================
-   FILE ASAL: timeline-init.js   (100 baris)   [311/492]
+   FILE ASAL: timeline-init.js   (100 baris)   [324/523]
    ====================================================================== */
 /*
   timeline-init.js
@@ -29509,7 +32193,7 @@ EventBus.on("project:changed", () => { if (!ProjectStore._suppressUIRender) this
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-bind.js   (21 baris)   [312/492]
+   FILE ASAL: timeline-bind.js   (21 baris)   [325/523]
    ====================================================================== */
 /*
   timeline-bind.js
@@ -29534,7 +32218,7 @@ Modul.extend(Timeline, "timeline-bind.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-toolbar.js   (79 baris)   [313/492]
+   FILE ASAL: timeline-toolbar.js   (79 baris)   [326/523]
    ====================================================================== */
 /*
   timeline-toolbar.js
@@ -29617,7 +32301,7 @@ Modul.extend(Timeline, "timeline-toolbar.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-scrub.js   (68 baris)   [314/492]
+   FILE ASAL: timeline-scrub.js   (68 baris)   [327/523]
    ====================================================================== */
 /*
   timeline-scrub.js
@@ -29689,7 +32373,7 @@ Modul.extend(Timeline, "timeline-scrub.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-gesture-keyframe.js   (62 baris)   [315/492]
+   FILE ASAL: timeline-gesture-keyframe.js   (62 baris)   [328/523]
    ====================================================================== */
 /*
   timeline-gesture-keyframe.js
@@ -29755,7 +32439,7 @@ Modul.extend(Timeline, "timeline-gesture-keyframe.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-gesture-clip.js   (179 baris)   [316/492]
+   FILE ASAL: timeline-gesture-clip.js   (179 baris)   [329/523]
    ====================================================================== */
 /*
   timeline-gesture-clip.js
@@ -29938,7 +32622,7 @@ Modul.extend(Timeline, "timeline-gesture-clip.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-gesture-cel.js   (106 baris)   [317/492]
+   FILE ASAL: timeline-gesture-cel.js   (106 baris)   [330/523]
    ====================================================================== */
 /*
   timeline-gesture-cel.js
@@ -30048,7 +32732,7 @@ Modul.extend(Timeline, "timeline-gesture-cel.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-gesture-audio.js   (93 baris)   [318/492]
+   FILE ASAL: timeline-gesture-audio.js   (93 baris)   [331/523]
    ====================================================================== */
 /*
   timeline-gesture-audio.js
@@ -30145,7 +32829,7 @@ Modul.extend(Timeline, "timeline-gesture-audio.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-gesture-handles.js   (54 baris)   [319/492]
+   FILE ASAL: timeline-gesture-handles.js   (54 baris)   [332/523]
    ====================================================================== */
 /*
   timeline-gesture-handles.js
@@ -30203,7 +32887,7 @@ Modul.extend(Timeline, "timeline-gesture-handles.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-play.js   (115 baris)   [320/492]
+   FILE ASAL: timeline-play.js   (115 baris)   [333/523]
    ====================================================================== */
 /*
   timeline-play.js
@@ -30322,7 +33006,7 @@ Modul.extend(Timeline, "timeline-play.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-zoomlevel.js   (40 baris)   [321/492]
+   FILE ASAL: timeline-zoomlevel.js   (40 baris)   [334/523]
    ====================================================================== */
 /*
   timeline-zoomlevel.js
@@ -30366,7 +33050,7 @@ Modul.extend(Timeline, "timeline-zoomlevel.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-toast.js   (30 baris)   [322/492]
+   FILE ASAL: timeline-toast.js   (30 baris)   [335/523]
    ====================================================================== */
 /*
   timeline-toast.js
@@ -30400,7 +33084,7 @@ Modul.extend(Timeline, "timeline-toast.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-render.js   (124 baris)   [323/492]
+   FILE ASAL: timeline-render.js   (124 baris)   [336/523]
    ====================================================================== */
 /*
   timeline-render.js
@@ -30528,7 +33212,7 @@ ${this._renderTracksHtml(project, activeLayerId, pxPerFrame, contentWidth, total
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-controls.js   (69 baris)   [324/492]
+   FILE ASAL: timeline-controls.js   (69 baris)   [337/523]
    ====================================================================== */
 /*
   timeline-controls.js
@@ -30601,7 +33285,7 @@ Modul.extend(Timeline, "timeline-controls.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-ruler.js   (62 baris)   [325/492]
+   FILE ASAL: timeline-ruler.js   (62 baris)   [338/523]
    ====================================================================== */
 /*
   timeline-ruler.js
@@ -30667,7 +33351,7 @@ Modul.extend(Timeline, "timeline-ruler.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-loopregion.js   (30 baris)   [326/492]
+   FILE ASAL: timeline-loopregion.js   (30 baris)   [339/523]
    ====================================================================== */
 /*
   timeline-loopregion.js
@@ -30701,7 +33385,7 @@ Modul.extend(Timeline, "timeline-loopregion.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-playhead.js   (49 baris)   [327/492]
+   FILE ASAL: timeline-playhead.js   (49 baris)   [340/523]
    ====================================================================== */
 /*
   timeline-playhead.js
@@ -30754,7 +33438,7 @@ Modul.extend(Timeline, "timeline-playhead.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-filmstrip.js   (109 baris)   [328/492]
+   FILE ASAL: timeline-filmstrip.js   (109 baris)   [341/523]
    ====================================================================== */
 /*
   timeline-filmstrip.js
@@ -30867,7 +33551,7 @@ Modul.extend(Timeline, "timeline-filmstrip.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-clips.js   (122 baris)   [329/492]
+   FILE ASAL: timeline-clips.js   (122 baris)   [342/523]
    ====================================================================== */
 /*
   timeline-clips.js
@@ -30993,7 +33677,7 @@ buildVisibilitySegments(layer, durationFrames) {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-tracks.js   (78 baris)   [330/492]
+   FILE ASAL: timeline-tracks.js   (78 baris)   [343/523]
    ====================================================================== */
 /*
   timeline-tracks.js
@@ -31075,7 +33759,7 @@ renderTrackRow(layer, project, isActive, pxPerFrame, totalRowWidth, index) {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: keyframe-move.js   (55 baris)   [331/492]
+   FILE ASAL: keyframe-move.js   (55 baris)   [344/523]
    ====================================================================== */
 /*
   keyframe-move.js
@@ -31134,7 +33818,7 @@ Modul.extend(Timeline, "keyframe-move.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: keyframe-add.js   (110 baris)   [332/492]
+   FILE ASAL: keyframe-add.js   (110 baris)   [345/523]
    ====================================================================== */
 /*
   keyframe-add.js
@@ -31248,7 +33932,7 @@ Modul.extend(Timeline, "keyframe-add.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: keyframe-menu.js   (55 baris)   [333/492]
+   FILE ASAL: keyframe-menu.js   (55 baris)   [346/523]
    ====================================================================== */
 /*
   keyframe-menu.js
@@ -31307,7 +33991,7 @@ Modul.extend(Timeline, "keyframe-menu.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: keyframe-ease.js   (28 baris)   [334/492]
+   FILE ASAL: keyframe-ease.js   (28 baris)   [347/523]
    ====================================================================== */
 /*
   keyframe-ease.js
@@ -31339,7 +34023,7 @@ Modul.extend(Timeline, "keyframe-ease.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: keyframe-clipboard.js   (96 baris)   [335/492]
+   FILE ASAL: keyframe-clipboard.js   (96 baris)   [348/523]
    ====================================================================== */
 /*
   keyframe-clipboard.js
@@ -31439,7 +34123,7 @@ Modul.extend(Timeline, "keyframe-clipboard.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: keyframe-delete.js   (51 baris)   [336/492]
+   FILE ASAL: keyframe-delete.js   (51 baris)   [349/523]
    ====================================================================== */
 /*
   keyframe-delete.js
@@ -31494,7 +34178,7 @@ Modul.extend(Timeline, "keyframe-delete.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: keyframe-drag.js   (94 baris)   [337/492]
+   FILE ASAL: keyframe-drag.js   (94 baris)   [350/523]
    ====================================================================== */
 /*
   keyframe-drag.js
@@ -31592,7 +34276,7 @@ const project = ProjectStore.getProject();
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: marker-add.js   (31 baris)   [338/492]
+   FILE ASAL: marker-add.js   (31 baris)   [351/523]
    ====================================================================== */
 /*
   marker-add.js
@@ -31627,7 +34311,7 @@ Modul.extend(Timeline, "marker-add.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: marker-menu.js   (71 baris)   [339/492]
+   FILE ASAL: marker-menu.js   (71 baris)   [352/523]
    ====================================================================== */
 /*
   marker-menu.js
@@ -31702,7 +34386,7 @@ Modul.extend(Timeline, "marker-menu.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-settings.js   (64 baris)   [340/492]
+   FILE ASAL: timeline-settings.js   (64 baris)   [353/523]
    ====================================================================== */
 /*
   timeline-settings.js
@@ -31770,7 +34454,7 @@ Modul.extend(Timeline, "timeline-settings.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-duration.js   (47 baris)   [341/492]
+   FILE ASAL: timeline-duration.js   (47 baris)   [354/523]
    ====================================================================== */
 /*
   timeline-duration.js
@@ -31821,7 +34505,7 @@ document.addEventListener("pointercancel", up);
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: timeline-loophandle.js   (53 baris)   [342/492]
+   FILE ASAL: timeline-loophandle.js   (53 baris)   [355/523]
    ====================================================================== */
 /*
   timeline-loophandle.js
@@ -31878,7 +34562,7 @@ Modul.extend(Timeline, "timeline-loophandle.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: clip-move.js   (98 baris)   [343/492]
+   FILE ASAL: clip-move.js   (98 baris)   [356/523]
    ====================================================================== */
 /*
   clip-move.js
@@ -31980,7 +34664,7 @@ const up = () => {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: clip-trim.js   (135 baris)   [344/492]
+   FILE ASAL: clip-trim.js   (135 baris)   [357/523]
    ====================================================================== */
 /*
   clip-trim.js
@@ -32119,7 +34803,7 @@ startLayerTrimDrag(e, layerId, edge) {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: clip-snap.js   (44 baris)   [345/492]
+   FILE ASAL: clip-snap.js   (44 baris)   [358/523]
    ====================================================================== */
 /*
   clip-snap.js
@@ -32167,7 +34851,7 @@ Modul.extend(Timeline, "clip-snap.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: clip-frontshift.js   (142 baris)   [346/492]
+   FILE ASAL: clip-frontshift.js   (142 baris)   [359/523]
    ====================================================================== */
 /*
   clip-frontshift.js
@@ -32313,7 +34997,7 @@ Modul.extend(Timeline, "clip-frontshift.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: audiolane-render.js   (85 baris)   [347/492]
+   FILE ASAL: audiolane-render.js   (85 baris)   [360/523]
    ====================================================================== */
 /*
   audiolane-render.js
@@ -32402,7 +35086,7 @@ Modul.extend(Timeline, "audiolane-render.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: audiolane-waveform.js   (48 baris)   [348/492]
+   FILE ASAL: audiolane-waveform.js   (48 baris)   [361/523]
    ====================================================================== */
 /*
   audiolane-waveform.js
@@ -32454,7 +35138,7 @@ Modul.extend(Timeline, "audiolane-waveform.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: audiolane-drag.js   (105 baris)   [349/492]
+   FILE ASAL: audiolane-drag.js   (105 baris)   [362/523]
    ====================================================================== */
 /*
   audiolane-drag.js
@@ -32563,7 +35247,7 @@ Modul.extend(Timeline, "audiolane-drag.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: audiolane-trim.js   (80 baris)   [350/492]
+   FILE ASAL: audiolane-trim.js   (80 baris)   [363/523]
    ====================================================================== */
 /*
   audiolane-trim.js
@@ -32647,7 +35331,7 @@ Modul.extend(Timeline, "audiolane-trim.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: cel-gallery.js   (105 baris)   [351/492]
+   FILE ASAL: cel-gallery.js   (105 baris)   [364/523]
    ====================================================================== */
 /*
   cel-gallery.js
@@ -32756,7 +35440,7 @@ showCelGalleryModal(layerId) {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: cel-new.js   (32 baris)   [352/492]
+   FILE ASAL: cel-new.js   (32 baris)   [365/523]
    ====================================================================== */
 /*
   cel-new.js
@@ -32792,7 +35476,7 @@ Modul.extend(Timeline, "cel-new.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: cel-duplicate.js   (31 baris)   [353/492]
+   FILE ASAL: cel-duplicate.js   (31 baris)   [366/523]
    ====================================================================== */
 /*
   cel-duplicate.js
@@ -32827,7 +35511,7 @@ Modul.extend(Timeline, "cel-duplicate.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: cel-clear.js   (36 baris)   [354/492]
+   FILE ASAL: cel-clear.js   (36 baris)   [367/523]
    ====================================================================== */
 /*
   cel-clear.js
@@ -32867,7 +35551,7 @@ Modul.extend(Timeline, "cel-clear.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: celzoom-layout.js   (55 baris)   [355/492]
+   FILE ASAL: celzoom-layout.js   (55 baris)   [368/523]
    ====================================================================== */
 /*
   celzoom-layout.js
@@ -32926,7 +35610,7 @@ Modul.extend(Timeline, "celzoom-layout.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: celzoom-playhead.js   (66 baris)   [356/492]
+   FILE ASAL: celzoom-playhead.js   (66 baris)   [369/523]
    ====================================================================== */
 /*
   celzoom-playhead.js
@@ -32996,7 +35680,7 @@ Modul.extend(Timeline, "celzoom-playhead.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: celzoom-solo.js   (111 baris)   [357/492]
+   FILE ASAL: celzoom-solo.js   (111 baris)   [370/523]
    ====================================================================== */
 /*
   celzoom-solo.js
@@ -33111,7 +35795,7 @@ Modul.extend(Timeline, "celzoom-solo.js", {
 }, "Timeline");
 
 /* ======================================================================
-   FILE ASAL: seqwarp.js   (16 baris)   [358/492]
+   FILE ASAL: seqwarp.js   (16 baris)   [371/523]
    ====================================================================== */
 /*
   seqwarp.js
@@ -33131,7 +35815,7 @@ const SeqWarp = {
 };
 
 /* ======================================================================
-   FILE ASAL: seqwarp-attach.js   (27 baris)   [359/492]
+   FILE ASAL: seqwarp-attach.js   (27 baris)   [372/523]
    ====================================================================== */
 /*
   seqwarp-attach.js
@@ -33162,7 +35846,7 @@ Modul.extend(SeqWarp, "seqwarp-attach.js", {
 }, "SeqWarp");
 
 /* ======================================================================
-   FILE ASAL: seqwarp-draw.js   (100 baris)   [360/492]
+   FILE ASAL: seqwarp-draw.js   (100 baris)   [373/523]
    ====================================================================== */
 /*
   seqwarp-draw.js
@@ -33266,7 +35950,7 @@ Modul.extend(SeqWarp, "seqwarp-draw.js", {
 }, "SeqWarp");
 
 /* ======================================================================
-   FILE ASAL: stroke-begin.js   (240 baris)   [361/492]
+   FILE ASAL: stroke-begin.js   (240 baris)   [374/523]
    ====================================================================== */
 /*
   stroke-begin.js
@@ -33510,7 +36194,7 @@ Modul.extend(CanvasEngine, "stroke-begin.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: stroke-move.js   (147 baris)   [362/492]
+   FILE ASAL: stroke-move.js   (147 baris)   [375/523]
    ====================================================================== */
 /*
   stroke-move.js
@@ -33661,7 +36345,7 @@ if (!this._compositeRAFPending) {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: stroke-taper.js   (128 baris)   [363/492]
+   FILE ASAL: stroke-taper.js   (128 baris)   [376/523]
    ====================================================================== */
 /*
   stroke-taper.js
@@ -33793,7 +36477,7 @@ Modul.extend(CanvasEngine, "stroke-taper.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: stroke-eraser.js   (21 baris)   [364/492]
+   FILE ASAL: stroke-eraser.js   (21 baris)   [377/523]
    ====================================================================== */
 /*
   stroke-eraser.js
@@ -33818,7 +36502,7 @@ Modul.extend(CanvasEngine, "stroke-eraser.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: stroke-brush.js   (67 baris)   [365/492]
+   FILE ASAL: stroke-brush.js   (67 baris)   [378/523]
    ====================================================================== */
 /*
   stroke-brush.js
@@ -33889,7 +36573,7 @@ Modul.extend(CanvasEngine, "stroke-brush.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: stroke-smudge.js   (116 baris)   [366/492]
+   FILE ASAL: stroke-smudge.js   (116 baris)   [379/523]
    ====================================================================== */
 /*
   stroke-smudge.js
@@ -34009,7 +36693,7 @@ Modul.extend(CanvasEngine, "stroke-smudge.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: stroke-alphalock.js   (90 baris)   [367/492]
+   FILE ASAL: stroke-alphalock.js   (90 baris)   [380/523]
    ====================================================================== */
 /*
   stroke-alphalock.js
@@ -34103,7 +36787,7 @@ Modul.extend(CanvasEngine, "stroke-alphalock.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: stroke-tapdot.js   (54 baris)   [368/492]
+   FILE ASAL: stroke-tapdot.js   (54 baris)   [381/523]
    ====================================================================== */
 /*
   stroke-tapdot.js
@@ -34161,7 +36845,7 @@ Modul.extend(CanvasEngine, "stroke-tapdot.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: stroke-cancel.js   (67 baris)   [369/492]
+   FILE ASAL: stroke-cancel.js   (75 baris)   [382/523]
    ====================================================================== */
 /*
   stroke-cancel.js
@@ -34204,8 +36888,16 @@ cancelActiveStroke() {
       const liveCanvas = this.layerCanvases[this._cancelLayerRestore.key];
       if (liveCanvas) {
         const ctx = liveCanvas.getContext("2d");
+        // FIX (semua gambar ilang pas Eraser lalu geser/zoom): Eraser meninggalkan ctx layer dalam mode
+        // "destination-out". Kalau goresan dibatalkan (2 jari) dan salinan ditempel balik tanpa mereset mode,
+        // drawImage malah MENGHAPUS bukannya menempel -> kanvas layer kosong (data tersimpan tetap utuh,
+        // makanya gambar balik lagi setelah proyek dibuka ulang). Jadi mode & alpha direset dulu.
+        ctx.save();
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
         ctx.clearRect(0, 0, liveCanvas.width, liveCanvas.height);
         ctx.drawImage(this._cancelLayerRestore.canvas, 0, 0);
+        ctx.restore();
       }
     }
 
@@ -34232,7 +36924,7 @@ cancelActiveStroke() {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: stroke-finish.js   (190 baris)   [370/492]
+   FILE ASAL: stroke-finish.js   (190 baris)   [383/523]
    ====================================================================== */
 /*
   stroke-finish.js
@@ -34426,7 +37118,7 @@ Modul.extend(CanvasEngine, "stroke-finish.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: stroke-save.js   (111 baris)   [371/492]
+   FILE ASAL: stroke-save.js   (111 baris)   [384/523]
    ====================================================================== */
 /*
   stroke-save.js
@@ -34541,7 +37233,7 @@ Modul.extend(CanvasEngine, "stroke-save.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: tool-move.js   (71 baris)   [372/492]
+   FILE ASAL: tool-move.js   (71 baris)   [385/523]
    ====================================================================== */
 /*
   tool-move.js
@@ -34616,7 +37308,7 @@ Modul.extend(CanvasEngine, "tool-move.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: tool-movegroup.js   (34 baris)   [373/492]
+   FILE ASAL: tool-movegroup.js   (34 baris)   [386/523]
    ====================================================================== */
 /*
   tool-movegroup.js
@@ -34654,7 +37346,7 @@ Modul.extend(CanvasEngine, "tool-movegroup.js", {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: canvas-anim.js   (95 baris)   [374/492]
+   FILE ASAL: canvas-anim.js   (95 baris)   [387/523]
    ====================================================================== */
 /*
   canvas-anim.js
@@ -34753,7 +37445,7 @@ getEffectiveVisibility(layer, currentFrame) {
 }, "CanvasEngine");
 
 /* ======================================================================
-   FILE ASAL: brushsize.js   (20 baris)   [375/492]
+   FILE ASAL: brushsize.js   (20 baris)   [388/523]
    ====================================================================== */
 /*
   brushsize.js
@@ -34777,7 +37469,7 @@ const BrushSizeEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: brushsize-value.js   (58 baris)   [376/492]
+   FILE ASAL: brushsize-value.js   (58 baris)   [389/523]
    ====================================================================== */
 /*
   brushsize-value.js
@@ -34839,7 +37531,7 @@ Modul.extend(BrushSizeEngine, "brushsize-value.js", {
 }, "BrushSizeEngine");
 
 /* ======================================================================
-   FILE ASAL: brushsize-popover.js   (201 baris)   [377/492]
+   FILE ASAL: brushsize-popover.js   (201 baris)   [390/523]
    ====================================================================== */
 /*
   brushsize-popover.js
@@ -35044,7 +37736,7 @@ Modul.extend(BrushSizeEngine, "brushsize-popover.js", {
 }, "BrushSizeEngine");
 
 /* ======================================================================
-   FILE ASAL: brushsize-stabilizer.js   (77 baris)   [378/492]
+   FILE ASAL: brushsize-stabilizer.js   (77 baris)   [391/523]
    ====================================================================== */
 /*
   brushsize-stabilizer.js
@@ -35125,7 +37817,7 @@ Modul.extend(BrushSizeEngine, "brushsize-stabilizer.js", {
 }, "BrushSizeEngine");
 ;
 /* ======================================================================
-   FILE ASAL: liquify.js   (659 baris)   [379/492]
+   FILE ASAL: liquify.js   (659 baris)   [392/523]
    ====================================================================== */
 /*
   liquify.js
@@ -35788,7 +38480,7 @@ Modul.extend(BrushSizeEngine, "brushsize-stabilizer.js", {
 })();
 
 /* ======================================================================
-   FILE ASAL: custombrush.js   (32 baris)   [380/492]
+   FILE ASAL: custombrush.js   (32 baris)   [393/523]
    ====================================================================== */
 /*
   custombrush.js
@@ -35824,7 +38516,7 @@ const CustomBrushEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: custombrush-texture.js   (114 baris)   [381/492]
+   FILE ASAL: custombrush-texture.js   (114 baris)   [394/523]
    ====================================================================== */
 /*
   custombrush-texture.js
@@ -35942,7 +38634,7 @@ Modul.extend(CustomBrushEngine, "custombrush-texture.js", {
 }, "CustomBrushEngine");
 
 /* ======================================================================
-   FILE ASAL: custombrush-mask.js   (98 baris)   [382/492]
+   FILE ASAL: custombrush-mask.js   (98 baris)   [395/523]
    ====================================================================== */
 /*
   custombrush-mask.js
@@ -36044,7 +38736,7 @@ Modul.extend(CustomBrushEngine, "custombrush-mask.js", {
 }, "CustomBrushEngine");
 
 /* ======================================================================
-   FILE ASAL: custombrush-stamp.js   (65 baris)   [383/492]
+   FILE ASAL: custombrush-stamp.js   (65 baris)   [396/523]
    ====================================================================== */
 /*
   custombrush-stamp.js
@@ -36113,7 +38805,7 @@ Modul.extend(CustomBrushEngine, "custombrush-stamp.js", {
 }, "CustomBrushEngine");
 
 /* ======================================================================
-   FILE ASAL: custombrush-import.js   (43 baris)   [384/492]
+   FILE ASAL: custombrush-import.js   (43 baris)   [397/523]
    ====================================================================== */
 /*
   custombrush-import.js
@@ -36160,7 +38852,7 @@ Modul.extend(CustomBrushEngine, "custombrush-import.js", {
 }, "CustomBrushEngine");
 
 /* ======================================================================
-   FILE ASAL: custombrush-storage.js   (48 baris)   [385/492]
+   FILE ASAL: custombrush-storage.js   (48 baris)   [398/523]
    ====================================================================== */
 /*
   custombrush-storage.js
@@ -36212,7 +38904,7 @@ Modul.extend(CustomBrushEngine, "custombrush-storage.js", {
 CustomBrushEngine._restoreFromStorage();
 
 /* ======================================================================
-   FILE ASAL: pattern.js   (34 baris)   [386/492]
+   FILE ASAL: pattern.js   (34 baris)   [399/523]
    ====================================================================== */
 /*
   pattern.js
@@ -36250,7 +38942,7 @@ const PatternEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: pattern-image.js   (56 baris)   [387/492]
+   FILE ASAL: pattern-image.js   (56 baris)   [400/523]
    ====================================================================== */
 /*
   pattern-image.js
@@ -36310,7 +39002,7 @@ Modul.extend(PatternEngine, "pattern-image.js", {
 }, "PatternEngine");
 
 /* ======================================================================
-   FILE ASAL: pattern-shape.js   (60 baris)   [388/492]
+   FILE ASAL: pattern-shape.js   (60 baris)   [401/523]
    ====================================================================== */
 /*
   pattern-shape.js
@@ -36374,7 +39066,7 @@ Modul.extend(PatternEngine, "pattern-shape.js", {
 }, "PatternEngine");
 
 /* ======================================================================
-   FILE ASAL: pattern-tile.js   (68 baris)   [389/492]
+   FILE ASAL: pattern-tile.js   (68 baris)   [402/523]
    ====================================================================== */
 /*
   pattern-tile.js
@@ -36446,7 +39138,7 @@ Modul.extend(PatternEngine, "pattern-tile.js", {
 }, "PatternEngine");
 
 /* ======================================================================
-   FILE ASAL: pattern-sample.js   (58 baris)   [390/492]
+   FILE ASAL: pattern-sample.js   (58 baris)   [403/523]
    ====================================================================== */
 /*
   pattern-sample.js
@@ -36508,7 +39200,7 @@ Modul.extend(PatternEngine, "pattern-sample.js", {
 }, "PatternEngine");
 ;
 /* ======================================================================
-   FILE ASAL: watercolorbrush-tile1.js   (134 baris)   [391/492]
+   FILE ASAL: watercolorbrush-tile1.js   (134 baris)   [404/523]
    ====================================================================== */
 /*
   watercolorbrush-tile1.js
@@ -36646,7 +39338,7 @@ Modul.extend(PatternEngine, "pattern-sample.js", {
 ].join(""));
 ;
 /* ======================================================================
-   FILE ASAL: watercolorbrush-tile2.js   (134 baris)   [392/492]
+   FILE ASAL: watercolorbrush-tile2.js   (134 baris)   [405/523]
    ====================================================================== */
 /*
   watercolorbrush-tile2.js
@@ -36784,7 +39476,7 @@ Modul.extend(PatternEngine, "pattern-sample.js", {
 ].join(""));
 ;
 /* ======================================================================
-   FILE ASAL: watercolorbrush-tile3.js   (134 baris)   [393/492]
+   FILE ASAL: watercolorbrush-tile3.js   (134 baris)   [406/523]
    ====================================================================== */
 /*
   watercolorbrush-tile3.js
@@ -36922,7 +39614,7 @@ Modul.extend(PatternEngine, "pattern-sample.js", {
 ].join(""));
 ;
 /* ======================================================================
-   FILE ASAL: watercolorbrush-tile4.js   (134 baris)   [394/492]
+   FILE ASAL: watercolorbrush-tile4.js   (134 baris)   [407/523]
    ====================================================================== */
 /*
   watercolorbrush-tile4.js
@@ -37060,7 +39752,7 @@ Modul.extend(PatternEngine, "pattern-sample.js", {
 ].join(""));
 ;
 /* ======================================================================
-   FILE ASAL: watercolorbrush-tile5.js   (134 baris)   [395/492]
+   FILE ASAL: watercolorbrush-tile5.js   (134 baris)   [408/523]
    ====================================================================== */
 /*
   watercolorbrush-tile5.js
@@ -37198,7 +39890,7 @@ Modul.extend(PatternEngine, "pattern-sample.js", {
 ].join(""));
 
 /* ======================================================================
-   FILE ASAL: watercolorbrush.js   (54 baris)   [396/492]
+   FILE ASAL: watercolorbrush.js   (54 baris)   [409/523]
    ====================================================================== */
 /*
   watercolorbrush.js
@@ -37256,7 +39948,7 @@ const WatercolorBrush = {
 };
 
 /* ======================================================================
-   FILE ASAL: watercolorbrush-edge.js   (45 baris)   [397/492]
+   FILE ASAL: watercolorbrush-edge.js   (45 baris)   [410/523]
    ====================================================================== */
 /*
   watercolorbrush-edge.js
@@ -37305,7 +39997,7 @@ Modul.extend(WatercolorBrush, "watercolorbrush-edge.js", {
 }, "WatercolorBrush");
 
 /* ======================================================================
-   FILE ASAL: watercolorbrush-cover.js   (47 baris)   [398/492]
+   FILE ASAL: watercolorbrush-cover.js   (47 baris)   [411/523]
    ====================================================================== */
 /*
   watercolorbrush-cover.js
@@ -37356,7 +40048,7 @@ Modul.extend(WatercolorBrush, "watercolorbrush-cover.js", {
 }, "WatercolorBrush");
 
 /* ======================================================================
-   FILE ASAL: watercolorbrush-color.js   (27 baris)   [399/492]
+   FILE ASAL: watercolorbrush-color.js   (27 baris)   [412/523]
    ====================================================================== */
 /*
   watercolorbrush-color.js
@@ -37387,7 +40079,7 @@ Modul.extend(WatercolorBrush, "watercolorbrush-color.js", {
 }, "WatercolorBrush");
 
 /* ======================================================================
-   FILE ASAL: watercolorbrush-paint.js   (61 baris)   [400/492]
+   FILE ASAL: watercolorbrush-paint.js   (61 baris)   [413/523]
    ====================================================================== */
 /*
   watercolorbrush-paint.js
@@ -37452,7 +40144,7 @@ Modul.extend(WatercolorBrush, "watercolorbrush-paint.js", {
 }, "WatercolorBrush");
 
 /* ======================================================================
-   FILE ASAL: watercolorbrush-shade.js   (100 baris)   [401/492]
+   FILE ASAL: watercolorbrush-shade.js   (100 baris)   [414/523]
    ====================================================================== */
 /*
   watercolorbrush-shade.js
@@ -37556,7 +40248,7 @@ Modul.extend(WatercolorBrush, "watercolorbrush-shade.js", {
 }, "WatercolorBrush");
 
 /* ======================================================================
-   FILE ASAL: watercolorbrush-segment.js   (41 baris)   [402/492]
+   FILE ASAL: watercolorbrush-segment.js   (41 baris)   [415/523]
    ====================================================================== */
 /*
   watercolorbrush-segment.js
@@ -37601,7 +40293,7 @@ Modul.extend(WatercolorBrush, "watercolorbrush-segment.js", {
 }, "WatercolorBrush");
 
 /* ======================================================================
-   FILE ASAL: watercolorbrush-stroke.js   (35 baris)   [403/492]
+   FILE ASAL: watercolorbrush-stroke.js   (35 baris)   [416/523]
    ====================================================================== */
 /*
   watercolorbrush-stroke.js
@@ -37640,7 +40332,7 @@ Modul.extend(WatercolorBrush, "watercolorbrush-stroke.js", {
 }, "WatercolorBrush");
 
 /* ======================================================================
-   FILE ASAL: watercolorbrush-texture.js   (52 baris)   [404/492]
+   FILE ASAL: watercolorbrush-texture.js   (52 baris)   [417/523]
    ====================================================================== */
 /*
   watercolorbrush-texture.js
@@ -37696,7 +40388,7 @@ Modul.extend(WatercolorBrush, "watercolorbrush-texture.js", {
 WatercolorBrush.init();
 
 /* ======================================================================
-   FILE ASAL: brushlibrary.js   (161 baris)   [405/492]
+   FILE ASAL: brushlibrary.js   (161 baris)   [418/523]
    ====================================================================== */
 /*
   brushlibrary.js
@@ -37861,7 +40553,7 @@ const BrushLibraryEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: brushlibrary-core.js   (81 baris)   [406/492]
+   FILE ASAL: brushlibrary-core.js   (81 baris)   [419/523]
    ====================================================================== */
 /*
   brushlibrary-core.js
@@ -37946,7 +40638,7 @@ Modul.extend(BrushLibraryEngine, "brushlibrary-core.js", {
 }, "BrushLibraryEngine");
 
 /* ======================================================================
-   FILE ASAL: brushlibrary-preview.js   (63 baris)   [407/492]
+   FILE ASAL: brushlibrary-preview.js   (63 baris)   [420/523]
    ====================================================================== */
 /*
   brushlibrary-preview.js
@@ -38013,7 +40705,7 @@ Modul.extend(BrushLibraryEngine, "brushlibrary-preview.js", {
 }, "BrushLibraryEngine");
 
 /* ======================================================================
-   FILE ASAL: brushlibrary-pencil.js   (112 baris)   [408/492]
+   FILE ASAL: brushlibrary-pencil.js   (112 baris)   [421/523]
    ====================================================================== */
 /*
   brushlibrary-pencil.js
@@ -38129,7 +40821,7 @@ Modul.extend(BrushLibraryEngine, "brushlibrary-pencil.js", {
 }, "BrushLibraryEngine");
 
 /* ======================================================================
-   FILE ASAL: brushlibrary-crayon.js   (120 baris)   [409/492]
+   FILE ASAL: brushlibrary-crayon.js   (120 baris)   [422/523]
    ====================================================================== */
 /*
   brushlibrary-crayon.js
@@ -38253,7 +40945,7 @@ Modul.extend(BrushLibraryEngine, "brushlibrary-crayon.js", {
 }, "BrushLibraryEngine");
 
 /* ======================================================================
-   FILE ASAL: brushlibrary-pen.js   (77 baris)   [410/492]
+   FILE ASAL: brushlibrary-pen.js   (77 baris)   [423/523]
    ====================================================================== */
 /*
   brushlibrary-pen.js
@@ -38334,7 +41026,7 @@ Modul.extend(BrushLibraryEngine, "brushlibrary-pen.js", {
 }, "BrushLibraryEngine");
 
 /* ======================================================================
-   FILE ASAL: brushlibrary-line.js   (92 baris)   [411/492]
+   FILE ASAL: brushlibrary-line.js   (92 baris)   [424/523]
    ====================================================================== */
 /*
   brushlibrary-line.js
@@ -38430,7 +41122,7 @@ Modul.extend(BrushLibraryEngine, "brushlibrary-line.js", {
 }, "BrushLibraryEngine");
 
 /* ======================================================================
-   FILE ASAL: brushlibrary-paint.js   (170 baris)   [412/492]
+   FILE ASAL: brushlibrary-paint.js   (170 baris)   [425/523]
    ====================================================================== */
 /*
   brushlibrary-paint.js
@@ -38604,7 +41296,7 @@ Modul.extend(BrushLibraryEngine, "brushlibrary-paint.js", {
 }, "BrushLibraryEngine");
 
 /* ======================================================================
-   FILE ASAL: brushlibrary-flat.js   (40 baris)   [413/492]
+   FILE ASAL: brushlibrary-flat.js   (40 baris)   [426/523]
    ====================================================================== */
 /*
   brushlibrary-flat.js
@@ -38648,7 +41340,7 @@ Modul.extend(BrushLibraryEngine, "brushlibrary-flat.js", {
 }, "BrushLibraryEngine");
 
 /* ======================================================================
-   FILE ASAL: brushlibrary-airbrush.js   (65 baris)   [414/492]
+   FILE ASAL: brushlibrary-airbrush.js   (65 baris)   [427/523]
    ====================================================================== */
 /*
   brushlibrary-airbrush.js
@@ -38717,7 +41409,7 @@ Modul.extend(BrushLibraryEngine, "brushlibrary-airbrush.js", {
 }, "BrushLibraryEngine");
 
 /* ======================================================================
-   FILE ASAL: brushlibrary-taper.js   (149 baris)   [415/492]
+   FILE ASAL: brushlibrary-taper.js   (149 baris)   [428/523]
    ====================================================================== */
 /*
   brushlibrary-taper.js
@@ -38870,7 +41562,7 @@ Modul.extend(BrushLibraryEngine, "brushlibrary-taper.js", {
 BrushLibraryEngine.loadTaper();
 
 /* ======================================================================
-   FILE ASAL: colorpanel.js   (61 baris)   [416/492]
+   FILE ASAL: colorpanel.js   (61 baris)   [429/523]
    ====================================================================== */
 /*
   colorpanel.js
@@ -38935,7 +41627,7 @@ const ColorPanel = {
 };
 
 /* ======================================================================
-   FILE ASAL: colorpanel-open.js   (22 baris)   [417/492]
+   FILE ASAL: colorpanel-open.js   (22 baris)   [430/523]
    ====================================================================== */
 /*
   colorpanel-open.js
@@ -38961,7 +41653,7 @@ Modul.extend(ColorPanel, "colorpanel-open.js", {
 }, "ColorPanel");
 
 /* ======================================================================
-   FILE ASAL: colorpanel-render.js   (79 baris)   [418/492]
+   FILE ASAL: colorpanel-render.js   (79 baris)   [431/523]
    ====================================================================== */
 /*
   colorpanel-render.js
@@ -39044,7 +41736,7 @@ Modul.extend(ColorPanel, "colorpanel-render.js", {
 }, "ColorPanel");
 
 /* ======================================================================
-   FILE ASAL: colorpanel-color.js   (116 baris)   [419/492]
+   FILE ASAL: colorpanel-color.js   (116 baris)   [432/523]
    ====================================================================== */
 /*
   colorpanel-color.js
@@ -39164,7 +41856,7 @@ Modul.extend(ColorPanel, "colorpanel-color.js", {
 }, "ColorPanel");
 
 /* ======================================================================
-   FILE ASAL: colorpanel-wheel.js   (133 baris)   [420/492]
+   FILE ASAL: colorpanel-wheel.js   (133 baris)   [433/523]
    ====================================================================== */
 /*
   colorpanel-wheel.js
@@ -39301,7 +41993,7 @@ Modul.extend(ColorPanel, "colorpanel-wheel.js", {
 }, "ColorPanel");
 
 /* ======================================================================
-   FILE ASAL: colorpanel-wheel-bind.js   (110 baris)   [421/492]
+   FILE ASAL: colorpanel-wheel-bind.js   (110 baris)   [434/523]
    ====================================================================== */
 /*
   colorpanel-wheel-bind.js
@@ -39415,7 +42107,7 @@ Modul.extend(ColorPanel, "colorpanel-wheel-bind.js", {
 }, "ColorPanel");
 
 /* ======================================================================
-   FILE ASAL: colorpanel-wheel-drag.js   (60 baris)   [422/492]
+   FILE ASAL: colorpanel-wheel-drag.js   (60 baris)   [435/523]
    ====================================================================== */
 /*
   colorpanel-wheel-drag.js
@@ -39479,7 +42171,7 @@ Modul.extend(ColorPanel, "colorpanel-wheel-drag.js", {
 }, "ColorPanel");
 
 /* ======================================================================
-   FILE ASAL: colorpanel-palette-store.js   (100 baris)   [423/492]
+   FILE ASAL: colorpanel-palette-store.js   (100 baris)   [436/523]
    ====================================================================== */
 /*
   colorpanel-palette-store.js
@@ -39583,7 +42275,7 @@ Modul.extend(ColorPanel, "colorpanel-palette-store.js", {
 }, "ColorPanel");
 
 /* ======================================================================
-   FILE ASAL: colorpanel-palette-ui.js   (173 baris)   [424/492]
+   FILE ASAL: colorpanel-palette-ui.js   (173 baris)   [437/523]
    ====================================================================== */
 /*
   colorpanel-palette-ui.js
@@ -39760,7 +42452,7 @@ Modul.extend(ColorPanel, "colorpanel-palette-ui.js", {
 }, "ColorPanel");
 
 /* ======================================================================
-   FILE ASAL: colorpanel-palette-menu.js   (71 baris)   [425/492]
+   FILE ASAL: colorpanel-palette-menu.js   (71 baris)   [438/523]
    ====================================================================== */
 /*
   colorpanel-palette-menu.js
@@ -39835,7 +42527,7 @@ Modul.extend(ColorPanel, "colorpanel-palette-menu.js", {
 }, "ColorPanel");
 
 /* ======================================================================
-   FILE ASAL: colorpanel-recent.js   (163 baris)   [426/492]
+   FILE ASAL: colorpanel-recent.js   (163 baris)   [439/523]
    ====================================================================== */
 /*
   colorpanel-recent.js
@@ -40002,7 +42694,7 @@ Modul.extend(ColorPanel, "colorpanel-recent.js", {
 }, "ColorPanel");
 
 /* ======================================================================
-   FILE ASAL: colorpanel-gradient.js   (79 baris)   [427/492]
+   FILE ASAL: colorpanel-gradient.js   (79 baris)   [440/523]
    ====================================================================== */
 /*
   colorpanel-gradient.js
@@ -40085,7 +42777,7 @@ Modul.extend(ColorPanel, "colorpanel-gradient.js", {
 }, "ColorPanel");
 
 /* ======================================================================
-   FILE ASAL: colorpanel-pattern.js   (137 baris)   [428/492]
+   FILE ASAL: colorpanel-pattern.js   (137 baris)   [441/523]
    ====================================================================== */
 /*
   colorpanel-pattern.js
@@ -40226,7 +42918,7 @@ Modul.extend(ColorPanel, "colorpanel-pattern.js", {
 }, "ColorPanel");
 
 /* ======================================================================
-   FILE ASAL: gradient.js   (89 baris)   [429/492]
+   FILE ASAL: gradient.js   (89 baris)   [442/523]
    ====================================================================== */
 /*
   gradient.js
@@ -40319,7 +43011,7 @@ const GradientEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: eyedropper.js   (45 baris)   [430/492]
+   FILE ASAL: eyedropper.js   (45 baris)   [443/523]
    ====================================================================== */
 /*
   eyedropper.js
@@ -40368,7 +43060,7 @@ const EyedropperEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: eyedropper-sample.js   (74 baris)   [431/492]
+   FILE ASAL: eyedropper-sample.js   (74 baris)   [444/523]
    ====================================================================== */
 /*
   eyedropper-sample.js
@@ -40446,7 +43138,7 @@ Modul.extend(EyedropperEngine, "eyedropper-sample.js", {
 }, "EyedropperEngine");
 
 /* ======================================================================
-   FILE ASAL: eyedropper-pointer.js   (52 baris)   [432/492]
+   FILE ASAL: eyedropper-pointer.js   (52 baris)   [445/523]
    ====================================================================== */
 /*
   eyedropper-pointer.js
@@ -40502,7 +43194,7 @@ Modul.extend(EyedropperEngine, "eyedropper-pointer.js", {
 }, "EyedropperEngine");
 
 /* ======================================================================
-   FILE ASAL: eyedropper-magnifier.js   (80 baris)   [433/492]
+   FILE ASAL: eyedropper-magnifier.js   (80 baris)   [446/523]
    ====================================================================== */
 /*
   eyedropper-magnifier.js
@@ -40586,7 +43278,7 @@ Modul.extend(EyedropperEngine, "eyedropper-magnifier.js", {
 }, "EyedropperEngine");
 
 /* ======================================================================
-   FILE ASAL: eyedropper-confirm.js   (33 baris)   [434/492]
+   FILE ASAL: eyedropper-confirm.js   (33 baris)   [447/523]
    ====================================================================== */
 /*
   eyedropper-confirm.js
@@ -40623,7 +43315,7 @@ Modul.extend(EyedropperEngine, "eyedropper-confirm.js", {
 }, "EyedropperEngine");
 
 /* ======================================================================
-   FILE ASAL: eyedropper-panel.js   (111 baris)   [435/492]
+   FILE ASAL: eyedropper-panel.js   (111 baris)   [448/523]
    ====================================================================== */
 /*
   eyedropper-panel.js
@@ -40738,7 +43430,7 @@ Modul.extend(EyedropperEngine, "eyedropper-panel.js", {
 }, "EyedropperEngine");
 
 /* ======================================================================
-   FILE ASAL: project.js   (36 baris)   [436/492]
+   FILE ASAL: project.js   (36 baris)   [449/523]
    ====================================================================== */
 /*
   project.js
@@ -40778,7 +43470,7 @@ const ProjectStore = {
 };
 
 /* ======================================================================
-   FILE ASAL: project-struct.js   (76 baris)   [437/492]
+   FILE ASAL: project-struct.js   (78 baris)   [450/523]
    ====================================================================== */
 /*
   project-struct.js
@@ -40789,13 +43481,15 @@ const ProjectStore = {
   EVENT     : tidak ada
   KALAU RUSAK: Project/layer baru kekurangan field (mis. sequences, cels, filters): lihat daftar field di file ini
 */
-function createEmptyProject({ name, width, height, background, fps, appMode }) {
+function createEmptyProject({ name, width, height, background, fps, appMode, sceneType }) {
   return {
     id: crypto.randomUUID(),
     name: name || "Untitled Project",
     // Mode Scene (Fase A): "keyframe" (cara lama) atau "scene". Project lama yang
     // gak punya field ini dibaca lewat AppMode.getForProject() -> otomatis "keyframe".
     appMode: appMode === "scene" ? "scene" : "keyframe",
+    // Tipe Mode Scene: "1" (rekam realtime, cara lama) atau "2" (Gerak: Susun/Stik). Project lama tanpa field ini = Tipe 1 (lihat scenetype.js).
+    sceneType: sceneType === "2" ? "2" : "1",
     width, height, background, fps,
     layers: [],
     audioTracks: [],
@@ -40858,7 +43552,7 @@ function createEmptyLayer({ type = "raster", name = "Layer", animationMode = "ge
 }
 
 /* ======================================================================
-   FILE ASAL: project-db.js   (162 baris)   [438/492]
+   FILE ASAL: project-db.js   (162 baris)   [451/523]
    ====================================================================== */
 /*
   project-db.js
@@ -41024,7 +43718,7 @@ async function deleteProjectFromDB(projectId) {
 }
 
 /* ======================================================================
-   FILE ASAL: project-blob.js   (93 baris)   [439/492]
+   FILE ASAL: project-blob.js   (93 baris)   [452/523]
    ====================================================================== */
 /*
   project-blob.js
@@ -41121,7 +43815,7 @@ async function projectToPlainForShare(project) {
 }
 
 /* ======================================================================
-   FILE ASAL: project-open.js   (96 baris)   [440/492]
+   FILE ASAL: project-open.js   (96 baris)   [453/523]
    ====================================================================== */
 /*
   project-open.js
@@ -41221,7 +43915,7 @@ Modul.extend(ProjectStore, "project-open.js", {
 }, "ProjectStore");
 
 /* ======================================================================
-   FILE ASAL: project-access.js   (50 baris)   [441/492]
+   FILE ASAL: project-access.js   (50 baris)   [454/523]
    ====================================================================== */
 /*
   project-access.js
@@ -41275,7 +43969,7 @@ Modul.extend(ProjectStore, "project-access.js", {
 }, "ProjectStore");
 
 /* ======================================================================
-   FILE ASAL: project-save.js   (44 baris)   [442/492]
+   FILE ASAL: project-save.js   (44 baris)   [455/523]
    ====================================================================== */
 /*
   project-save.js
@@ -41323,7 +44017,7 @@ Modul.extend(ProjectStore, "project-save.js", {
 }, "ProjectStore");
 
 /* ======================================================================
-   FILE ASAL: project-layers.js   (231 baris)   [443/492]
+   FILE ASAL: project-layers.js   (231 baris)   [456/523]
    ====================================================================== */
 /*
   project-layers.js
@@ -41558,7 +44252,7 @@ Modul.extend(ProjectStore, "project-layers.js", {
 }, "ProjectStore");
 
 /* ======================================================================
-   FILE ASAL: project-settings.js   (143 baris)   [444/492]
+   FILE ASAL: project-settings.js   (143 baris)   [457/523]
    ====================================================================== */
 /*
   project-settings.js
@@ -41705,7 +44399,7 @@ Modul.extend(ProjectStore, "project-settings.js", {
 }, "ProjectStore");
 
 /* ======================================================================
-   FILE ASAL: project-autosave.js   (168 baris)   [445/492]
+   FILE ASAL: project-autosave.js   (168 baris)   [458/523]
    ====================================================================== */
 /*
   project-autosave.js
@@ -41877,7 +44571,7 @@ function showAutosaveFailedToast() {
 }
 
 /* ======================================================================
-   FILE ASAL: backup.js   (70 baris)   [446/492]
+   FILE ASAL: backup.js   (70 baris)   [459/523]
    ====================================================================== */
 /*
   backup.js
@@ -41951,7 +44645,7 @@ const ProjectBackup = {
 };
 
 /* ======================================================================
-   FILE ASAL: backup-export.js   (130 baris)   [447/492]
+   FILE ASAL: backup-export.js   (130 baris)   [460/523]
    ====================================================================== */
 /*
   backup-export.js
@@ -42085,7 +44779,7 @@ Modul.extend(ProjectBackup, "backup-export.js", {
 }, "ProjectBackup");
 
 /* ======================================================================
-   FILE ASAL: backup-import.js   (160 baris)   [448/492]
+   FILE ASAL: backup-import.js   (160 baris)   [461/523]
    ====================================================================== */
 /*
   backup-import.js
@@ -42249,7 +44943,7 @@ Modul.extend(ProjectBackup, "backup-import.js", {
 }, "ProjectBackup");
 
 /* ======================================================================
-   FILE ASAL: backup-validate.js   (67 baris)   [449/492]
+   FILE ASAL: backup-validate.js   (67 baris)   [462/523]
    ====================================================================== */
 /*
   backup-validate.js
@@ -42320,7 +45014,7 @@ Modul.extend(ProjectBackup, "backup-validate.js", {
 }, "ProjectBackup");
 
 /* ======================================================================
-   FILE ASAL: backup-ui.js   (27 baris)   [450/492]
+   FILE ASAL: backup-ui.js   (27 baris)   [463/523]
    ====================================================================== */
 /*
   backup-ui.js
@@ -42351,7 +45045,7 @@ Modul.extend(ProjectBackup, "backup-ui.js", {
 }, "ProjectBackup");
 
 /* ======================================================================
-   FILE ASAL: galeri.js   (58 baris)   [451/492]
+   FILE ASAL: galeri.js   (58 baris)   [464/523]
    ====================================================================== */
 /*
   galeri.js
@@ -42413,7 +45107,7 @@ const Gallery = {
 // Gallery.init() dipanggil dari splash.js sesudah splash screen selesai
 
 /* ======================================================================
-   FILE ASAL: galeri-list.js   (175 baris)   [452/492]
+   FILE ASAL: galeri-list.js   (175 baris)   [465/523]
    ====================================================================== */
 /*
   galeri-list.js
@@ -42592,7 +45286,7 @@ Modul.extend(Gallery, "galeri-list.js", {
 }, "Gallery");
 
 /* ======================================================================
-   FILE ASAL: galeri-filter.js   (58 baris)   [453/492]
+   FILE ASAL: galeri-filter.js   (58 baris)   [466/523]
    ====================================================================== */
 /*
   galeri-filter.js
@@ -42654,7 +45348,7 @@ Modul.extend(Gallery, "galeri-filter.js", {
 }, "Gallery");
 
 /* ======================================================================
-   FILE ASAL: galeri-format.js   (51 baris)   [454/492]
+   FILE ASAL: galeri-format.js   (51 baris)   [467/523]
    ====================================================================== */
 /*
   galeri-format.js
@@ -42709,7 +45403,7 @@ Modul.extend(Gallery, "galeri-format.js", {
 }, "Gallery");
 
 /* ======================================================================
-   FILE ASAL: galeri-card.js   (73 baris)   [455/492]
+   FILE ASAL: galeri-card.js   (73 baris)   [468/523]
    ====================================================================== */
 /*
   galeri-card.js
@@ -42786,7 +45480,7 @@ Modul.extend(Gallery, "galeri-card.js", {
 }, "Gallery");
 
 /* ======================================================================
-   FILE ASAL: galeri-cardbind.js   (126 baris)   [456/492]
+   FILE ASAL: galeri-cardbind.js   (126 baris)   [469/523]
    ====================================================================== */
 /*
   galeri-cardbind.js
@@ -42916,7 +45610,7 @@ Modul.extend(Gallery, "galeri-cardbind.js", {
 }, "Gallery");
 
 /* ======================================================================
-   FILE ASAL: galeri-select.js   (96 baris)   [457/492]
+   FILE ASAL: galeri-select.js   (96 baris)   [470/523]
    ====================================================================== */
 /*
   galeri-select.js
@@ -43016,7 +45710,7 @@ Modul.extend(Gallery, "galeri-select.js", {
 }, "Gallery");
 
 /* ======================================================================
-   FILE ASAL: galeri-dialog-new.js   (112 baris)   [458/492]
+   FILE ASAL: galeri-dialog-new.js   (112 baris)   [471/523]
    ====================================================================== */
 /*
   galeri-dialog-new.js
@@ -43121,7 +45815,7 @@ Modul.extend(Gallery, "galeri-dialog-new.js", {
       }
 
       this.closeModal();
-      this.createProject({ name, width, height, background: "#ffffff", fps, appMode: (typeof AppMode !== "undefined") ? AppMode.getNewProjectMode() : "keyframe" });
+      this.createProject({ name, width, height, background: "#ffffff", fps, appMode: (typeof AppMode !== "undefined") ? AppMode.getNewProjectMode() : "keyframe", sceneType: (typeof SceneType !== "undefined") ? SceneType.getNew() : "1" });
     });
   },
 
@@ -43132,7 +45826,7 @@ Modul.extend(Gallery, "galeri-dialog-new.js", {
 }, "Gallery");
 
 /* ======================================================================
-   FILE ASAL: galeri-dialog-settings.js   (144 baris)   [459/492]
+   FILE ASAL: galeri-dialog-settings.js   (164 baris)   [472/523]
    ====================================================================== */
 /*
   galeri-dialog-settings.js
@@ -43179,6 +45873,10 @@ Modul.extend(Gallery, "galeri-dialog-settings.js", {
     const currentNewMode = (typeof AppMode !== "undefined")
     ? AppMode.getNewProjectMode()
     : "keyframe";
+
+    const currentSceneType = (typeof SceneType !== "undefined")
+    ? SceneType.getNew()
+    : "1";
     return `
       <div class="modal-box">
         <h2>Pengaturan</h2>
@@ -43205,6 +45903,12 @@ Modul.extend(Gallery, "galeri-dialog-settings.js", {
         <div class="settings-theme-row">
           <button class="settings-theme-btn ${currentNewMode === "keyframe" ? "settings-theme-btn-active" : ""}" data-app-mode="keyframe">Keyframe</button>
           <button class="settings-theme-btn ${currentNewMode === "scene" ? "settings-theme-btn-active" : ""}" data-app-mode="scene">Scene</button>
+        </div>
+
+        <label class="modal-label">Tipe Scene (untuk proyek Scene baru)</label>
+        <div class="settings-theme-row">
+          <button class="settings-theme-btn ${currentSceneType === "1" ? "settings-theme-btn-active" : ""}" data-scene-type="1">Tipe 1 (realtime)</button>
+          <button class="settings-theme-btn ${currentSceneType === "2" ? "settings-theme-btn-active" : ""}" data-scene-type="2">Tipe 2 (Gerak)</button>
         </div>
 
         <label class="modal-label">Tampilan Toolbar</label>
@@ -43270,6 +45974,16 @@ Modul.extend(Gallery, "galeri-dialog-settings.js", {
       });
     });
 
+    document.querySelectorAll(".settings-theme-btn[data-scene-type]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (typeof SceneType === "undefined") return;
+        SceneType.setNew(btn.dataset.sceneType);
+        document.querySelectorAll(".settings-theme-btn[data-scene-type]").forEach(b => {
+          b.classList.toggle("settings-theme-btn-active", b.dataset.sceneType === btn.dataset.sceneType);
+        });
+      });
+    });
+
   },
 
   _settingsBindClose(modal) {
@@ -43280,7 +45994,7 @@ Modul.extend(Gallery, "galeri-dialog-settings.js", {
 }, "Gallery");
 
 /* ======================================================================
-   FILE ASAL: galeri-open.js   (42 baris)   [460/492]
+   FILE ASAL: galeri-open.js   (42 baris)   [473/523]
    ====================================================================== */
 /*
   galeri-open.js
@@ -43326,7 +46040,7 @@ Modul.extend(Gallery, "galeri-open.js", {
 }, "Gallery");
 
 /* ======================================================================
-   FILE ASAL: galeri-icons.js   (41 baris)   [461/492]
+   FILE ASAL: galeri-icons.js   (41 baris)   [474/523]
    ====================================================================== */
 /*
   galeri-icons.js
@@ -43371,7 +46085,7 @@ Modul.extend(Gallery, "galeri-icons.js", {
 }, "Gallery");
 
 /* ======================================================================
-   FILE ASAL: storage.js   (157 baris)   [462/492]
+   FILE ASAL: storage.js   (157 baris)   [475/523]
    ====================================================================== */
 /*
   storage.js
@@ -43532,7 +46246,7 @@ StorageGuard.init();
 StorageGuard.registerServiceWorker();
 
 /* ======================================================================
-   FILE ASAL: supabaseclient.js   (19 baris)   [463/492]
+   FILE ASAL: supabaseclient.js   (19 baris)   [476/523]
    ====================================================================== */
 /*
   supabaseClient.js
@@ -43555,7 +46269,7 @@ if (!SupabaseClient) {
 }
 
 /* ======================================================================
-   FILE ASAL: demoshare.js   (181 baris)   [464/492]
+   FILE ASAL: demoshare.js   (181 baris)   [477/523]
    ====================================================================== */
 /*
   demoshare.js
@@ -43740,7 +46454,7 @@ const DemoShare = {
 document.addEventListener("DOMContentLoaded", () => DemoShare.init());
 
 /* ======================================================================
-   FILE ASAL: splash.js   (53 baris)   [465/492]
+   FILE ASAL: splash.js   (53 baris)   [478/523]
    ====================================================================== */
 /*
   splash.js
@@ -43797,7 +46511,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ======================================================================
-   FILE ASAL: ruler.js   (43 baris)   [466/492]
+   FILE ASAL: ruler.js   (43 baris)   [479/523]
    ====================================================================== */
 /*
   ruler.js
@@ -43844,7 +46558,7 @@ const RulerEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: ruler-buttons.js   (110 baris)   [467/492]
+   FILE ASAL: ruler-buttons.js   (110 baris)   [480/523]
    ====================================================================== */
 /*
   ruler-buttons.js
@@ -43958,7 +46672,7 @@ Modul.extend(RulerEngine, "ruler-buttons.js", {
 }, "RulerEngine");
 
 /* ======================================================================
-   FILE ASAL: ruler-pointer.js   (121 baris)   [468/492]
+   FILE ASAL: ruler-pointer.js   (121 baris)   [481/523]
    ====================================================================== */
 /*
   ruler-pointer.js
@@ -44083,7 +46797,7 @@ Modul.extend(RulerEngine, "ruler-pointer.js", {
 }, "RulerEngine");
 
 /* ======================================================================
-   FILE ASAL: ruler-hit.js   (149 baris)   [469/492]
+   FILE ASAL: ruler-hit.js   (149 baris)   [482/523]
    ====================================================================== */
 /*
   ruler-hit.js
@@ -44236,7 +46950,7 @@ Modul.extend(RulerEngine, "ruler-hit.js", {
 }, "RulerEngine");
 
 /* ======================================================================
-   FILE ASAL: ruler-drag.js   (126 baris)   [470/492]
+   FILE ASAL: ruler-drag.js   (126 baris)   [483/523]
    ====================================================================== */
 /*
   ruler-drag.js
@@ -44366,7 +47080,7 @@ Modul.extend(RulerEngine, "ruler-drag.js", {
 }, "RulerEngine");
 
 /* ======================================================================
-   FILE ASAL: ruler-snap.js   (64 baris)   [471/492]
+   FILE ASAL: ruler-snap.js   (64 baris)   [484/523]
    ====================================================================== */
 /*
   ruler-snap.js
@@ -44434,7 +47148,7 @@ Modul.extend(RulerEngine, "ruler-snap.js", {
 }, "RulerEngine");
 
 /* ======================================================================
-   FILE ASAL: ruler-snap-shape.js   (138 baris)   [472/492]
+   FILE ASAL: ruler-snap-shape.js   (138 baris)   [485/523]
    ====================================================================== */
 /*
   ruler-snap-shape.js
@@ -44576,7 +47290,7 @@ Modul.extend(RulerEngine, "ruler-snap-shape.js", {
 }, "RulerEngine");
 
 /* ======================================================================
-   FILE ASAL: ruler-overlay.js   (110 baris)   [473/492]
+   FILE ASAL: ruler-overlay.js   (110 baris)   [486/523]
    ====================================================================== */
 /*
   ruler-overlay.js
@@ -44690,7 +47404,7 @@ Modul.extend(RulerEngine, "ruler-overlay.js", {
 }, "RulerEngine");
 
 /* ======================================================================
-   FILE ASAL: image-place.js   (66 baris)   [474/492]
+   FILE ASAL: image-place.js   (66 baris)   [487/523]
    ====================================================================== */
 /*
   image-place.js
@@ -44760,7 +47474,7 @@ const ImagePlaceEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: image-place-start.js   (84 baris)   [475/492]
+   FILE ASAL: image-place-start.js   (84 baris)   [488/523]
    ====================================================================== */
 /*
   image-place-start.js
@@ -44848,7 +47562,7 @@ Modul.extend(ImagePlaceEngine, "image-place-start.js", {
 }, "ImagePlaceEngine");
 
 /* ======================================================================
-   FILE ASAL: image-place-pointer.js   (125 baris)   [476/492]
+   FILE ASAL: image-place-pointer.js   (125 baris)   [489/523]
    ====================================================================== */
 /*
   image-place-pointer.js
@@ -44977,7 +47691,7 @@ Modul.extend(ImagePlaceEngine, "image-place-pointer.js", {
 }, "ImagePlaceEngine");
 
 /* ======================================================================
-   FILE ASAL: image-place-finish.js   (99 baris)   [477/492]
+   FILE ASAL: image-place-finish.js   (99 baris)   [490/523]
    ====================================================================== */
 /*
   image-place-finish.js
@@ -45080,7 +47794,7 @@ Modul.extend(ImagePlaceEngine, "image-place-finish.js", {
 }, "ImagePlaceEngine");
 
 /* ======================================================================
-   FILE ASAL: image-place-overlay.js   (92 baris)   [478/492]
+   FILE ASAL: image-place-overlay.js   (92 baris)   [491/523]
    ====================================================================== */
 /*
   image-place-overlay.js
@@ -45176,7 +47890,7 @@ Modul.extend(ImagePlaceEngine, "image-place-overlay.js", {
 }, "ImagePlaceEngine");
 
 /* ======================================================================
-   FILE ASAL: text.js   (65 baris)   [479/492]
+   FILE ASAL: text.js   (65 baris)   [492/523]
    ====================================================================== */
 /*
   text.js
@@ -45245,7 +47959,7 @@ const TextEngine = {
 };
 
 /* ======================================================================
-   FILE ASAL: text-modal.js   (53 baris)   [480/492]
+   FILE ASAL: text-modal.js   (53 baris)   [493/523]
    ====================================================================== */
 /*
   text-modal.js
@@ -45302,7 +48016,7 @@ Modul.extend(TextEngine, "text-modal.js", {
 });
 
 /* ======================================================================
-   FILE ASAL: text-modal-view.js   (50 baris)   [481/492]
+   FILE ASAL: text-modal-view.js   (50 baris)   [494/523]
    ====================================================================== */
 /*
   text-modal-view.js
@@ -45356,7 +48070,7 @@ Modul.extend(TextEngine, "text-modal-view.js", {
 });
 
 /* ======================================================================
-   FILE ASAL: text-modal-options.js   (49 baris)   [482/492]
+   FILE ASAL: text-modal-options.js   (49 baris)   [495/523]
    ====================================================================== */
 /*
   text-modal-options.js
@@ -45409,7 +48123,7 @@ Modul.extend(TextEngine, "text-modal-options.js", {
 });
 
 /* ======================================================================
-   FILE ASAL: text-modal-footer.js   (39 baris)   [483/492]
+   FILE ASAL: text-modal-footer.js   (39 baris)   [496/523]
    ====================================================================== */
 /*
   text-modal-footer.js
@@ -45452,7 +48166,7 @@ Modul.extend(TextEngine, "text-modal-footer.js", {
 });
 
 /* ======================================================================
-   FILE ASAL: text-color.js   (39 baris)   [484/492]
+   FILE ASAL: text-color.js   (39 baris)   [497/523]
    ====================================================================== */
 /*
   text-color.js
@@ -45495,7 +48209,7 @@ Modul.extend(TextEngine, "text-color.js", {
 });
 
 /* ======================================================================
-   FILE ASAL: text-confirm.js   (69 baris)   [485/492]
+   FILE ASAL: text-confirm.js   (69 baris)   [498/523]
    ====================================================================== */
 /*
   text-confirm.js
@@ -45568,7 +48282,7 @@ Modul.extend(TextEngine, "text-confirm.js", {
 });
 
 /* ======================================================================
-   FILE ASAL: text-effects.js   (57 baris)   [486/492]
+   FILE ASAL: text-effects.js   (57 baris)   [499/523]
    ====================================================================== */
 /*
   text-effects.js
@@ -45629,7 +48343,653 @@ Modul.extend(TextEngine, "text-effects.js", {
 });
 
 /* ======================================================================
-   FILE ASAL: editor.js   (36 baris)   [487/492]
+   FILE ASAL: hairbrush.js   (186 baris)   [500/523]
+   ====================================================================== */
+/*
+  hairbrush.js
+  TUGAS     : INTI brush Rambut: penggambar helai (dipakai semua jenis 2A-4C) + HairBrush.register() + pratinjau menu. Parameter tiap jenis ada di hairbrush-2a.js ... hairbrush-4c.js
+  BAGIAN DARI: BrushLibraryEngine
+  DIPANGGIL OLEH: hairbrush-2a.js ... hairbrush-4c.js (register), brushlibrary-core (strokeSegment lewat STROKE_FN), brushlibrary-preview (pratinjau)
+  MEMANGGIL : brushlibrary.js (brushes, STROKE_FN, _pointHistory)
+  EVENT     : tidak ada
+  KALAU RUSAK: SEMUA brush Rambut salah / tidak muncul. Kalau cuma satu jenis yang aneh, ubah angkanya di file jenis itu saja (hairbrush-3b.js dst)
+*/
+/*
+  CARA KERJA
+  - Ukuran brush = lebar seikat rambut. Tiap jenis (satu file sendiri) punya panjang gelombang (lam), lebar ayun (R) dan faktor ikal (c), semuanya
+    dihitung dari ukuran brush, jadi makin besar brush makin besar ikalnya.
+  - Satu goresan = beberapa helai (6-40). Tiap helai mengikuti jalur jari ditambah geseran:
+      samping  = R * gelombang(theta)          (sin, atau segitiga untuk zig-zag)
+      sepanjang = -K * cos(theta)              (K dari c; c > 1 = melingkar jadi ikal/koil)
+    Fase, ayunan dan panjang gelombang tiap helai sedikit dibedakan supaya terlihat seperti rambut sungguhan, bukan garis kembar.
+  - Keadaan goresan (jarak tempuh, arah halus, posisi helai) disimpan di _pointHistory, jadi otomatis kosong tiap goresan baru.
+  - Pola acak diambil dari titik awal goresan (bukan acak murni), jadi kalau goresan digambar ulang (Stabilisator "Setelah") hasilnya sama.
+*/
+const HairBrush = {
+  // lam = panjang gelombang, R = ayun samping, c = faktor ikal (>1 melingkar) -- semua dikali ukuran brush.
+  // dens = kepadatan helai, thick = tebal helai, fuzz = helai liar di pinggir.
+  TYPES: [],      // diisi oleh hairbrush-2a.js ... hairbrush-4c.js lewat HairBrush.register()
+
+
+  // Tiap file jenis (hairbrush-2a.js dst) memanggil ini sekali: daftar parameter -> brush muncul di menu.
+  // Satu jenis rusak/dihapus = jenis lain tidak terpengaruh.
+  register(t) {
+    if (!t || !t.id || this.byId(t.id)) return;
+    this.TYPES.push(t);
+    if (typeof BrushLibraryEngine === "undefined") return;
+    if (!BrushLibraryEngine.brushes.some(b => b.id === t.id)) BrushLibraryEngine.brushes.push({ id: t.id, label: t.label });
+    BrushLibraryEngine.STROKE_FN[t.id] = "strokeRambut";
+    if (BrushLibraryEngine._previewCache) delete BrushLibraryEngine._previewCache[t.id];
+  },
+
+  byId(id) { return this.TYPES.find(t => t.id === id) || null; },
+  has(id) { return !!this.byId(id); },
+
+  // Acak berbiji (mulberry32): sama biji = sama urutan.
+  _rng(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  },
+
+  _shadeCache: {},
+  // Warna helai: f < 0 menggelapkan, f > 0 menerangkan (sorot). Warna non-teks (pola/gradasi canvas) dipakai apa adanya.
+  _shade(color, f) {
+    if (typeof color !== "string") return color;
+    const k = color + "|" + f.toFixed(2);
+    if (this._shadeCache[k]) return this._shadeCache[k];
+    let r = 0, g = 0, b = 0, m;
+    const hex = color.replace("#", "");
+    if (/^[0-9a-fA-F]{6}$/.test(hex)) { r = parseInt(hex.slice(0, 2), 16); g = parseInt(hex.slice(2, 4), 16); b = parseInt(hex.slice(4, 6), 16); }
+    else if ((m = color.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i))) { r = +m[1]; g = +m[2]; b = +m[3]; }
+    else return color;
+    const to = f < 0 ? 0 : 255, w = Math.abs(f);
+    const mix = (v) => Math.round(v + (to - v) * w);
+    const out = "rgb(" + mix(r) + "," + mix(g) + "," + mix(b) + ")";
+    if (Object.keys(this._shadeCache).length > 400) this._shadeCache = {};
+    this._shadeCache[k] = out;
+    return out;
+  },
+
+  // Siapkan helai-helai untuk satu goresan.
+  _init(type, size, seedPt) {
+    const rnd = this._rng((Math.round(seedPt.x * 7) * 73856093) ^ (Math.round(seedPt.y * 7) * 19349663) ^ type.id.length * 83492791);
+    const lamPx = Math.max(6, type.lam * size);
+    const n = Math.max(6, Math.min(40, Math.round(size * 1.25 * type.dens)));
+    const spread = size * (type.R < 0.5 ? 0.55 : 0.45);
+    const strands = [];
+    for (let i = 0; i < n; i++) {
+      const fuzzy = rnd() < type.fuzz;
+      strands.push({
+        b: ((i + 0.5) / n - 0.5) * spread + (rnd() - 0.5) * spread * 0.18 + (fuzzy ? (rnd() - 0.5) * size * 0.9 : 0),
+        ph: (rnd() - 0.5) * (fuzzy ? 1.4 : 0.55),
+        a: (fuzzy ? 0.8 + rnd() * 0.7 : 0.86 + rnd() * 0.28),
+        l: 0.992 + rnd() * 0.016,         // panjang gelombang nyaris sama: seikat tetap kompak, tidak melebar
+        s0: rnd() * lamPx * 0.45,
+        sh: (rnd() - 0.45) * 0.4,
+        sheen: !fuzzy && rnd() < 0.2,
+        w: Math.max(0.7, size * 0.055 * type.thick) * (0.8 + rnd() * 0.5),
+        al: fuzzy ? 0.55 + rnd() * 0.25 : 0.82 + rnd() * 0.16,
+        prev: null
+      });
+    }
+    // pangkal lurus dulu (root x ukuran brush), baru ikalnya membuka pelan-pelan sepanjang rampLen
+    // jenis tanpa "root" (2A-4C lama) tetap persis seperti dulu: root 0, ikal membuka dalam 0.6 x panjang gelombang
+    const root = size * (type.root || 0);
+    const rampLen = type.root ? Math.max(lamPx * 0.6, Math.min(lamPx * 1.5, size * 3)) : lamPx * 0.6;
+    return { type, size, lamPx, strands, s: 0, t: null, root, rampLen };
+  },
+
+  _wave(kind, th) {
+    if (kind === "tri") return (2 / Math.PI) * Math.asin(Math.sin(th));
+    return Math.sin(th);
+  }
+};
+
+(function () {
+  if (typeof BrushLibraryEngine === "undefined") return;
+
+  Modul.extend(BrushLibraryEngine, "hairbrush.js", {
+    // Satu segmen goresan (last -> point). Tap (last == point) menggambar ikal pendek.
+    strokeRambut(ctx, last, point, size, color, key) {
+      const type = HairBrush.byId(this.activeBrushId);
+      if (!type) return;
+      const hk = "rambut" + (key || 0);
+      let S = this._pointHistory[hk];
+      let a = last, b = point;
+      if (Math.hypot(b.x - a.x, b.y - a.y) < 0.01) { a = { x: point.x - size * 0.45, y: point.y }; b = { x: point.x + size * 0.45, y: point.y }; }
+      if (!S) S = this._pointHistory[hk] = HairBrush._init(type, size, a);
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
+      if (len < 0.01) return;
+      // arah halus (rata-rata bergerak menurut jarak) supaya ikal tidak bergetar ikut goyangan jari
+      const tx = dx / len, ty = dy / len;
+      if (!S.t) S.t = { x: tx, y: ty };
+      else {
+        const al = 1 - Math.exp(-len / (S.size * 0.9 + 3));
+        let nx = S.t.x * (1 - al) + tx * al, ny = S.t.y * (1 - al) + ty * al;
+        const nl = Math.hypot(nx, ny) || 1;
+        S.t = { x: nx / nl, y: ny / nl };
+      }
+      const T = S.t, N = { x: -T.y, y: T.x };
+      const type2 = S.type, size2 = S.size;
+      const R = type2.R * size2, K = type2.c * S.lamPx / (2 * Math.PI);
+      const stepPx = Math.max(1, S.lamPx / 16);
+      const steps = Math.max(1, Math.ceil(len / stepPx));
+      ctx.save();
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.globalCompositeOperation = "source-over";
+      S.strands.forEach(st => {
+        let started = !!st.prev;
+        ctx.beginPath();
+        if (started) ctx.moveTo(st.prev.x, st.prev.y);
+        let drew = false;
+        for (let i = 1; i <= steps; i++) {
+          const fr = i / steps, s = S.s + len * fr;
+          if (s < st.s0) continue;
+          const ramp = Math.min(1, Math.max(0, (s - st.s0 - S.root) / S.rampLen));
+          const e = ramp * ramp * (3 - 2 * ramp);
+          const th = 2 * Math.PI * s / (S.lamPx * st.l) + st.ph;
+          const lat = st.b + R * st.a * e * HairBrush._wave(type2.wave, th);
+          const tan = -K * st.a * e * Math.cos(th) + K * st.a * e * Math.cos(st.ph);
+          const px = a.x + dx * fr + N.x * lat + T.x * tan;
+          const py = a.y + dy * fr + N.y * lat + T.y * tan;
+          if (!started) { ctx.moveTo(px, py); started = true; }
+          else ctx.lineTo(px, py);
+          st.prev = { x: px, y: py };
+          drew = true;
+        }
+        if (!drew) return;
+        ctx.lineWidth = st.sheen ? st.w * 0.8 : st.w;
+        ctx.globalAlpha = st.sheen ? 0.6 : st.al;
+        ctx.strokeStyle = HairBrush._shade(color, st.sheen ? 0.5 : st.sh);
+        ctx.stroke();
+      });
+      ctx.restore();
+      S.s += len;
+    }
+  }, "BrushLibraryEngine");
+
+  // Pratinjau di menu: goresan lurus agak panjang (ukuran lebih besar) supaya pola ikalnya kebaca.
+  const origPreview = BrushLibraryEngine.getPreviewImage;
+  BrushLibraryEngine.getPreviewImage = function (id) {
+    if (!HairBrush.has(id) || typeof origPreview !== "function") return origPreview.call(this, id);
+    if (this._previewCache[id]) return this._previewCache[id];
+    const canvas = document.createElement("canvas");
+    canvas.width = 96; canvas.height = 44;
+    const ctx = canvas.getContext("2d");
+    const prevId = this.activeBrushId, prevHist = this._pointHistory;
+    this.activeBrushId = id; this._pointHistory = {};
+    const pts = [];
+    for (let i = 0; i <= 40; i++) { const t = i / 40; pts.push({ x: 6 + t * 84, y: 22 - t * 3 + Math.sin(t * 3) * 2 }); }
+    for (let i = 1; i < pts.length; i++) this.strokeSegment(ctx, pts[i - 1], pts[i], 14, "#2b1a12", 0);
+    this.activeBrushId = prevId; this._pointHistory = prevHist;
+    return (this._previewCache[id] = canvas.toDataURL());
+  };
+})();
+
+/* ======================================================================
+   FILE ASAL: hairbrush-2a.js   (14 baris)   [501/523]
+   ====================================================================== */
+/*
+  hairbrush-2a.js
+  TUGAS     : brush Rambut 2A Gelombang Lembut: hanya parameter bentuk ikalnya (angka dikali ukuran brush); cara menggambar ada di hairbrush.js
+  BAGIAN DARI: HairBrush
+  DIPANGGIL OLEH: dimuat index.html setelah hairbrush.js
+  MEMANGGIL : HairBrush.register (hairbrush.js)
+  EVENT     : tidak ada
+  KALAU RUSAK: brush ini saja yang aneh / hilang dari menu Rambut; jenis lain tetap jalan
+  UBAH ANGKA: lam = panjang gelombang (besar = renggang), R = ayun samping, c = ikal (lebih dari 1 melingkar, makin besar makin rapat),
+              dens = kepadatan helai, thick = tebal helai, fuzz = helai liar di pinggir (0 sampai 0.3), wave = "sin" atau "tri" (zig-zag)
+*/
+if (typeof HairBrush !== "undefined") {
+  HairBrush.register({ id: "rambut-2a", label: "Rambut 2A Gelombang Lembut", lam: 6.5, R: 0.55, c: 0.0, dens: 1.0, thick: 1.0, fuzz: 0.00, wave: "sin" });
+}
+
+/* ======================================================================
+   FILE ASAL: hairbrush-2b.js   (14 baris)   [502/523]
+   ====================================================================== */
+/*
+  hairbrush-2b.js
+  TUGAS     : brush Rambut 2B Gelombang Tegas: hanya parameter bentuk ikalnya (angka dikali ukuran brush); cara menggambar ada di hairbrush.js
+  BAGIAN DARI: HairBrush
+  DIPANGGIL OLEH: dimuat index.html setelah hairbrush.js
+  MEMANGGIL : HairBrush.register (hairbrush.js)
+  EVENT     : tidak ada
+  KALAU RUSAK: brush ini saja yang aneh / hilang dari menu Rambut; jenis lain tetap jalan
+  UBAH ANGKA: lam = panjang gelombang (besar = renggang), R = ayun samping, c = ikal (lebih dari 1 melingkar, makin besar makin rapat),
+              dens = kepadatan helai, thick = tebal helai, fuzz = helai liar di pinggir (0 sampai 0.3), wave = "sin" atau "tri" (zig-zag)
+*/
+if (typeof HairBrush !== "undefined") {
+  HairBrush.register({ id: "rambut-2b", label: "Rambut 2B Gelombang Tegas", lam: 4.6, R: 0.80, c: 0.0, dens: 1.0, thick: 1.0, fuzz: 0.00, wave: "sin" });
+}
+
+/* ======================================================================
+   FILE ASAL: hairbrush-2c.js   (14 baris)   [503/523]
+   ====================================================================== */
+/*
+  hairbrush-2c.js
+  TUGAS     : brush Rambut 2C Gelombang S: hanya parameter bentuk ikalnya (angka dikali ukuran brush); cara menggambar ada di hairbrush.js
+  BAGIAN DARI: HairBrush
+  DIPANGGIL OLEH: dimuat index.html setelah hairbrush.js
+  MEMANGGIL : HairBrush.register (hairbrush.js)
+  EVENT     : tidak ada
+  KALAU RUSAK: brush ini saja yang aneh / hilang dari menu Rambut; jenis lain tetap jalan
+  UBAH ANGKA: lam = panjang gelombang (besar = renggang), R = ayun samping, c = ikal (lebih dari 1 melingkar, makin besar makin rapat),
+              dens = kepadatan helai, thick = tebal helai, fuzz = helai liar di pinggir (0 sampai 0.3), wave = "sin" atau "tri" (zig-zag)
+*/
+if (typeof HairBrush !== "undefined") {
+  HairBrush.register({ id: "rambut-2c", label: "Rambut 2C Gelombang S", lam: 3.4, R: 1.00, c: 0.30, dens: 1.0, thick: 1.0, fuzz: 0.03, wave: "sin" });
+}
+
+/* ======================================================================
+   FILE ASAL: hairbrush-3a.js   (14 baris)   [504/523]
+   ====================================================================== */
+/*
+  hairbrush-3a.js
+  TUGAS     : brush Rambut 3A Ikal Longgar: hanya parameter bentuk ikalnya (angka dikali ukuran brush); cara menggambar ada di hairbrush.js
+  BAGIAN DARI: HairBrush
+  DIPANGGIL OLEH: dimuat index.html setelah hairbrush.js
+  MEMANGGIL : HairBrush.register (hairbrush.js)
+  EVENT     : tidak ada
+  KALAU RUSAK: brush ini saja yang aneh / hilang dari menu Rambut; jenis lain tetap jalan
+  UBAH ANGKA: lam = panjang gelombang (besar = renggang), R = ayun samping, c = ikal (lebih dari 1 melingkar, makin besar makin rapat),
+              dens = kepadatan helai, thick = tebal helai, fuzz = helai liar di pinggir (0 sampai 0.3), wave = "sin" atau "tri" (zig-zag)
+*/
+if (typeof HairBrush !== "undefined") {
+  HairBrush.register({ id: "rambut-3a", label: "Rambut 3A Ikal Longgar", lam: 3.0, R: 0.90, c: 2.0, dens: 1.0, thick: 1.0, fuzz: 0.04, wave: "sin" });
+}
+
+/* ======================================================================
+   FILE ASAL: hairbrush-3b.js   (14 baris)   [505/523]
+   ====================================================================== */
+/*
+  hairbrush-3b.js
+  TUGAS     : brush Rambut 3B Ikal Per: hanya parameter bentuk ikalnya (angka dikali ukuran brush); cara menggambar ada di hairbrush.js
+  BAGIAN DARI: HairBrush
+  DIPANGGIL OLEH: dimuat index.html setelah hairbrush.js
+  MEMANGGIL : HairBrush.register (hairbrush.js)
+  EVENT     : tidak ada
+  KALAU RUSAK: brush ini saja yang aneh / hilang dari menu Rambut; jenis lain tetap jalan
+  UBAH ANGKA: lam = panjang gelombang (besar = renggang), R = ayun samping, c = ikal (lebih dari 1 melingkar, makin besar makin rapat),
+              dens = kepadatan helai, thick = tebal helai, fuzz = helai liar di pinggir (0 sampai 0.3), wave = "sin" atau "tri" (zig-zag)
+*/
+if (typeof HairBrush !== "undefined") {
+  HairBrush.register({ id: "rambut-3b", label: "Rambut 3B Ikal Per", lam: 2.1, R: 0.75, c: 2.3, dens: 1.1, thick: 0.95, fuzz: 0.06, wave: "sin" });
+}
+
+/* ======================================================================
+   FILE ASAL: hairbrush-3c.js   (14 baris)   [506/523]
+   ====================================================================== */
+/*
+  hairbrush-3c.js
+  TUGAS     : brush Rambut 3C Ikal Rapat: hanya parameter bentuk ikalnya (angka dikali ukuran brush); cara menggambar ada di hairbrush.js
+  BAGIAN DARI: HairBrush
+  DIPANGGIL OLEH: dimuat index.html setelah hairbrush.js
+  MEMANGGIL : HairBrush.register (hairbrush.js)
+  EVENT     : tidak ada
+  KALAU RUSAK: brush ini saja yang aneh / hilang dari menu Rambut; jenis lain tetap jalan
+  UBAH ANGKA: lam = panjang gelombang (besar = renggang), R = ayun samping, c = ikal (lebih dari 1 melingkar, makin besar makin rapat),
+              dens = kepadatan helai, thick = tebal helai, fuzz = helai liar di pinggir (0 sampai 0.3), wave = "sin" atau "tri" (zig-zag)
+*/
+if (typeof HairBrush !== "undefined") {
+  HairBrush.register({ id: "rambut-3c", label: "Rambut 3C Ikal Rapat", lam: 1.45, R: 0.55, c: 2.6, dens: 1.2, thick: 0.9, fuzz: 0.08, wave: "sin" });
+}
+
+/* ======================================================================
+   FILE ASAL: hairbrush-4a.js   (14 baris)   [507/523]
+   ====================================================================== */
+/*
+  hairbrush-4a.js
+  TUGAS     : brush Rambut 4A Koil: hanya parameter bentuk ikalnya (angka dikali ukuran brush); cara menggambar ada di hairbrush.js
+  BAGIAN DARI: HairBrush
+  DIPANGGIL OLEH: dimuat index.html setelah hairbrush.js
+  MEMANGGIL : HairBrush.register (hairbrush.js)
+  EVENT     : tidak ada
+  KALAU RUSAK: brush ini saja yang aneh / hilang dari menu Rambut; jenis lain tetap jalan
+  UBAH ANGKA: lam = panjang gelombang (besar = renggang), R = ayun samping, c = ikal (lebih dari 1 melingkar, makin besar makin rapat),
+              dens = kepadatan helai, thick = tebal helai, fuzz = helai liar di pinggir (0 sampai 0.3), wave = "sin" atau "tri" (zig-zag)
+*/
+if (typeof HairBrush !== "undefined") {
+  HairBrush.register({ id: "rambut-4a", label: "Rambut 4A Koil", lam: 1.0, R: 0.42, c: 2.8, dens: 1.3, thick: 0.85, fuzz: 0.14, wave: "sin" });
+}
+
+/* ======================================================================
+   FILE ASAL: hairbrush-4b.js   (14 baris)   [508/523]
+   ====================================================================== */
+/*
+  hairbrush-4b.js
+  TUGAS     : brush Rambut 4B Zig-zag: hanya parameter bentuk ikalnya (angka dikali ukuran brush); cara menggambar ada di hairbrush.js
+  BAGIAN DARI: HairBrush
+  DIPANGGIL OLEH: dimuat index.html setelah hairbrush.js
+  MEMANGGIL : HairBrush.register (hairbrush.js)
+  EVENT     : tidak ada
+  KALAU RUSAK: brush ini saja yang aneh / hilang dari menu Rambut; jenis lain tetap jalan
+  UBAH ANGKA: lam = panjang gelombang (besar = renggang), R = ayun samping, c = ikal (lebih dari 1 melingkar, makin besar makin rapat),
+              dens = kepadatan helai, thick = tebal helai, fuzz = helai liar di pinggir (0 sampai 0.3), wave = "sin" atau "tri" (zig-zag)
+*/
+if (typeof HairBrush !== "undefined") {
+  HairBrush.register({ id: "rambut-4b", label: "Rambut 4B Zig-zag", lam: 0.95, R: 0.50, c: 0.0, dens: 1.3, thick: 0.85, fuzz: 0.16, wave: "tri" });
+}
+
+/* ======================================================================
+   FILE ASAL: hairbrush-4c.js   (14 baris)   [509/523]
+   ====================================================================== */
+/*
+  hairbrush-4c.js
+  TUGAS     : brush Rambut 4C Koil Rapat: hanya parameter bentuk ikalnya (angka dikali ukuran brush); cara menggambar ada di hairbrush.js
+  BAGIAN DARI: HairBrush
+  DIPANGGIL OLEH: dimuat index.html setelah hairbrush.js
+  MEMANGGIL : HairBrush.register (hairbrush.js)
+  EVENT     : tidak ada
+  KALAU RUSAK: brush ini saja yang aneh / hilang dari menu Rambut; jenis lain tetap jalan
+  UBAH ANGKA: lam = panjang gelombang (besar = renggang), R = ayun samping, c = ikal (lebih dari 1 melingkar, makin besar makin rapat),
+              dens = kepadatan helai, thick = tebal helai, fuzz = helai liar di pinggir (0 sampai 0.3), wave = "sin" atau "tri" (zig-zag)
+*/
+if (typeof HairBrush !== "undefined") {
+  HairBrush.register({ id: "rambut-4c", label: "Rambut 4C Koil Rapat", lam: 0.6, R: 0.30, c: 3.0, dens: 1.5, thick: 0.75, fuzz: 0.24, wave: "sin" });
+}
+;
+/* ======================================================================
+   FILE ASAL: hairbrush-menu.js   (30 baris)   [510/523]
+   ====================================================================== */
+/*
+  hairbrush-menu.js
+  TUGAS     : menaruh brush Rambut di slide sendiri ("Rambut") pada submenu Brush, bukan campur di "Bawaan"
+  BAGIAN DARI: Toolbar
+  DIPANGGIL OLEH: toolbar-brushmenu (openBrushSubmenu memanggil _brushMenuData)
+  MEMANGGIL : hairbrush.js (HairBrush.TYPES), Toolbar._brushMenuData (dibungkus, isi aslinya tetap dipakai)
+  EVENT     : tidak ada
+  KALAU RUSAK: Brush Rambut tidak ada di menu atau menu Brush kosong / slide Custom salah: hapus file ini, brush Rambut tetap ada di slide Bawaan
+*/
+(function () {
+  if (typeof Toolbar === "undefined" || typeof HairBrush === "undefined" || typeof Toolbar._brushMenuData !== "function") return;
+  if (Toolbar._hairMenuWrapped) return;
+  Toolbar._hairMenuWrapped = true;
+  const asli = Toolbar._brushMenuData;
+  Toolbar._brushMenuData = function () {
+    const data = asli.apply(this, arguments);
+    try {
+      const ids = HairBrush.TYPES.map(t => t.id);
+      const bawaan = data.sections.find(s => s.id === "bawaan");
+      if (!bawaan) return data;
+      const rambut = bawaan.options.filter(o => ids.indexOf(o.id) >= 0);
+      if (!rambut.length) return data;
+      bawaan.options = bawaan.options.filter(o => ids.indexOf(o.id) < 0);
+      data.sections.splice(data.sections.indexOf(bawaan) + 1, 0, { id: "rambut", title: "Rambut", options: rambut });
+      if (ids.indexOf(data.activeId) >= 0) data.startSectionIndex = data.sections.findIndex(s => s.id === "rambut");
+      else if (data.startSectionIndex >= 1) data.startSectionIndex += 1;     // slide Custom bergeser satu
+    } catch (err) { /* menu tetap jalan tanpa slide Rambut */ }
+    return data;
+  };
+})();
+;
+/* ======================================================================
+   FILE ASAL: hairbrush-end.js   (148 baris)   [511/523]
+   ====================================================================== */
+/*
+  hairbrush-end.js
+  TUGAS     : ujung goresan brush Rambut dibuat oval/meruncing (bukan potongan kotak) + mode Penirus (taper) tidak merusak brush Rambut
+  BAGIAN DARI: BrushLibraryEngine + CanvasEngine (dibungkus, file lama tidak diubah)
+  DIPANGGIL OLEH: stroke-finish.js (strokeFinishDraw), stroke-taper.js (renderTaperedStroke)
+  MEMANGGIL : hairbrush.js (HairBrush, strokeRambut)
+  EVENT     : tidak ada
+  KALAU RUSAK: ujung rambut kembali kotak / Penirus lagi-lagi memotong rambut. Hapus file ini = kembali seperti sebelumnya, brush lain tidak terpengaruh
+*/
+(function () {
+  if (typeof BrushLibraryEngine === "undefined" || typeof HairBrush === "undefined") return;
+
+  const sm = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+
+  // 1) Awal goresan dirapikan + ingat titik akhir & warna tiap segmen.
+  //    - Tap di awal goresan (stroke-begin memanggil drawTapDot SELALU) tadinya menggambar garis datar pendek di tiap awal goresan
+  //      -> sekarang ditahan, baru digambar kalau jari memang cuma tap.
+  //    - Arah awal diambil dari gerakan jari sejauh beberapa piksel (bukan segmen pertama yang masih goyang).
+  const origStroke = BrushLibraryEngine.strokeRambut;
+  if (typeof origStroke === "function" && !origStroke._hairEnd) {
+    const wrapped = function (ctx, last, point, size, color, key) {
+      const H = this._pointHistory;
+      const k = key || 0;
+      const S0 = H["rambut" + k];
+      const tap = Math.hypot(point.x - last.x, point.y - last.y) < 0.01;
+      if (!S0) {
+        let hold = H["rambuthold" + k];
+        if (tap) {
+          if (!hold) { this._hairTap = this._hairTap || {}; this._hairTap[k] = { p: { x: point.x, y: point.y }, size, color }; }
+          return;
+        }
+        const thr = Math.min(Math.max(size * 0.5, 4), 14);
+        if (!hold) hold = H["rambuthold" + k] = { start: { x: last.x, y: last.y }, size, color };
+        hold.last = { x: point.x, y: point.y }; hold.color = color;
+        if (this._hairTap) delete this._hairTap[k];
+        if (Math.hypot(point.x - hold.start.x, point.y - hold.start.y) < thr) return;
+        delete H["rambuthold" + k];
+        last = hold.start;
+      }
+      origStroke.call(this, ctx, last, point, size, color, key);
+      const S = H["rambut" + k];
+      if (!S) return;
+      S.end = { x: point.x, y: point.y };
+      S.color = color;
+    };
+    wrapped._hairEnd = true;
+    BrushLibraryEngine.strokeRambut = wrapped;
+  }
+
+  // Sisa yang masih ditahan saat jari diangkat (goresan sangat pendek / tap murni) digambar di sini.
+  BrushLibraryEngine.hairFlush = function (ctx) {
+    const H = this._pointHistory || {};
+    Object.keys(H).forEach((hk) => {
+      if (hk.indexOf("rambuthold") !== 0) return;
+      const h = H[hk], k = hk.slice(10);
+      delete H[hk];
+      if (!h || !h.last || H["rambut" + k]) return;
+      origStroke.call(this, ctx, h.start, h.last, h.size, h.color, +k);
+      const S = H["rambut" + k];
+      if (S) { S.end = { x: h.last.x, y: h.last.y }; S.color = h.color; }
+    });
+    const taps = this._hairTap || {};
+    this._hairTap = null;
+    Object.keys(taps).forEach((k) => {
+      if (H["rambut" + k]) return;
+      const t = taps[k];
+      origStroke.call(this, ctx, t.p, t.p, t.size, t.color, +k);
+      const S = H["rambut" + k];
+      if (S) { S.end = { x: t.p.x + t.size * 0.45, y: t.p.y }; S.color = t.color; }
+    });
+  };
+
+  // 2) Ujung: tiap helai disambung lagi dengan panjang beda-beda, ayunannya mengecil sampai menyatu
+  //    -> ujung oval/lancip dan bergerigi halus seperti awal goresan.
+  BrushLibraryEngine.hairTail = function (ctx) {
+    Object.keys(this._pointHistory || {}).forEach((hk) => {
+      if (hk.indexOf("rambut") !== 0) return;
+      const S = this._pointHistory[hk];
+      if (!S || !S.end || !S.t || S.s < S.size * 0.9 + 1) return; // tap/goresan sangat pendek: biarkan
+      const type = S.type, size = S.size, lamPx = S.lamPx, T = S.t, N = { x: -T.y, y: T.x };
+      const R = type.R * size, K = type.c * lamPx / (2 * Math.PI);
+      const dmax = Math.min(lamPx * 0.5, size * 3.2);
+      const stepPx = Math.max(1, lamPx / 16);
+      ctx.save();
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.globalCompositeOperation = "source-over";
+      S.strands.forEach((st, idx) => {
+        if (!st.prev || S.s < st.s0) return;
+        const d = dmax * (0.25 + 0.75 * HairBrush._rng(idx * 2654435761 + 17)());
+        const e0 = sm((S.s - st.s0 - S.root) / S.rampLen);
+        const steps = Math.max(2, Math.ceil(d / stepPx));
+        ctx.beginPath();
+        ctx.moveTo(st.prev.x, st.prev.y);
+        for (let i = 1; i <= steps; i++) {
+          const x = d * i / steps, f = 1 - sm(x / d), e = e0 * f;
+          const th = 2 * Math.PI * (S.s + x) / (lamPx * st.l) + st.ph;
+          const lat = st.b * (1 - 0.8 * (1 - f)) + R * st.a * e * HairBrush._wave(type.wave, th);
+          const tan = -K * st.a * e * Math.cos(th) + K * st.a * e * Math.cos(st.ph);
+          ctx.lineTo(S.end.x + T.x * (x + tan) + N.x * lat, S.end.y + T.y * (x + tan) + N.y * lat);
+        }
+        ctx.lineWidth = st.sheen ? st.w * 0.8 : st.w;
+        ctx.globalAlpha = st.sheen ? 0.6 : st.al;
+        ctx.strokeStyle = HairBrush._shade(S.color, st.sheen ? 0.5 : st.sh);
+        ctx.stroke();
+      });
+      ctx.restore();
+    });
+  };
+
+  // 3) Pasang ke akhir goresan (tanpa mengubah stroke-finish.js).
+  if (typeof CanvasEngine !== "undefined" && typeof CanvasEngine.strokeFinishDraw === "function" && !CanvasEngine.strokeFinishDraw._hairEnd) {
+    const origFinish = CanvasEngine.strokeFinishDraw;
+    const f = function (offCanvas) {
+      const isHair = this.activeTool === "brush" && HairBrush.has(BrushLibraryEngine.activeBrushId);
+      if (!isHair) return origFinish.apply(this, arguments);
+      const hair = !this.taperPreviewCanvas;
+      // segmen terakhir tidak boleh digambar ulang (itu bikin helai loncat); ujungnya diganti ekor oval
+      const lastSeg = this._lastLiveSegment;
+      if (hair) this._lastLiveSegment = null;
+      origFinish.apply(this, arguments);
+      if (hair) this._lastLiveSegment = lastSeg;
+      const octx = offCanvas.getContext("2d");
+      BrushLibraryEngine.hairFlush(octx);
+      if (hair) BrushLibraryEngine.hairTail(octx);
+      if (typeof this.compositeAll === "function") this.compositeAll();
+    };
+    f._hairEnd = true;
+    CanvasEngine.strokeFinishDraw = f;
+  }
+
+  // 4) Penirus: pemotong (mask) bawaan selebar 1.15 x ukuran, padahal helai melebar sampai R x ukuran ->
+  //    ayunan terpotong dan brush rusak. Untuk brush Rambut pemotongnya dilebarkan sesuai ayunan,
+  //    panjang tirusnya tetap sama seperti brush biasa.
+  const origTaper = BrushLibraryEngine.renderTaperedStroke;
+  if (typeof origTaper === "function" && !origTaper._hairEnd) {
+    const t = function (ctx, points, size, color, opts) {
+      const type = HairBrush.byId(this.activeBrushId);
+      if (!type || !opts || !opts.mask) return origTaper.apply(this, arguments);
+      const W = 2 * size * (type.R * 1.25 + 0.3) + size * type.fuzz * 2; // lebar pemotong
+      const keep = this.taperAmount;
+      this.taperAmount = keep * 1.15 * size / W; // panjang tirus tidak ikut melebar
+      try { return origTaper.call(this, ctx, points, W / 1.15, color, opts); }
+      finally { this.taperAmount = keep; }
+    };
+    t._hairEnd = true;
+    BrushLibraryEngine.renderTaperedStroke = t;
+  }
+})();
+
+/* ======================================================================
+   FILE ASAL: hairbrush-1a.js   (14 baris)   [512/523]
+   ====================================================================== */
+/*
+  hairbrush-1a.js
+  TUGAS     : brush Rambut 1A Lurus: hanya parameter bentuk ikalnya (angka dikali ukuran brush); cara menggambar ada di hairbrush.js
+  BAGIAN DARI: HairBrush
+  DIPANGGIL OLEH: dimuat index.html setelah hairbrush.js
+  MEMANGGIL : HairBrush.register (hairbrush.js)
+  EVENT     : tidak ada
+  KALAU RUSAK: brush ini saja yang aneh / hilang dari menu Rambut; jenis lain tetap jalan
+  UBAH ANGKA: lam = panjang gelombang (besar = renggang), R = ayun samping, c = ikal (lebih dari 1 melingkar, makin besar makin rapat),
+              dens = kepadatan helai, thick = tebal helai, fuzz = helai liar di pinggir (0 sampai 0.3), wave = "sin" atau "tri" (zig-zag)
+*/
+if (typeof HairBrush !== "undefined") {
+  HairBrush.register({ id: "rambut-1a", label: "Rambut 1A Lurus", lam: 6.0, R: 0.0, c: 0.0, dens: 1.2, thick: 0.8, fuzz: 0.00, wave: "sin" });
+}
+
+/* ======================================================================
+   FILE ASAL: hairbrush-akar-2b.js   (14 baris)   [513/523]
+   ====================================================================== */
+/*
+  hairbrush-akar-2b.js
+  TUGAS     : brush Rambut Akar 2B Gelombang: hanya parameter bentuk ikalnya (angka dikali ukuran brush); cara menggambar ada di hairbrush.js
+  BAGIAN DARI: HairBrush
+  DIPANGGIL OLEH: dimuat index.html setelah hairbrush.js
+  MEMANGGIL : HairBrush.register (hairbrush.js)
+  EVENT     : tidak ada
+  KALAU RUSAK: brush ini saja yang aneh / hilang dari menu Rambut; jenis lain tetap jalan
+  UBAH ANGKA: lam = panjang gelombang (besar = renggang), R = ayun samping, c = ikal (lebih dari 1 melingkar, makin besar makin rapat),
+              dens = kepadatan helai, thick = tebal helai, fuzz = helai liar di pinggir (0 sampai 0.3), wave = "sin" atau "tri" (zig-zag)
+*/
+if (typeof HairBrush !== "undefined") {
+  HairBrush.register({ id: "rambut-akar-2b", label: "Rambut Akar 2B Gelombang", root: 2.5, lam: 4.2, R: 0.75, c: 0.0, dens: 1.2, thick: 1.0, fuzz: 0.04, wave: "sin" });
+}
+
+/* ======================================================================
+   FILE ASAL: hairbrush-akar-3b.js   (14 baris)   [514/523]
+   ====================================================================== */
+/*
+  hairbrush-akar-3b.js
+  TUGAS     : brush Rambut Akar 3B Ikal: hanya parameter bentuk ikalnya (angka dikali ukuran brush); cara menggambar ada di hairbrush.js
+  BAGIAN DARI: HairBrush
+  DIPANGGIL OLEH: dimuat index.html setelah hairbrush.js
+  MEMANGGIL : HairBrush.register (hairbrush.js)
+  EVENT     : tidak ada
+  KALAU RUSAK: brush ini saja yang aneh / hilang dari menu Rambut; jenis lain tetap jalan
+  UBAH ANGKA: lam = panjang gelombang (besar = renggang), R = ayun samping, c = ikal (lebih dari 1 melingkar, makin besar makin rapat),
+              dens = kepadatan helai, thick = tebal helai, fuzz = helai liar di pinggir (0 sampai 0.3), wave = "sin" atau "tri" (zig-zag)
+*/
+if (typeof HairBrush !== "undefined") {
+  HairBrush.register({ id: "rambut-akar-3b", label: "Rambut Akar 3B Ikal", root: 2.5, lam: 2.4, R: 0.8, c: 2.2, dens: 1.2, thick: 1.0, fuzz: 0.05, wave: "sin" });
+}
+
+/* ======================================================================
+   FILE ASAL: hairbrush-akar-3c.js   (14 baris)   [515/523]
+   ====================================================================== */
+/*
+  hairbrush-akar-3c.js
+  TUGAS     : brush Rambut Akar 3C Ikal Rapat: hanya parameter bentuk ikalnya (angka dikali ukuran brush); cara menggambar ada di hairbrush.js
+  BAGIAN DARI: HairBrush
+  DIPANGGIL OLEH: dimuat index.html setelah hairbrush.js
+  MEMANGGIL : HairBrush.register (hairbrush.js)
+  EVENT     : tidak ada
+  KALAU RUSAK: brush ini saja yang aneh / hilang dari menu Rambut; jenis lain tetap jalan
+  UBAH ANGKA: lam = panjang gelombang (besar = renggang), R = ayun samping, c = ikal (lebih dari 1 melingkar, makin besar makin rapat),
+              dens = kepadatan helai, thick = tebal helai, fuzz = helai liar di pinggir (0 sampai 0.3), wave = "sin" atau "tri" (zig-zag)
+*/
+if (typeof HairBrush !== "undefined") {
+  HairBrush.register({ id: "rambut-akar-3c", label: "Rambut Akar 3C Ikal Rapat", root: 2.5, lam: 1.5, R: 0.6, c: 2.5, dens: 1.3, thick: 0.95, fuzz: 0.07, wave: "sin" });
+}
+
+/* ======================================================================
+   FILE ASAL: hairbrush-akar-4a.js   (14 baris)   [516/523]
+   ====================================================================== */
+/*
+  hairbrush-akar-4a.js
+  TUGAS     : brush Rambut Akar 4A Ikal Pegas: hanya parameter bentuk ikalnya (angka dikali ukuran brush); cara menggambar ada di hairbrush.js
+  BAGIAN DARI: HairBrush
+  DIPANGGIL OLEH: dimuat index.html setelah hairbrush.js
+  MEMANGGIL : HairBrush.register (hairbrush.js)
+  EVENT     : tidak ada
+  KALAU RUSAK: brush ini saja yang aneh / hilang dari menu Rambut; jenis lain tetap jalan
+  UBAH ANGKA: lam = panjang gelombang (besar = renggang), R = ayun samping, c = ikal (lebih dari 1 melingkar, makin besar makin rapat),
+              dens = kepadatan helai, thick = tebal helai, fuzz = helai liar di pinggir (0 sampai 0.3), wave = "sin" atau "tri" (zig-zag)
+*/
+if (typeof HairBrush !== "undefined") {
+  HairBrush.register({ id: "rambut-akar-4a", label: "Rambut Akar 4A Ikal Pegas", root: 2.5, lam: 1.0, R: 0.45, c: 2.8, dens: 1.4, thick: 0.9, fuzz: 0.12, wave: "sin" });
+}
+
+/* ======================================================================
+   FILE ASAL: hairbrush-akar-4c.js   (14 baris)   [517/523]
+   ====================================================================== */
+/*
+  hairbrush-akar-4c.js
+  TUGAS     : brush Rambut Akar 4C Koil: hanya parameter bentuk ikalnya (angka dikali ukuran brush); cara menggambar ada di hairbrush.js
+  BAGIAN DARI: HairBrush
+  DIPANGGIL OLEH: dimuat index.html setelah hairbrush.js
+  MEMANGGIL : HairBrush.register (hairbrush.js)
+  EVENT     : tidak ada
+  KALAU RUSAK: brush ini saja yang aneh / hilang dari menu Rambut; jenis lain tetap jalan
+  UBAH ANGKA: lam = panjang gelombang (besar = renggang), R = ayun samping, c = ikal (lebih dari 1 melingkar, makin besar makin rapat),
+              dens = kepadatan helai, thick = tebal helai, fuzz = helai liar di pinggir (0 sampai 0.3), wave = "sin" atau "tri" (zig-zag)
+*/
+if (typeof HairBrush !== "undefined") {
+  HairBrush.register({ id: "rambut-akar-4c", label: "Rambut Akar 4C Koil", root: 2.5, lam: 0.65, R: 0.32, c: 3.0, dens: 1.5, thick: 0.8, fuzz: 0.2, wave: "sin" });
+}
+
+/* ======================================================================
+   FILE ASAL: editor.js   (36 baris)   [518/523]
    ====================================================================== */
 /*
   editor.js
@@ -45669,7 +49029,7 @@ const EditorPage = {
 };
 
 /* ======================================================================
-   FILE ASAL: editor-render.js   (28 baris)   [488/492]
+   FILE ASAL: editor-render.js   (28 baris)   [519/523]
    ====================================================================== */
 /*
   editor-render.js
@@ -45701,7 +49061,7 @@ Modul.extend(EditorPage, "editor-render.js", {
 });
 
 /* ======================================================================
-   FILE ASAL: editor-layout.js   (43 baris)   [489/492]
+   FILE ASAL: editor-layout.js   (43 baris)   [520/523]
    ====================================================================== */
 /*
   editor-layout.js
@@ -45748,7 +49108,7 @@ Modul.extend(EditorPage, "editor-layout.js", {
 });
 
 /* ======================================================================
-   FILE ASAL: editor-panels.js   (34 baris)   [490/492]
+   FILE ASAL: editor-panels.js   (34 baris)   [521/523]
    ====================================================================== */
 /*
   editor-panels.js
@@ -45786,7 +49146,7 @@ Modul.extend(EditorPage, "editor-panels.js", {
 });
 
 /* ======================================================================
-   FILE ASAL: editor-timeline-height.js   (31 baris)   [491/492]
+   FILE ASAL: editor-timeline-height.js   (31 baris)   [522/523]
    ====================================================================== */
 /*
   editor-timeline-height.js
@@ -45821,7 +49181,7 @@ Modul.extend(EditorPage, "editor-timeline-height.js", {
 });
 
 /* ======================================================================
-   FILE ASAL: editor-floating.js   (31 baris)   [492/492]
+   FILE ASAL: editor-floating.js   (31 baris)   [523/523]
    ====================================================================== */
 /*
   editor-floating.js
