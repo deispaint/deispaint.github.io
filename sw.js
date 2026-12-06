@@ -7,10 +7,11 @@
   Request lintas-origin (Supabase, CDN, Google Fonts) SENGAJA gak disentuh.
 
   Naikkan CACHE_VERSION kalau daftar PRECACHE berubah (file baru/dihapus).
-  Daftar PRECACHE harus cocok dengan <link>/<script> di index.html (gaya.css, kerangka.js, aplikasi.js).
+  Daftar PRECACHE dikelompokkan SAMA dengan index.html (nomor kelompok sama).
+  Pemeriksa: node cek-sinkron.js
 */
 const CACHE_PREFIX = "animasi2d-static-";
-const CACHE_VERSION = "v130";
+const CACHE_VERSION = "v132";
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
 const PRECACHE = [

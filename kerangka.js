@@ -396,7 +396,7 @@ const ErrLog = (function () {
 })();
 
 /* ======================================================================
-   FILE ASAL: modul.js   (113 baris)   [3/10]
+   FILE ASAL: modul.js   (115 baris)   [3/10]
    ====================================================================== */
 /*
   modul.js
@@ -446,9 +446,11 @@ const Modul = (function () {
     - namaFile : nama file pemanggil, mis. "canvas-tap.js" (dipakai di pesan)
     - methods  : objek berisi method/property yang ditempel
     - labelInduk (opsional): nama untuk pesan, mis. "CanvasEngine"
+    - opsi (opsional): { bungkus: true } kalau method lama SENGAJA dibungkus (fungsi asli disimpan lalu dipanggil lagi),
+      supaya tidak dicatat sebagai "tertimpa".
     Mengembalikan induk, supaya bisa dirantai.
   */
-  function extend(induk, namaFile, methods, label) {
+  function extend(induk, namaFile, methods, label, opsi) {
     if (!induk || (typeof induk !== "object" && typeof induk !== "function")) {
       catat("extend(" + namaFile + "): induk tidak valid (belum dimuat? urutan di index.html salah?)");
       return induk;
@@ -473,7 +475,7 @@ const Modul = (function () {
     for (let i = 0; i < nama.length; i++) {
       const k = nama[i];
       const sudahAda = Object.prototype.hasOwnProperty.call(induk, k);
-      if (sudahAda) {
+      if (sudahAda && !(opsi && opsi.bungkus)) {
         const dulu = peta[k] || "cangkang " + lab;
         catat(k + " sudah ada di " + dulu + ", ditimpa oleh " + namaFile);
       }

@@ -1,12 +1,12 @@
 /*
   gaya.css -- seluruh tampilan (CSS) DeisPaint
-  Hasil gabungan 39 file asli, urutannya SAMA PERSIS dengan urutan <link> di index.html lama.
+  Hasil gabungan 36 file asli, urutannya SAMA PERSIS dengan urutan <link> di index.html lama.
   Isi tiap file TIDAK diubah; hanya ditambah penanda "FILE ASAL" di atasnya supaya gampang dicari.
   Cari nama file asal (misal: FILE ASAL: canvas.js) untuk lompat ke bagiannya.
 */
 
 /* ======================================================================
-   FILE ASAL: tokens.css   (120 baris)   [1/39]
+   FILE ASAL: tokens.css   (120 baris)   [1/36]
    ====================================================================== */
 /*
   TOKENS.CSS
@@ -130,7 +130,7 @@ html[data-theme="pink"] {
 }
 
 /* ======================================================================
-   FILE ASAL: global.css   (81 baris)   [2/39]
+   FILE ASAL: global.css   (81 baris)   [2/36]
    ====================================================================== */
 /*
   GLOBAL.CSS
@@ -215,7 +215,7 @@ body:not(.editor-open) #toolbar-bubble-panel {
 }
 
 /* ======================================================================
-   FILE ASAL: gallery.css   (663 baris)   [3/39]
+   FILE ASAL: gallery.css   (663 baris)   [3/36]
    ====================================================================== */
 /*
   GALLERY.CSS
@@ -882,7 +882,7 @@ display: flex;
 }
 
 /* ======================================================================
-   FILE ASAL: splash.css   (59 baris)   [4/39]
+   FILE ASAL: splash.css   (59 baris)   [4/36]
    ====================================================================== */
 /*
   SPLASH.CSS
@@ -945,7 +945,7 @@ display: flex;
 }
 
 /* ======================================================================
-   FILE ASAL: editor.css   (301 baris)   [5/39]
+   FILE ASAL: editor.css   (301 baris)   [5/36]
    ====================================================================== */
 /*
   EDITOR.CSS
@@ -1250,7 +1250,7 @@ position: absolute;
 }
 
 /* ======================================================================
-   FILE ASAL: topbar.css   (191 baris)   [6/39]
+   FILE ASAL: topbar.css   (191 baris)   [6/36]
    ====================================================================== */
 /*
   TOPBAR.CSS
@@ -1445,7 +1445,7 @@ position: absolute;
 }
 
 /* ======================================================================
-   FILE ASAL: toolbar.css   (250 baris)   [7/39]
+   FILE ASAL: toolbar.css   (250 baris)   [7/36]
    ====================================================================== */
 /*
   TOOLBAR.CSS
@@ -1699,7 +1699,7 @@ position: absolute;
 }
 
 /* ======================================================================
-   FILE ASAL: floatingmenu.css   (191 baris)   [8/39]
+   FILE ASAL: floatingmenu.css   (191 baris)   [8/36]
    ====================================================================== */
 /*
   FLOATINGMENU.CSS
@@ -1894,7 +1894,7 @@ position: absolute;
 }
 
 /* ======================================================================
-   FILE ASAL: canvas.css   (64 baris)   [9/39]
+   FILE ASAL: canvas.css   (64 baris)   [9/36]
    ====================================================================== */
 /*
   CANVAS.CSS
@@ -1962,7 +1962,7 @@ html[data-paper="watercolor"] .editor-canvas-wrapper::after {
 }
 
 /* ======================================================================
-   FILE ASAL: backdrop.css   (45 baris)   [10/39]
+   FILE ASAL: backdrop.css   (45 baris)   [10/36]
    ====================================================================== */
 /*
   BACKDROP.CSS
@@ -2011,7 +2011,7 @@ html[data-paper="watercolor"] .editor-canvas-wrapper::after {
 }
 
 /* ======================================================================
-   FILE ASAL: zoom.css   (24 baris)   [11/39]
+   FILE ASAL: zoom.css   (24 baris)   [11/36]
    ====================================================================== */
 .editor-canvas-wrapper {
   transform-origin: center center;
@@ -2039,7 +2039,7 @@ html[data-paper="watercolor"] .editor-canvas-wrapper::after {
 }
 
 /* ======================================================================
-   FILE ASAL: mesh.css   (56 baris)   [12/39]
+   FILE ASAL: mesh.css   (56 baris)   [12/36]
    ====================================================================== */
 /*
   MESH.CSS
@@ -2099,7 +2099,7 @@ html[data-paper="watercolor"] .editor-canvas-wrapper::after {
 }
 
 /* ======================================================================
-   FILE ASAL: ruler.css   (59 baris)   [13/39]
+   FILE ASAL: ruler.css   (59 baris)   [13/36]
    ====================================================================== */
 /*
   RULER.CSS
@@ -2162,7 +2162,7 @@ html[data-paper="watercolor"] .editor-canvas-wrapper::after {
 }
 
 /* ======================================================================
-   FILE ASAL: layer.css   (389 baris)   [14/39]
+   FILE ASAL: layer.css   (389 baris)   [14/36]
    ====================================================================== */
 /*
   LAYER.CSS
@@ -2555,7 +2555,7 @@ html[data-paper="watercolor"] .editor-canvas-wrapper::after {
 }
 
 /* ======================================================================
-   FILE ASAL: historypanel.css   (92 baris)   [15/39]
+   FILE ASAL: historypanel.css   (92 baris)   [15/36]
    ====================================================================== */
 .historypanel {
   width: 100%;
@@ -2651,7 +2651,7 @@ html[data-paper="watercolor"] .editor-canvas-wrapper::after {
 }
 
 /* ======================================================================
-   FILE ASAL: meshpanel.css   (124 baris)   [16/39]
+   FILE ASAL: meshpanel.css   (124 baris)   [16/36]
    ====================================================================== */
 /*
   MESHPANEL.CSS
@@ -2779,7 +2779,7 @@ html[data-paper="watercolor"] .editor-canvas-wrapper::after {
 }
 
 /* ======================================================================
-   FILE ASAL: meshtransformpanel.css   (135 baris)   [17/39]
+   FILE ASAL: meshtransformpanel.css   (135 baris)   [17/36]
    ====================================================================== */
 /*
   MESHTRANSFORMPANEL.CSS
@@ -2918,7 +2918,7 @@ html[data-paper="watercolor"] .editor-canvas-wrapper::after {
 }
 
 /* ======================================================================
-   FILE ASAL: meshpart.css   (55 baris)   [18/39]
+   FILE ASAL: meshpart.css   (55 baris)   [18/36]
    ====================================================================== */
 /*
   MESHPART.CSS
@@ -2977,7 +2977,7 @@ html[data-paper="watercolor"] .editor-canvas-wrapper::after {
 }
 
 /* ======================================================================
-   FILE ASAL: timeline.css   (894 baris)   [19/39]
+   FILE ASAL: timeline.css   (894 baris)   [19/36]
    ====================================================================== */
 /*
   TIMELINE.CSS
@@ -3875,7 +3875,7 @@ padding: 10px 16px;
 }
 
 /* ======================================================================
-   FILE ASAL: media.css   (290 baris)   [20/39]
+   FILE ASAL: media.css   (290 baris)   [20/36]
    ====================================================================== */
 /*
   MEDIA.CSS -- FILE BARU
@@ -4169,7 +4169,7 @@ padding: 10px 16px;
 }
 
 /* ======================================================================
-   FILE ASAL: image-place.css   (47 baris)   [21/39]
+   FILE ASAL: image-place.css   (47 baris)   [21/36]
    ====================================================================== */
 /*
   IMAGE-PLACE.CSS
@@ -4220,7 +4220,7 @@ padding: 10px 16px;
 .image-place-btn-primary:active { background: var(--accent-hover); }
 
 /* ======================================================================
-   FILE ASAL: lasso.css   (123 baris)   [22/39]
+   FILE ASAL: lasso.css   (123 baris)   [22/36]
    ====================================================================== */
 /*
   LASSO.CSS
@@ -4347,7 +4347,7 @@ padding: 10px 16px;
 }
 
 /* ======================================================================
-   FILE ASAL: brushsize.css   (174 baris)   [23/39]
+   FILE ASAL: brushsize.css   (174 baris)   [23/36]
    ====================================================================== */
 /*
   BRUSHSIZE.CSS
@@ -4525,7 +4525,7 @@ padding: 10px 16px;
 }
 
 /* ======================================================================
-   FILE ASAL: colorpanel.css   (521 baris)   [24/39]
+   FILE ASAL: colorpanel.css   (521 baris)   [24/36]
    ====================================================================== */
 /*
   COLORPANEL.CSS
@@ -5050,7 +5050,7 @@ body.text-color-boost #editor-colorpanel {
 }
 
 /* ======================================================================
-   FILE ASAL: eyedropper.css   (168 baris)   [25/39]
+   FILE ASAL: eyedropper.css   (168 baris)   [25/36]
    ====================================================================== */
 /*
   EYEDROPPER.CSS
@@ -5222,7 +5222,7 @@ body.text-color-boost #editor-colorpanel {
 }
 
 /* ======================================================================
-   FILE ASAL: export.css   (210 baris)   [26/39]
+   FILE ASAL: export.css   (210 baris)   [26/36]
    ====================================================================== */
 /*
   EXPORT.CSS
@@ -5436,7 +5436,7 @@ body.text-color-boost #editor-colorpanel {
 }
 
 /* ======================================================================
-   FILE ASAL: text.css   (179 baris)   [27/39]
+   FILE ASAL: text.css   (179 baris)   [27/36]
    ====================================================================== */
 /*
   TEXT.CSS
@@ -5619,7 +5619,7 @@ body.text-color-boost #editor-colorpanel {
 }
 
 /* ======================================================================
-   FILE ASAL: thememanager.css   (46 baris)   [28/39]
+   FILE ASAL: thememanager.css   (46 baris)   [28/36]
    ====================================================================== */
 /*
   THEMEMANAGER.CSS -- FILE BARU
@@ -5669,7 +5669,7 @@ body.timeline-open #theme-switch-btn {
 }
 
 /* ======================================================================
-   FILE ASAL: appmode.css   (39 baris)   [29/39]
+   FILE ASAL: appmode.css   (39 baris)   [29/36]
    ====================================================================== */
 /*
   APPMODE.CSS -- FILE BARU (Mode Scene, Fase A)
@@ -5712,7 +5712,7 @@ body.timeline-open #theme-switch-btn {
 }
 
 /* ======================================================================
-   FILE ASAL: sequence.css   (671 baris)   [30/39]
+   FILE ASAL: sequence.css   (671 baris)   [30/36]
    ====================================================================== */
 /*
   SEQUENCE.CSS -- FILE BARU (Mode Scene, Fase B, versi PANEL)
@@ -6387,7 +6387,7 @@ bottom: calc(var(--timeline-live-height, 0px) + var(--sceneline-h, 0px) + env(sa
 .seqp-mini-btn .seqp-svg { width: 18px; height: 18px; }
 
 /* ======================================================================
-   FILE ASAL: sceneline.css   (777 baris)   [31/39]
+   FILE ASAL: sceneline.css   (777 baris)   [31/36]
    ====================================================================== */
 /*
   SCENELINE.CSS -- FILE BARU (Mode Scene, Fase E langkah 1)
@@ -7168,7 +7168,7 @@ body.sl-audio-mode .sl-block-x {
 .sl-mic { width: 22px; height: 22px; flex: none; }
 
 /* ======================================================================
-   FILE ASAL: scenedrawer.css   (346 baris)   [32/39]
+   FILE ASAL: scenedrawer.css   (346 baris)   [32/36]
    ====================================================================== */
 /*
   SCENEDRAWER.CSS -- FILE BARU (Mode Scene, laci bawah)
@@ -7518,7 +7518,7 @@ body.sd-open .editor-canvas-floating-actions {
 }
 
 /* ======================================================================
-   FILE ASAL: scenerec-lapis.css   (80 baris)   [33/39]
+   FILE ASAL: scenerec-lapis.css   (80 baris)   [33/36]
    ====================================================================== */
 /* scenerec-lapis.css -- tombol "Lapis baru" selagi merekam (di samping Stop / Jeda / Buang) */
 .scene-take-btn {
@@ -7602,7 +7602,7 @@ body.sd-open .editor-canvas-floating-actions {
 #scene-lapis-panel .slp-view.on { background: #d94a4a; }
 
 /* ======================================================================
-   FILE ASAL: scenerec-pending.css   (43 baris)   [34/39]
+   FILE ASAL: scenerec-pending.css   (43 baris)   [34/36]
    ====================================================================== */
 /* scenerec-pending.css -- kartu "Rekaman siap" (Lihat / Simpan / Buang) setelah Stop */
 #scene-pend {
@@ -7649,199 +7649,7 @@ body.sd-open .editor-canvas-floating-actions {
 }
 
 /* ======================================================================
-   FILE ASAL: scenesusun.css   (91 baris)   [35/39]
-   ====================================================================== */
-/* scenesusun.css -- Susun Gerakan: tombol laci, panel gerakan, bar ambil pose */
-.scene-susun-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  flex: 1 1 0; min-width: 0; min-height: 32px; padding: 4px 2px;
-  border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
-  -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
-  color: var(--accent, #4aa3e0);
-  background: var(--bg-panel-elevated, rgba(255,255,255,0.97));
-  border: 1px solid var(--accent, #4aa3e0);
-}
-.scene-susun-btn.on { color: #fff; background: var(--accent, #4aa3e0); }
-
-#scene-susun {
-  position: fixed; left: 8px;
-  bottom: calc(var(--sd-h, 0px) + env(safe-area-inset-bottom, 0px) + 8px);
-  width: min(340px, calc(100vw - 16px)); max-height: 58vh;
-  display: flex; flex-direction: column; z-index: 460;
-  border-radius: 14px; background: var(--bg-panel-elevated, rgba(255,255,255,0.98));
-  border: 1px solid var(--accent, #4aa3e0); box-shadow: 0 6px 24px rgba(0,0,0,0.2);
-  color: var(--text-primary, #222);
-}
-#scene-susun .su-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 6px 2px 12px; }
-#scene-susun .su-title { font-size: 13px; font-weight: 700; }
-#scene-susun .su-x, #scene-susun .su-ib {
-  background: none; border: none; min-width: 36px; min-height: 36px; border-radius: 999px;
-  display: inline-flex; align-items: center; justify-content: center; color: var(--text-secondary, #666); cursor: pointer;
-}
-#scene-susun .su-ib.on { color: #fff; background: #d94a4a; }
-#scene-susun .su-hint { padding: 2px 12px 8px; font-size: 11px; line-height: 1.35; color: var(--text-secondary, #666); }
-#scene-susun .su-list { overflow-y: auto; padding: 0 8px; }
-#scene-susun .su-card { padding: 6px 2px 8px; border-top: 1px solid var(--border-strong, rgba(20,20,20,0.10)); }
-#scene-susun .su-top { display: flex; align-items: center; gap: 4px; }
-#scene-susun .su-info { flex: 1; min-width: 0; }
-#scene-susun .su-name { font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#scene-susun .su-meta { font-size: 11px; color: var(--text-secondary, #666); }
-#scene-susun .su-line { display: flex; align-items: center; gap: 8px; margin-top: 4px; min-height: 34px; }
-#scene-susun .su-lab { width: 40px; font-size: 12px; color: var(--text-secondary, #666); }
-#scene-susun .su-val { width: 52px; text-align: right; font-size: 12px; font-weight: 700; }
-#scene-susun .su-range { flex: 1; min-width: 0; accent-color: var(--accent, #4aa3e0); height: 28px; }
-#scene-susun .su-toggle {
-  min-height: 32px; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
-  color: var(--text-secondary, #666); background: none; border: 1px solid var(--border-strong, rgba(20,20,20,0.25));
-}
-#scene-susun .su-toggle.on { color: #fff; background: var(--accent, #4aa3e0); border-color: var(--accent, #4aa3e0); }
-.su-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-  min-height: 40px; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
-  color: var(--accent, #4aa3e0); background: none; border: 1px solid var(--accent, #4aa3e0);
-  -webkit-tap-highlight-color: transparent;
-}
-.su-btn.su-sm { min-height: 34px; padding: 4px 12px; font-size: 12px; }
-.su-btn.su-main { color: #fff; background: var(--accent, #4aa3e0); }
-.su-btn:disabled { opacity: 0.4; }
-#scene-susun .su-foot { display: flex; gap: 8px; padding: 8px; }
-#scene-susun .su-foot .su-btn { flex: 1 1 0; }
-
-#scene-susun-bar {
-  position: fixed; left: 8px; right: 8px;
-  bottom: calc(var(--sd-h, 0px) + env(safe-area-inset-bottom, 0px) + 8px);
-  max-width: 380px; margin: 0 auto; z-index: 460;
-  display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 14px;
-  background: var(--bg-panel-elevated, rgba(255,255,255,0.98));
-  border: 1px solid var(--accent, #4aa3e0); box-shadow: 0 6px 24px rgba(0,0,0,0.2);
-  color: var(--text-primary, #222);
-}
-#scene-susun-bar .sb-info { flex: 1; min-width: 0; }
-#scene-susun-bar .sb-title { font-size: 12px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#scene-susun-bar .sb-hint { font-size: 10px; color: var(--text-secondary, #666); }
-
-#scene-susun-shield {
-  position: fixed; left: 0; right: 0; top: 0;
-  bottom: calc(var(--sd-h, 0px) + env(safe-area-inset-bottom, 0px));
-  z-index: 440; background: transparent; touch-action: none;
-}
-
-.scene-susun-btn { position: relative; }
-.scene-susun-btn:not([data-n="0"])::after {
-  content: attr(data-n); position: absolute; top: -4px; right: 2px;
-  min-width: 14px; height: 14px; padding: 0 3px; border-radius: 7px; box-sizing: border-box;
-  font-size: 9px; line-height: 14px; font-weight: 800; text-align: center;
-  color: #fff; background: #d94a4a;
-}
-
-/* Tombol Gerak di bar rekam (sebaris Stop / Jeda / Buang) */
-.scene-gerak-btn {
-  position: static; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-  min-height: 36px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
-  -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
-  color: var(--accent, #4aa3e0); background: var(--bg-panel-elevated, rgba(255,255,255,0.97)); border: 1px solid var(--accent, #4aa3e0);
-}
-.scene-gerak-btn.on { color: #fff; background: var(--accent, #4aa3e0); }
-
-/* ======================================================================
-   FILE ASAL: scenestik.css   (33 baris)   [36/39]
-   ====================================================================== */
-/* scenestik.css -- Stik pose: panel, bar, lapisan gambar stik. Memakai kelas .su-* dari scenesusun.css */
-#stik-panel {
-  position: fixed; left: 8px;
-  bottom: calc(var(--sd-h, 0px) + env(safe-area-inset-bottom, 0px) + 8px);
-  width: min(340px, calc(100vw - 16px)); max-height: 60vh; overflow-y: auto;
-  display: flex; flex-direction: column; z-index: 460;
-  border-radius: 14px; background: var(--bg-panel-elevated, rgba(255,255,255,0.98));
-  border: 1px solid var(--accent, #4aa3e0); box-shadow: 0 6px 24px rgba(0,0,0,0.2);
-  color: var(--text-primary, #222);
-}
-#stik-panel .su-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 6px 2px 12px; }
-#stik-panel .su-title { font-size: 13px; font-weight: 700; }
-#stik-panel .su-x { background: none; border: none; min-width: 36px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; color: var(--text-secondary, #666); cursor: pointer; }
-#stik-panel .su-hint { padding: 2px 12px 8px; font-size: 11px; line-height: 1.35; color: var(--text-secondary, #666); }
-#stik-panel .st-row { padding: 4px 12px; justify-content: space-between; border-top: 1px solid var(--border-strong, rgba(20,20,20,0.10)); }
-#stik-panel .st-info { min-width: 0; flex: 1; }
-#stik-panel .st-lab { font-size: 12px; font-weight: 700; }
-#stik-panel .st-val { font-size: 11px; color: var(--text-secondary, #666); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#stik-panel .su-foot { display: flex; gap: 8px; padding: 8px; }
-#stik-panel .su-foot .su-btn { flex: 1 1 0; }
-
-#stik-shield { position: fixed; inset: 0; z-index: 440; background: transparent; touch-action: none; }
-#stik-bar {
-  position: fixed; left: 8px; right: 8px;
-  bottom: calc(var(--sd-h, 0px) + env(safe-area-inset-bottom, 0px) + 8px);
-  max-width: 380px; margin: 0 auto; z-index: 460;
-  display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 14px;
-  background: var(--bg-panel-elevated, rgba(255,255,255,0.98));
-  border: 1px solid #ff7a00; box-shadow: 0 6px 24px rgba(0,0,0,0.2); color: var(--text-primary, #222);
-}
-#stik-bar .sb-info { flex: 1; min-width: 0; }
-#stik-bar .sb-title { font-size: 12px; font-weight: 700; }
-#stik-bar .sb-hint { font-size: 10px; color: var(--text-secondary, #666); }
-
-/* ======================================================================
-   FILE ASAL: scenerecorde.css   (56 baris)   [37/39]
-   ====================================================================== */
-/* scenerecorde.css -- Recorde (Mode Scene Tipe 2): lapisan gambar stik dan bar petunjuk. Tombol memakai kelas .su-btn dari scenesusun.css */
-#recorde-cv { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 439; pointer-events: none; }
-#recorde-pvshield { position: fixed; inset: 0; z-index: 470; background: transparent; touch-action: none; }
-#recorde-shield {
-  position: fixed; left: 0; right: 0; top: 56px;
-  bottom: calc(var(--sd-h, 0px) + env(safe-area-inset-bottom, 0px));
-  z-index: 440; background: transparent; touch-action: none;
-}
-#recorde-bar {
-  position: fixed; left: 8px; right: 8px;
-  bottom: calc(var(--sd-h, 0px) + env(safe-area-inset-bottom, 0px) + 8px);
-  max-width: 400px; margin: 0 auto; z-index: 460;
-  display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 14px;
-  background: var(--bg-panel-elevated, rgba(255,255,255,0.98));
-  border: 1px solid #ff7a00; box-shadow: 0 6px 24px rgba(0,0,0,0.2); color: var(--text-primary, #222);
-}
-#recorde-bar .rc-info { flex: 1; min-width: 0; }
-#recorde-bar .rc-title { font-size: 12px; font-weight: 700; }
-#recorde-bar .rc-hint { font-size: 10px; color: var(--text-secondary, #666); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-#recorde-bar .rc-row { display: flex; align-items: center; gap: 6px; }
-#recorde-bar .rc-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
-#recorde-bar .rc-chip {
-  flex: 0 0 auto; min-height: 30px; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
-  color: var(--text-secondary, #666); background: none; border: 1px solid var(--border-strong, rgba(20,20,20,0.25));
-}
-#recorde-bar .rc-chip.on { color: #fff; background: #ff7a00; border-color: #ff7a00; }
-#recorde-bar .rc-chip:disabled { cursor: default; }
-#recorde-bar .su-btn span { margin-left: 2px; }
-
-/* Tahap Stik: bar menutupi laci (laci disembunyikan tapi ukurannya tetap) supaya yang tampil cuma tombol Stik */
-body.rc-stik #scene-drawer { visibility: hidden; }
-body.rc-stik #recorde-bar {
-  left: 0; right: 0; max-width: none; margin: 0; box-sizing: border-box;
-  bottom: env(safe-area-inset-bottom, 0px); min-height: var(--sd-h, 0px);
-  justify-content: center; border-radius: 14px 14px 0 0; border-width: 1px 0 0 0;
-}
-#recorde-bar .rc-row .rc-chips { flex: 1; min-width: 0; }
-#recorde-bar .rc-row .su-btn { flex: 0 0 auto; }
-#recorde-bar .rc-row:last-child .su-btn { flex: 1 1 0; }
-body.rc-stik #recorde-bar .rc-row:nth-child(2) .su-btn { flex: 0 0 auto; }
-
-/* Tipe 2: tombol Lapis + Mata bawaan digantikan 1 tombol slot (Stik / Lapis / Mata) */
-body.rc-two #scene-drawer .scene-take-btn:not(.rc-slot) { display: none !important; }
-#rc-pop {
-  position: fixed; right: 8px; z-index: 465;
-  bottom: calc(var(--sd-h, 0px) + env(safe-area-inset-bottom, 0px) + 8px);
-  display: flex; gap: 6px; padding: 6px; border-radius: 14px;
-  background: var(--bg-panel-elevated, rgba(255,255,255,0.98)); border: 1px solid var(--accent, #4aa3e0); box-shadow: 0 6px 24px rgba(0,0,0,0.2);
-}
-#rc-pop .rc-pop-btn {
-  display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 58px; padding: 6px 8px; border-radius: 10px; cursor: pointer;
-  font-size: 11px; font-weight: 700; color: var(--accent, #4aa3e0); background: none; border: 1px solid transparent;
-}
-#rc-pop .rc-pop-btn.on { color: #fff; background: var(--accent, #4aa3e0); }
-#rc-pop .rc-pop-btn:disabled { opacity: 0.35; cursor: default; }
-
-/* ======================================================================
-   FILE ASAL: zoomreset.css   (64 baris)   [38/39]
+   FILE ASAL: zoomreset.css   (64 baris)   [35/36]
    ====================================================================== */
 /*
   ZOOMRESET.CSS -- FILE BARU
@@ -7909,7 +7717,7 @@ body.timeline-open #zoom-reset-btn {
 }
 
 /* ======================================================================
-   FILE ASAL: demoshare.css   (138 baris)   [39/39]
+   FILE ASAL: demoshare.css   (138 baris)   [36/36]
    ====================================================================== */
 .demoshare-modal-backdrop {
   position: fixed;
