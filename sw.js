@@ -11,19 +11,15 @@
   Pemeriksa: node cek-sinkron.js
 */
 const CACHE_PREFIX = "animasi2d-static-";
-const CACHE_VERSION = "v132";
+const CACHE_VERSION = "v134";
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
 const PRECACHE = [
   "./",
   "index.html",
-
-  // ===== 3 FILE UTAMA (hasil gabungan; isi & urutannya sama dengan versi 500+ file) =====
   "gaya.css",
   "kerangka.js",
   "aplikasi.js",
-
-  // ===== FILE PENDUKUNG (hanya di sw.js, tidak dimuat lewat index.html) =====
   "manifest.json",
   "icon-192.png",
   "logo.png",

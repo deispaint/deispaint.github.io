@@ -1,5 +1,5 @@
 /*
-  aplikasi.js -- seluruh fitur app + editor (dimuat SETELAH library Supabase)
+  aplikasi.js -- fitur app + editor (dimuat SETELAH library Supabase)
   Hasil gabungan 537 file asli, urutannya SAMA PERSIS dengan urutan <script> di index.html lama.
   Isi tiap file TIDAK diubah; hanya ditambah penanda "FILE ASAL" di atasnya supaya gampang dicari.
   Cari nama file asal (misal: FILE ASAL: canvas.js) untuk lompat ke bagiannya.
@@ -10397,7 +10397,7 @@ Modul.extend(SceneLine, "sceneline-open.js", {
 }, "SceneLine");
 
 /* ======================================================================
-   FILE ASAL: sceneline-base.js   (76 baris)   [94/537]
+   FILE ASAL: sceneline-base.js   (79 baris)   [94/537]
    ====================================================================== */
 /*
   sceneline-base.js
@@ -10465,7 +10465,10 @@ Modul.extend(SceneLine, "sceneline-base.js", {
 
   _time() {
     const scroll = this._el && this._el.querySelector(".sl-scroll");
-    return scroll ? scroll.scrollLeft / this._pps : 0;
+    // Timeline lagi disembunyikan / ditutup: scrollLeft terbaca 0 (playhead seolah di awal Scene), jadi pakai posisi terakhir yang terlihat
+    if (!scroll || scroll.offsetParent === null) return this._lastT || 0;
+    this._lastT = scroll.scrollLeft / this._pps;
+    return this._lastT;
   },
 
   _updateTime() {
@@ -48603,7 +48606,7 @@ const PoseMeshGL = (function () {
 })();
 ;
 /* ======================================================================
-   FILE ASAL: posestudio-simpan.js   (195 baris)   [519/537]
+   FILE ASAL: posestudio-simpan.js   (421 baris)   [519/537]
    ====================================================================== */
 /*
   posestudio-simpan.js
@@ -48671,6 +48674,38 @@ const PoseMeshGL = (function () {
     }
   }
 
+  function mkCv(w, h) { const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
+  // gambar bagian otomatis (P.out) ditarik mengikuti jaring seleksi biasa (R) yang sedang bergerak
+  function rideWarp(P, R) {
+    const rr = R._rr, bx = rr.x - P.box.x, by = rr.y - P.box.y;
+    if (!P._crop || P._crop.width !== Math.round(rr.w) || P._crop.height !== Math.round(rr.h)) P._crop = mkCv(rr.w, rr.h);
+    if (!P._warp || P._warp.width !== P.out.width || P._warp.height !== P.out.height) P._warp = mkCv(P.out.width, P.out.height);
+    const cx = P._crop.getContext("2d"), wx = P._warp.getContext("2d"), co = P.out.getContext("2d");
+    cx.clearRect(0, 0, P._crop.width, P._crop.height); cx.drawImage(P.out, -bx, -by);
+    wx.clearRect(0, 0, P._warp.width, P._warp.height);
+    drawMesh(wx, P._crop, R.sel, R._mv.v0, R._cur0.map((q) => ({ x: q.x + bx, y: q.y + by })));
+    co.save(); co.globalCompositeOperation = "destination-out"; co.fillStyle = "#000"; co.fillRect(bx, by, rr.w, rr.h); co.restore();
+    co.drawImage(P._warp, 0, 0);
+  }
+
+  // bayangan tipis hasil tarikan seleksi (pratinjau di Studio): salinan bagian otomatis yang ditarik, aslinya tetap di tempat
+  function rideGhost(P, list) {
+    let src = P.out, g = null;
+    list.forEach((R) => {
+      const rr = R._rr, bx = rr.x - P.box.x, by = rr.y - P.box.y;
+      const w = Math.round(rr.w), h = Math.round(rr.h);
+      if (!P._crop || P._crop.width !== w || P._crop.height !== h) P._crop = mkCv(w, h);
+      const cx = P._crop.getContext("2d");
+      cx.clearRect(0, 0, w, h); cx.drawImage(src, -bx, -by);
+      const nxt = (g === P._gA) ? (P._gB || (P._gB = mkCv(P.out.width, P.out.height))) : (P._gA || (P._gA = mkCv(P.out.width, P.out.height)));
+      const wx = nxt.getContext("2d");
+      wx.clearRect(0, 0, nxt.width, nxt.height);
+      drawMesh(wx, P._crop, R.sel, R._mv.v0, R._cur0.map((q) => ({ x: q.x + bx, y: q.y + by })));
+      g = nxt; src = nxt;
+    });
+    P._ghost = g;
+  }
+
   Modul.extend(PoseStudio, "posestudio-simpan.js", {
     // Simpan = satu Gerakan
     simpan() {
@@ -48699,41 +48734,216 @@ const PoseMeshGL = (function () {
     },
 
     // susun data animasi semua Gerakan (dipakai Main dan simpan Scene). null kalau belum ada gerakan
-    _makeAnim() {
-      const sels = this.sels.filter((s) => chainOf(s).length);
-      if (!sels.length) return null;
+    // Seleksi "otomatis" (this.autos, mis. kaki yang berjalan) ikut sebagai bagian yang gerakannya diulang sendiri selama Scene
+    _makeAnim(solo) {
+      const sels = solo ? [] : this.sels.filter((s) => chainOf(s).length);   // solo = hanya bagian otomatis (pratinjau hidup)
+      const autos = (this.autos || []).filter((a) => a.chain.length);
+      if (!sels.length && !autos.length) return null;
       const chains = sels.map(chainOf);
-      const G = Math.max.apply(null, chains.map((c) => c.length));
+      const G = sels.length ? Math.max.apply(null, chains.map((c) => c.length)) : 0;
       const gap = 150, moves = [];
       let t = 0;
-      for (let gi = 0; gi < G; gi++) {
-        const c = this._cfg(gi), lag = c.dur * c.style.stagger;
-        const len = c.dur + lag * Math.max(0, sels.length - 1);
-        moves.push({ style: c.style, dur: c.dur, lag, start: t, len });
-        t += len + gap;
+      if (sels.length) {
+        for (let gi = 0; gi < G; gi++) {
+          const c = this._cfg(gi), lag = c.dur * c.style.stagger;
+          const len = c.dur + lag * Math.max(0, sels.length - 1);
+          moves.push({ style: c.style, dur: c.dur, lag, start: t, len });
+          t += len + gap;
+        }
+      } else {
+        // yang ada hanya gerakan otomatis: Scene sepanjang 3 siklus terpanjang
+        const cyc = Math.max.apply(null, autos.map((a) => a.cfg.reduce((x, c) => x + c.dur, 0)));
+        const len = Math.max(1000, cyc * 3);
+        moves.push({ style: Object.assign({}, PoseAnim.STYLES.halus), dur: len, lag: 0, start: 0, len });
+        t = len + gap;
       }
       const ids = [];
       sels.forEach((s) => s.layerIds.forEach((id) => { if (ids.indexOf(id) < 0) ids.push(id); }));
+      autos.forEach((a) => a.sel.layerIds.forEach((id) => { if (ids.indexOf(id) < 0) ids.push(id); }));
       const rest = this._compose(ids);
       const rc = rest.getContext("2d");
-      sels.forEach((s) => { const m = s.mark || s.rect; rc.clearRect(m.x, m.y, m.w, m.h); });
-      const parts = sels.map((s, idx) => {
+      // seluruh ruang kerja dibersihkan (bukan cuma kotak penanda): isinya ikut bergerak, jadi yang diam tidak boleh tertinggal dobel
+      sels.forEach((s) => { rc.clearRect(s.rect.x, s.rect.y, s.rect.w, s.rect.h); });
+      const boxOf = (s, chain) => {
         // kotak gabungan semua ruang kerja yang dipakai seleksi ini (ruang bisa membesar saat Geser)
         let x0 = s.rect.x, y0 = s.rect.y, x1 = s.rect.x + s.rect.w, y1 = s.rect.y + s.rect.h;
-        chains[idx].forEach((m) => {
+        chain.forEach((m) => {
           const r = m.rect || s.rect;
           x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y); x1 = Math.max(x1, r.x + r.w); y1 = Math.max(y1, r.y + r.h);
         });
-        const box = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
-        const mk = () => { const c = document.createElement("canvas"); c.width = box.w; c.height = box.h; return c; };
+        return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+      };
+      // yang otomatis: bersihkan gabungan semua ruang yang dipakai gerakannya (ruang seleksi bisa bergeser/membesar), supaya bentuk diam tidak tertinggal dobel
+      autos.forEach((a) => { const r = boxOf(a.sel, a.chain); rc.clearRect(r.x, r.y, r.w, r.h); });
+      const mkc = (box) => () => { const c = document.createElement("canvas"); c.width = box.w; c.height = box.h; return c; };
+      const parts = sels.map((s, idx) => {
+        const box = boxOf(s, chains[idx]), mk = mkc(box);
         return { sel: s, idx, box, chain: chains[idx], off: G - chains[idx].length, a: mk(), b: mk(), out: mk() };
       });
-      return { rest, parts, moves, total: t - gap, G, ids, elapsed: 0 };
+      const total = t - gap;
+      autos.forEach((a) => {
+        let st = 0;
+        const am = a.cfg.map((c) => { const o = { start: st, dur: c.dur, style: Object.assign({}, PoseAnim.STYLES[c.name] || PoseAnim.STYLES.halus) }; st += c.dur; return o; });
+        let stopAt = null;                                           // berhenti di akhir Gerakan ke-n (penghitung Gerakan biasa)
+        if (solo && a.stopGi != null) stopAt = 0;
+        else if (a.stopGi != null) stopAt = a.stopGi <= 0 || !moves.length ? 0 : (moves[Math.min(a.stopGi, moves.length) - 1].start + moves[Math.min(a.stopGi, moves.length) - 1].len);
+        let box = boxOf(a.sel, a.chain);
+        if (solo) this.sels.forEach((q) => { if (q.layerIds.some((id) => a.sel.layerIds.indexOf(id) >= 0)) { const rb = boxOf(q, chainOf(q)); const x0 = Math.min(box.x, rb.x), y0 = Math.min(box.y, rb.y); box = { x: x0, y: y0, w: Math.max(box.x + box.w, rb.x + rb.w) - x0, h: Math.max(box.y + box.h, rb.y + rb.h) - y0 }; } });
+        // ikut seleksi lain: kalau ada seleksi biasa yang memuat layer ini, bagian otomatis ikut ditarik/dipindah oleh seleksi itu
+        let rideIdx = -1;
+        for (let q = 0; q < parts.length; q++) {
+          if (parts[q].auto) continue;
+          if (parts[q].sel.layerIds.some((id) => a.sel.layerIds.indexOf(id) >= 0)) { rideIdx = q; break; }
+        }
+        if (rideIdx >= 0) {
+          const rb = parts[rideIdx].box, x0 = Math.min(box.x, rb.x), y0 = Math.min(box.y, rb.y);
+          box = { x: x0, y: y0, w: Math.max(box.x + box.w, rb.x + rb.w) - x0, h: Math.max(box.y + box.h, rb.y + rb.h) - y0 };
+        }
+        const mk = mkc(box);
+        parts.push({ sel: a.sel, idx: 0, box, chain: a.chain, off: 0, a: mk(), b: mk(), out: mk(), rideIdx, auto: { moves: am, cycle: st, stopAt, names: a.cfg.map((c) => c.name) } });
+      });
+      return { rest, parts, moves, total, G, ids, elapsed: 0 };
+    },
+
+    // ---------- gerakan otomatis (mis. kaki berjalan): seleksi dilepas dari Gerakan biasa dan diulang sendiri ----------
+    // true kalau seleksi ini sudah punya Gerakan (tersimpan, atau dorongan yang belum disimpan)
+    _adaGerakan(s) { return !!s && chainOf(s).length > 0; },
+
+    jadikanOtomatis(sel) {
+      if (this._playing || this._editSel) return;
+      const s = sel || this.cur;
+      this._autoRec = null;
+      if (!s || this.sels.indexOf(s) < 0) { this.setHint("Pilih dulu seleksi yang gerakannya mau diulang sendiri"); return; }
+      const raw = chainOf(s);
+      if (!raw.length) { this.setHint("Seleksi ini belum punya Gerakan (Dorong lalu Simpan)"); return; }
+      const pending = raw.length - (s.moves || []).length;           // 1 kalau ada dorongan yang belum disimpan
+      const off = this._moveCount() - raw.length;
+      const chain = raw.map((m, i) => {
+        const baru = i >= raw.length - pending;
+        return { orig: m.orig, shadow: baru ? copyCanvas(m.shadow) : m.shadow, v0: clone(m.v0), v1: clone(m.v1), rect: { x: m.rect.x, y: m.rect.y, w: m.rect.w, h: m.rect.h } };
+      });
+      const cfg = raw.map((m, i) => { const c = this._cfg(off + i); return { name: c.name, dur: c.dur }; });
+      (this.autos = this.autos || []).push({ sel: s, chain, cfg, stopGi: null });
+      this.sels = this.sels.filter((x) => x !== s);
+      this.cur = this.sels[this.sels.length - 1] || null;
+      this._drag = null;
+      try { this.refreshBar(); } catch (err) { /* abaikan */ }
+      this._liveStart();
+      this.setHint("Seleksi ini bergerak sendiri. Atur lewat tombol Otomatis");
+      this.requestRender();
+    },
+
+    // berhenti: gerakan terakhir selesai dulu, lalu diam di bentuk akhirnya (dihitung sampai Gerakan yang ada sekarang)
+    setAutoStop(i, berhenti) {
+      const a = (this.autos || [])[i];
+      if (!a) return;
+      a.stopGi = berhenti ? this._moveCount() : null;
+      try { this.refreshBar(); } catch (err) { /* abaikan */ }
+    },
+
+    hapusAuto(i) {
+      if (!this.autos || !this.autos[i]) return;
+      this.autos.splice(i, 1);
+      try { this.refreshBar(); } catch (err) { /* abaikan */ }
+      this.requestRender();
+    },
+
+    // ---------- pratinjau hidup: bagian otomatis terus bergerak di kanvas selama Studio dibuka ----------
+    // seleksi biasa yang memuat layer gerakan otomatis ini (bagian otomatis ikut tertarik olehnya)
+    _liveRiders(a) { return this.sels.filter((s) => chainOf(s).length && s.layerIds.some((id) => a.sel.layerIds.indexOf(id) >= 0)); },
+
+    _liveSig() {
+      return (this.autos || []).map((a) => a.chain.length + ":" + (a.stopGi == null ? "j" : "b") + ":" + a.sel.layerIds.join(",") + ":" +
+        this._liveRiders(a).map((s) => s.id + "/" + chainOf(s).length).join(",")).join("|");
+    },
+
+    // tanda bentuk tarikan seleksi (berubah saat didorong), supaya kanvas digambar ulang hanya kalau perlu
+    _liveRideSig() {
+      let n = 0;
+      (this.autos || []).forEach((a) => this._liveRiders(a).forEach((s) => chainOf(s).forEach((m) => { m.v1.forEach((q) => { n += q.x * 3 + q.y; }); n += m.v1.length; })));
+      return n;
+    },
+
+    _liveOn(sig) {
+      const A = this._makeAnim(true);
+      if (!A) return;
+      // layer disembunyikan hanya dari gambar kanvas (tombol mata di panel Layer tidak berubah)
+      this._hideIds = {};
+      A.ids.forEach((id) => { this._hideIds[id] = true; });
+      A.t0 = performance.now();
+      this._live = { A, sig, rs: null };
+      try { this.requestRender(); } catch (err) { /* abaikan */ }
+    },
+
+    _liveOff() {
+      const L = this._live;
+      this._live = null;
+      this._hideIds = null;
+      if (!L) return;
+      try { this.requestRender(); } catch (err) { /* abaikan */ }
+    },
+
+    _liveTick() {
+      this._liveRaf = 0;
+      if (!this.active || !(this.autos || []).length) { this._liveOff(); return; }
+      const diam = this._playing || this._editSel || this.tool === "gambar" || this._saving;
+      if (diam) { if (this._live) this._liveOff(); }
+      else {
+        const sig = this._liveSig();
+        if (!this._live || this._live.sig !== sig) { this._liveOff(); this._liveOn(sig); }
+        const L = this._live;
+        if (L) {
+          const rs = this._liveRideSig();
+          if (rs !== L.rs) { L.rs = rs; L.A.parts.forEach((P) => { P._key = null; }); }
+          L.A.elapsed = performance.now() - L.A.t0;
+          const k0 = L.A.parts.map((P) => P._key).join(",");
+          this._renderFrame(L.A);
+          if (k0 !== L.A.parts.map((P) => P._key).join(",")) {
+            // seleksi yang menarik bagian ini: tarikannya diterapkan dulu (urut dari Gerakan pertama), baru digambar
+            L.A.parts.forEach((P, i) => {
+              if (!P.auto) return;
+              const a = (this.autos || [])[i];
+              if (!a) return;
+              const list = [];
+              this._liveRiders(a).forEach((s) => chainOf(s).forEach((m) => list.push({ sel: s, _rr: m.rect || s.rect, _mv: m, _cur0: m.v1 })));
+              if (list.length) rideGhost(P, list); else P._ghost = null;
+            });
+            try { CanvasEngine.compositeAll(); } catch (err) { /* abaikan */ }
+          }
+        }
+      }
+      this._liveRaf = requestAnimationFrame(() => this._liveTick());
+    },
+
+    _liveStart() {
+      if (typeof CanvasEngine !== "undefined" && !CanvasEngine._poseLiveWrapped) {
+        CanvasEngine._poseLiveWrapped = true;
+        const asliOv = CanvasEngine._composeOverlays, asliVis = CanvasEngine.getEffectiveVisibility;
+        Modul.extend(CanvasEngine, "posestudio-simpan.js", {
+          _composeOverlays() {
+            asliOv.call(this);
+            const L = PoseStudio._live;
+            if (!L) return;
+            const c = this.visibleCtx;
+            c.save();
+            c.drawImage(L.A.rest, 0, 0);
+            L.A.parts.forEach((P) => c.drawImage(P.out, P.box.x, P.box.y));
+            L.A.parts.forEach((P) => { if (P._ghost) { c.globalAlpha = 0.6; c.drawImage(P._ghost, P.box.x, P.box.y); } });
+            c.restore();
+          },
+          getEffectiveVisibility(layer, frame) {
+            if (PoseStudio._hideIds && layer && PoseStudio._hideIds[layer.id]) return false;
+            return asliVis.call(this, layer, frame);
+          }
+        }, "CanvasEngine");
+      }
+      if (!this._liveRaf) this._liveRaf = requestAnimationFrame(() => this._liveTick());
     },
 
     play() {
       if (this._playing) { this._stopPlay(); return; }
       if (this._editSel) { this.setHint("Keluar dari Gambar dulu (ketuk Dorong)"); return; }
+      this._liveOff();                                  // layer asli dikembalikan dulu, supaya Main menyembunyikannya sendiri
       const A = this._makeAnim();
       if (!A) { this.setHint("Buat seleksi dan dorong bayangannya dulu"); return; }
       const project = ProjectStore.getProject();
@@ -48762,17 +48972,35 @@ const PoseMeshGL = (function () {
       const M = A.moves[gi], local = A.elapsed - M.start;
       A.parts.forEach((P) => {
         const s = P.sel;
-        let k = gi - P.off, p;
-        if (k < 0) { k = 0; p = 0; } else p = Math.max(0, Math.min(1, (local - M.lag * P.idx) / M.dur));
-        if (A.elapsed >= A.total) { k = P.chain.length - 1; p = 1; }
-        const key = k + "|" + p;                    // bagian yang bentuknya sama dengan frame sebelumnya tidak dihitung ulang
+        let k, p, style;
+        if (P.auto) {
+          // bagian otomatis: gerakannya berulang sendiri; kalau sudah diberhentikan, selesaikan siklus lalu diam di bentuk akhir
+          const au = P.auto;
+          const diam = au.stopAt != null && (au.cycle <= 0 || A.elapsed >= Math.ceil(au.stopAt / au.cycle) * au.cycle);
+          if (diam) { k = P.chain.length - 1; p = 1; }
+          else {
+            const tt = au.cycle > 0 ? A.elapsed % au.cycle : 0;
+            k = 0;
+            for (let i = 0; i < au.moves.length; i++) if (tt >= au.moves[i].start) k = i;
+            p = Math.max(0, Math.min(1, (tt - au.moves[k].start) / au.moves[k].dur));
+          }
+          style = au.moves[k].style;
+        } else {
+          style = M.style;
+          k = gi - P.off;
+          if (k < 0) { k = 0; p = 0; } else p = Math.max(0, Math.min(1, (local - M.lag * P.idx) / M.dur));
+          if (A.elapsed >= A.total) { k = P.chain.length - 1; p = 1; }
+        }
+        const rider = (P.auto && P.rideIdx >= 0) ? A.parts[P.rideIdx] : null;
+        const key = k + "|" + p + (rider ? "|" + rider._key : "");   // bagian yang bentuknya sama dengan frame sebelumnya tidak dihitung ulang
         if (P._key === key) return;
         P._key = key;
         const mv = P.chain[k];
-        const e = PoseAnim.ease(M.style.ease, p, M.style.overshoot);
+        const e = PoseAnim.ease(style.ease, p, style.overshoot);
         const r = mv.rect || s.rect, ox = r.x - P.box.x, oy = r.y - P.box.y;
-        const cur0 = PoseAnim.vertsAt(mv.v0, mv.v1, e, M.style.arc);
+        const cur0 = PoseAnim.vertsAt(mv.v0, mv.v1, e, style.arc);
         const cur = cur0.map((q) => ({ x: q.x + ox, y: q.y + oy }));
+        P._cur0 = cur0; P._mv = mv; P._rr = r;      // dipakai bagian otomatis yang ikut seleksi ini
         // Bentuk asli yang ditekuk dipakai hampir sepanjang gerak; bentuk akhir (hasil dorong) baru dipudarkan masuk di ujung gerak.
         // Dulu dua-duanya dicampur setengah-setengah sepanjang gerak, jadi bayangan bentuk lama/baru terlihat jelas.
         const sm = Math.max(0, Math.min(1, (e - 0.6) / 0.4)), wb = sm * sm * (3 - 2 * sm), wa = 1 - wb;
@@ -48785,6 +49013,7 @@ const PoseMeshGL = (function () {
         if (wa > 0.003) { co.globalAlpha = wa; co.drawImage(P.a, 0, 0); }
         if (wb > 0.003) { co.globalAlpha = wb; co.drawImage(P.b, 0, 0); }
         co.globalAlpha = 1; co.globalCompositeOperation = "source-over";
+        if (rider && rider._mv) rideWarp(P, rider);
       });
     },
 
@@ -48802,7 +49031,7 @@ const PoseMeshGL = (function () {
 })();
 ;
 /* ======================================================================
-   FILE ASAL: posestudio-scene.js   (251 baris)   [520/537]
+   FILE ASAL: posestudio-scene.js   (319 baris)   [520/537]
    ====================================================================== */
 /*
   posestudio-scene.js
@@ -48854,25 +49083,87 @@ const PoseMeshGL = (function () {
       if (!box) return;
       const G = this._moveCount();
       this._lastG = G;
+      this._lastSig = this._extraSig();
       box.innerHTML = "";
-      if (G < 1) { box.style.display = "none"; this._closeList(); if (this._barUpd) this._barUpd(); return; }
+      const nA = (this.autos || []).length;
+      const punyaSel = !!this.cur && this.sels.indexOf(this.cur) >= 0;
       box.style.display = "";
-      if (this._cardGi >= G) this._cardGi = G - 1;
+      if (this._cardGi >= G) this._cardGi = Math.max(0, G - 1);
       const ic = (n) => (this._ic ? this._ic(n) : "");
       const add = (html, label, fn) => {
         const b = document.createElement("button"); b.type = "button"; b.innerHTML = html;
         b.setAttribute("aria-label", label); b.title = label;
         b.addEventListener("click", fn); box.appendChild(b); return b;
       };
-      add("<span>" + G + "</span>" + ic("bawah"), "Daftar Gerakan", () => this._toggleList());
-      const sv = add(ic("film"), "Simpan jadi Scene", () => {
-        const self = this;
-        this.saveScene(sv, sv, { set textContent(v) { self.setHint(v); } });
-      });
+      if (G >= 1) add("<span>" + G + "</span>" + ic("bawah"), "Daftar Gerakan", () => this._toggleList());
+      // ikon panah berputar = Otomatis; saat lagi merekam gerakan otomatis berubah jadi centang (ketuk = selesai)
+      const oto = add(this._autoRec
+        ? '<svg class="pose-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+        : '<svg class="pose-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>' + (nA ? "<span>" + nA + "</span>" : ""),
+        "Gerakan otomatis", () => this._toggleAuto());
+      if (this._autoRec) { oto.classList.add("pose-on"); oto.title = "Selesai: ulangi gerakan ini terus"; }
+      if (G >= 1 || nA) {
+        const sv = add(ic("film"), "Simpan jadi Scene", () => {
+          const self = this;
+          if (this._liveOff) this._liveOff();
+          this.saveScene(sv, sv, { set textContent(v) { self.setHint(v); } });
+        });
+      }
       if (this._barUpd) this._barUpd();
     },
 
     _closeList() { const l = document.getElementById("pose-glist"); if (l) l.remove(); },
+
+    _removeAutoCard() { const c = document.getElementById("pose-auto-card"); if (c) c.remove(); },
+
+    // kartu Otomatis: jadikan seleksi yang dipilih bergerak sendiri, berhentikan / jalankan lagi, atau hapus
+    _toggleAuto() {
+      if (document.getElementById("pose-auto-card")) { this._removeAutoCard(); return; }
+      // lagi merekam gerakan otomatis: ketuk centang = selesai, Gerakan seleksi itu diulang terus
+      if (this._autoRec) {
+        const sr = this.cur;
+        if (!sr || this.sels.indexOf(sr) < 0 || !this._adaGerakan(sr)) {
+          this._autoRec = null; this._syncExtras();
+          this.setHint("Otomatis dibatalkan: belum ada seleksi yang digerakkan dan disimpan");
+          return;
+        }
+        this.jadikanOtomatis(sr);
+        return;
+      }
+      const siapRekam = true;
+      const mulaiRekam = () => {
+        this._removeCard(); this._closeList(); this._removeAutoCard();
+        this._autoRec = true; this._syncExtras();
+        this.setHint("Mode otomatis: seleksi bagian (mis. kaki), Dorong lalu Simpan (bendera) tiap gerakan. Selesai: ketuk centang");
+      };
+      if (!(this.autos || []).length) { mulaiRekam(); return; }
+      this._removeCard(); this._closeList();
+      const page = document.querySelector(".editor-page") || document.body;
+      const card = document.createElement("div");
+      card.id = "pose-auto-card"; card.className = "pose-card";
+      const row = () => { const r = document.createElement("div"); r.className = "pose-card-row"; card.appendChild(r); return r; };
+      const chip = (parent, html, label, on, fn) => {
+        const b = document.createElement("button"); b.type = "button"; b.innerHTML = html;
+        b.setAttribute("aria-label", label); b.title = label;
+        if (on) b.className = "on";
+        b.addEventListener("click", fn); parent.appendChild(b); return b;
+      };
+      const redraw = () => { this._removeAutoCard(); this._toggleAuto(); };
+      // tombol nomor: ketuk = berhenti / jalan lagi; X = buang (nomor sesudahnya maju)
+      (this.autos || []).forEach((a, i) => {
+        const r = row();
+        const jalan = a.stopGi == null;
+        chip(r, "<span>" + (i + 1) + (jalan ? "" : " (berhenti)") + "</span>", jalan ? "Hentikan gerakan " + (i + 1) : "Jalankan lagi gerakan " + (i + 1), jalan, () => { this.setAutoStop(i, jalan); redraw(); });
+        chip(r, "<span>\u2715</span>", "Buang gerakan " + (i + 1), false, () => { this.hapusAuto(i); redraw(); });
+      });
+      const rp = row();
+      chip(rp, "<span>+</span>", "Tambah gerakan otomatis baru (seleksi dulu)", false, () => {
+        mulaiRekam();
+      });
+      chip(rp, ic0("tutup"), "Tutup", false, () => this._removeAutoCard());
+      page.appendChild(card);
+      function ic0(n) { return PoseStudio._ic ? PoseStudio._ic(n) : "<span>Tutup</span>"; }
+    },
 
     // panel daftar Gerakan (dibuka dari tombol nomor + panah bawah)
     _toggleList() {
@@ -48924,13 +49215,19 @@ const PoseMeshGL = (function () {
       const r3 = row();
       const fps = this._fps();
       [[12, "Hemat ruang"], [24, "Halus"]].forEach((f) => chip(r3, "<span>" + f[0] + " fps</span>", f[1], fps === f[0], () => { this.sceneFps = f[0]; this._showCard(); }));
+      const LOOP = [0, 10, 20, 30, 60];                 // Scene diulang dari awal sampai sekian detik (0 = tidak diulang); sisanya dipangkas sendiri di timeline
+      const lp = this.loopSec > 0 ? this.loopSec : 0;
+      chip(r3, "<span>Ulang " + (lp ? lp + " dtk" : "mati") + "</span>", "Ulangi semua Gerakan dari awal sampai " + (lp ? lp + " detik" : "(mati)"), lp > 0,
+        () => { this.loopSec = LOOP[(LOOP.indexOf(lp) + 1) % LOOP.length]; this._showCard(); });
       chip(r3, ic("tutup"), "Tutup", false, () => this._removeCard());
       page.appendChild(card);
     },
 
     _fps() { return this.sceneFps === 12 ? 12 : 24; },
 
-    _syncIfChanged() { if (this._moveCount() !== this._lastG) this._syncExtras(); },
+    // tanda perubahan yang membuat tombol di bar perlu disusun ulang (jumlah Gerakan, ada seleksi, mode otomatis, jumlah otomatis)
+    _extraSig() { return this._moveCount() + "|" + ((this.cur && this.sels.indexOf(this.cur) >= 0) ? 1 : 0) + "|" + (this._autoRec ? 1 : 0) + "|" + (this.autos || []).length; },
+    _syncIfChanged() { if (this._extraSig() !== this._lastSig) this._syncExtras(); },
 
     refreshBar() {
       const r = asliRefresh.apply(this, arguments);
@@ -48949,9 +49246,9 @@ const PoseMeshGL = (function () {
       asliStop.call(this);
       if (!this._noCard) { try { this._showCard(); this._syncExtras(); } catch (err) { /* abaikan */ } }
     },
-    play() { this._removeCard(); this._closeList(); return asliPlay.call(this); },
-    exit() { this._noCard = true; this._removeCard(); this._closeList(); try { return asliExit.call(this); } finally { this._noCard = false; } },
-    clearAll() { this._noCard = true; this.moveCfg = {}; this._cardGi = 0; this._removeCard(); this._closeList(); try { return asliClear.apply(this, arguments); } finally { this._noCard = false; } },
+    play() { this._removeCard(); this._closeList(); this._removeAutoCard(); return asliPlay.call(this); },
+    exit() { if (this._liveOff) this._liveOff(); this._noCard = true; this._removeCard(); this._closeList(); this._removeAutoCard(); this.autos = []; this._autoRec = null; try { return asliExit.call(this); } finally { this._noCard = false; } },
+    clearAll() { this._noCard = true; this.moveCfg = {}; this._cardGi = 0; this.autos = []; this._autoRec = null; this._removeCard(); this._closeList(); this._removeAutoCard(); try { return asliClear.apply(this, arguments); } finally { this._noCard = false; } },
 
     // WebP lebih kecil dan lebih cepat dibuka daripada PNG (Scene jadi lebih ringan diputar)
     async _encodeFrame(cv) {
@@ -49898,7 +50195,7 @@ const PoseMeshGL = (function () {
 })();
 ;
 /* ======================================================================
-   FILE ASAL: posestudio-live.js   (336 baris)   [525/537]
+   FILE ASAL: posestudio-live.js   (345 baris)   [525/537]
    ====================================================================== */
 /*
   posestudio-live.js
@@ -49982,6 +50279,8 @@ const PoseMeshGL = (function () {
           sel: { cols: p.cols, rows: p.rows, rect: p.rect },
           idx: p.idx, box: p.box, off: p.off,
           chain: p.chain.map((m) => ({ orig: cvs[m.o], shadow: cvs[m.s], v0: m.v0, v1: m.v1, rect: m.rect })),
+          auto: p.auto ? { cycle: p.auto.cycle, stopAt: p.auto.stopAt, moves: p.auto.moves.map((m) => ({ start: m.start, dur: m.dur, style: Object.assign({}, PoseAnim.STYLES[m.name] || PoseAnim.STYLES.halus) })) } : null,
+          rideIdx: typeof p.ride === "number" ? p.ride : -1,
           a: mk(p.box.w, p.box.h), b: mk(p.box.w, p.box.h), out: mk(p.box.w, p.box.h)
         }));
         const moves = data.moves.map((m) => ({
@@ -50161,16 +50460,21 @@ const PoseMeshGL = (function () {
           return (el - M.start >= M.len) ? "gap" + gi : null;
         };
         let lastKey = null, lastId = null;
+        const adaOtomatis = A.parts.some((P) => P.auto);
         for (let f = 0; f < N; f++) {
           let el = Math.min(A.total, f * 1000 / fps);
           if (f === N - 1) el = A.total + 1;
-          const k = A_key(el);
+          const k = adaOtomatis ? null : A_key(el);     // ada bagian otomatis: tiap frame beda, tidak ada yang dipakai ulang
           let id;
           if (k && k === lastKey) id = lastId;
           else { id = "p" + f; pool[id] = { pose: key, t: Math.round(el * 10) / 10 }; }
           lastKey = k; lastId = id;
           pix.push({ f, v: { [layer.id]: id } });
         }
+
+        // Ulang: semua Gerakan diputar lagi dari awal sampai detik yang dipilih (frame yang sama dipakai ulang, tidak menambah memori)
+        const T = this.loopSec > 0 ? Math.min(6000, Math.max(N, Math.round(this.loopSec * fps))) : N;
+        for (let f = N; f < T; f++) pix.push({ f, v: { [layer.id]: pix[f % N].v[layer.id] } });
 
         const vis = {};
         project.layers.forEach((l) => { if (l && l.id) vis[l.id] = !!l.visible; });
@@ -50182,7 +50486,7 @@ const PoseMeshGL = (function () {
           id: crypto.randomUUID(),
           name: SceneRec._nextName(list),
           fps,
-          lengthFrames: N,
+          lengthFrames: T,
           createdAt: Date.now(),
           recording: { tracks: [], meshTracks: [], seqEvents: [], vis: [{ f: 0, v: vis }], pix, pixPool: pool }
         };
@@ -50213,7 +50517,9 @@ const PoseMeshGL = (function () {
         const parts = A.parts.map((P) => ({
           idx: P.idx, off: P.off, box: { x: P.box.x, y: P.box.y, w: P.box.w, h: P.box.h },
           cols: P.sel.cols, rows: P.sel.rows, rect: { x: P.sel.rect.x, y: P.sel.rect.y, w: P.sel.rect.w, h: P.sel.rect.h },
-          chain: P.chain.map((m) => ({ o: put(m.orig), s: put(m.shadow), v0: clone(m.v0), v1: clone(m.v1), rect: { x: m.rect.x, y: m.rect.y, w: m.rect.w, h: m.rect.h } }))
+          chain: P.chain.map((m) => ({ o: put(m.orig), s: put(m.shadow), v0: clone(m.v0), v1: clone(m.v1), rect: { x: m.rect.x, y: m.rect.y, w: m.rect.w, h: m.rect.h } })),
+          auto: P.auto ? { cycle: P.auto.cycle, stopAt: P.auto.stopAt, moves: P.auto.moves.map((m, i) => ({ start: m.start, dur: m.dur, name: P.auto.names[i] })) } : null,
+          ride: P.auto && P.rideIdx >= 0 ? P.rideIdx : -1
         }));
         const moves = A.moves.map((m, gi) => ({ name: moveNames[gi] || "halus", dur: m.dur, lag: m.lag, start: m.start, len: m.len }));
         const imgs = [];
@@ -50238,7 +50544,7 @@ const PoseMeshGL = (function () {
 })();
 ;
 /* ======================================================================
-   FILE ASAL: posestudio-history.js   (191 baris)   [526/537]
+   FILE ASAL: posestudio-history.js   (193 baris)   [526/537]
    ====================================================================== */
 /*
   posestudio-history.js
@@ -50290,7 +50596,8 @@ const PoseMeshGL = (function () {
   }
 
   function apply(P, S) {
-    P.sels = S.sels.map((e) => {
+    const oto = (P.autos || []).map((a) => a.sel);        // seleksi yang sudah jadi otomatis tidak ikut dikembalikan sebagai seleksi biasa
+    P.sels = S.sels.filter((e) => oto.indexOf(e.ref) < 0).map((e) => {
       const s = e.ref;
       s.rect = e.rect; s.mark = e.mark; s.cols = e.cols; s.rows = e.rows;
       s.shadow = e.shadow; s.orig = e.orig;
@@ -50298,7 +50605,8 @@ const PoseMeshGL = (function () {
       s.view = null; s.dirty = true;
       return s;
     });
-    P.cur = S.cur >= 0 ? P.sels[S.cur] : (P.sels[P.sels.length - 1] || null);
+    const curRef = S.cur >= 0 && S.sels[S.cur] ? S.sels[S.cur].ref : null;
+    P.cur = (curRef && P.sels.indexOf(curRef) >= 0) ? curRef : (P.sels[P.sels.length - 1] || null);
     P.moveNo = S.moveNo;
     P._drag = null;
     try { P.refreshBar(); } catch (err) { /* abaikan */ }
@@ -50581,7 +50889,7 @@ const PoseMeshGL = (function () {
 })();
 ;
 /* ======================================================================
-   FILE ASAL: posestudio-audio.js   (286 baris)   [528/537]
+   FILE ASAL: posestudio-audio.js   (377 baris)   [528/537]
    ====================================================================== */
 /*
   posestudio-audio.js
@@ -50619,12 +50927,13 @@ const PoseMeshGL = (function () {
 
   Object.assign(PoseStudio, {
     play() {
+      if (!this._panelDrive && this._playing && this._anim && this._anim._panel) { stopPlay(); this._stopPlay(); }   // panel lagi menampilkan gerakan: tutup dulu, lalu Main mulai
       const sedang = this._playing;
-      if (!sedang && sp) stopPlay();                     // Main dimulai: audio panel berhenti dulu
+      if (!sedang && sp && !this._panelDrive) stopPlay();   // Main dimulai: audio panel berhenti dulu
       const r = asliPlay.apply(this, arguments);
       try {
         if (!sedang && this._playing && this._anim) lastTotal = (this._anim.total || 0) / 1000;
-        if (!sedang && this._playing && this._anim && adaAudio()) {
+        if (!sedang && this._playing && this._anim && adaAudio() && !this._panelDrive) {
           aud = { off: listenAt != null ? listenAt : offsetScene(), last: 0 };
           MediaEngine.syncAtSeconds(aud.off, true);        // dipanggil dari ketukan Main, jadi browser mengizinkan bunyi
         }
@@ -50656,7 +50965,7 @@ const PoseMeshGL = (function () {
   const PPS = 36;                         // piksel per detik
   const waves = new Map();               // id audio -> puncak gelombang
   let strip = null, cv = null, lab = null, btn = null;
-  let view = 0, raf = 0, sp = null;
+  let view = 0, raf = 0, sp = null, scrubSec = null, relT = 0;
   const fmt = (s) => { s = Math.max(0, s); return Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0"); };
   const fpsP = () => { const p = ProjectStore.getProject(); return p && p.fps > 0 ? p.fps : 12; };
   const tracks = () => { const p = ProjectStore.getProject(); return p && Array.isArray(p.audioTracks) ? p.audioTracks : []; };
@@ -50684,8 +50993,34 @@ const PoseMeshGL = (function () {
   const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>';
 
   // posisi kepala putar sekarang (detik), atau null kalau tidak ada yang diputar
+  // durasi tiap Gerakan di timeline (detik, dihitung dari titik mulai Scene); sama dengan susunan di _makeAnim, tapi ringan
+  function gerakan() {
+    try {
+      if (!PoseStudio._moveCount || !PoseStudio._cfg) return [];
+      const G = PoseStudio._moveCount();
+      if (G < 1) return [];
+      const berisi = PoseStudio.sels.filter((s) => {
+        if (s.moves && s.moves.length) return true;
+        if (!(s.shadow && s.orig && s.v0 && s.v0.length && s.v0.length === s.v1.length)) return false;
+        for (let i = 0; i < s.v0.length; i++) if (Math.abs(s.v0[i].x - s.v1[i].x) > 0.5 || Math.abs(s.v0[i].y - s.v1[i].y) > 0.5) return true;
+        return false;
+      }).length;
+      const out = [];
+      let t = 0;
+      for (let gi = 0; gi < G; gi++) {
+        const c = PoseStudio._cfg(gi), lag = c.dur * c.style.stagger;
+        const len = (c.dur + lag * Math.max(0, berisi - 1)) / 1000;
+        out.push({ start: t, len });
+        t += len + 0.15;
+      }
+      return out;
+    } catch (err) { return []; }
+  }
+  function pakaiSec() { const g = gerakan(); return g.length ? g[g.length - 1].start + g[g.length - 1].len : 0; }
+
   function headSec() {
     if (sp) return sp.cur;
+    if (scrubSec != null) return scrubSec;
     if (PoseStudio._playing && PoseStudio._anim) {
       const from = listenAt != null ? listenAt : offsetScene();
       return from + (PoseStudio._anim.elapsed || 0) / 1000;
@@ -50706,8 +51041,20 @@ const PoseMeshGL = (function () {
     const fps = fpsP(), mid = H / 2, off = offsetScene();
     const acc = css("--accent", "#4aa3e0"), accS = css("--accent-strong", acc), dan = css("--danger", "#e5484d"), sec2 = css("--text-secondary", "#8a8f98");
 
-    // panjang gerakan terakhir yang dimainkan (dimulai dari titik mulai Scene)
-    if (lastTotal > 0) { c.globalAlpha = 0.12; c.fillStyle = acc; c.fillRect((off - view) * PPS, 0, lastTotal * PPS, H); c.globalAlpha = 1; }
+    // tanda durasi yang sudah dipakai gambar: satu pita per Gerakan, mulai dari titik mulai Scene
+    const gk = gerakan();
+    c.font = "700 10px sans-serif"; c.textBaseline = "top";
+    gk.forEach((g, i) => {
+      const x0 = (off + g.start - view) * PPS, w = g.len * PPS;
+      if (x0 > W || x0 + w < 0) return;
+      c.globalAlpha = i % 2 ? 0.2 : 0.12; c.fillStyle = acc; c.fillRect(x0, 0, w, H);
+      c.globalAlpha = 1; c.fillStyle = accS; c.fillRect(x0, 0, 1.5, H);
+      c.fillText(String(i + 1), x0 + 4, 3);
+    });
+    if (gk.length) {
+      const l = gk[gk.length - 1], xe = (off + l.start + l.len - view) * PPS;
+      c.fillStyle = accS; c.fillRect(xe - 1.5, 0, 1.5, H);
+    }
 
     // garis detik kecil di bawah
     c.fillStyle = sec2; c.globalAlpha = 0.45;
@@ -50747,7 +51094,7 @@ const PoseMeshGL = (function () {
     if (lab) {
       const tr = tracks();
       lab.textContent = !tr.length ? "Belum ada audio (tambah lewat panel audio Scene)" :
-        "Mulai " + fmt(off) + (listenAt != null ? " · dengar " + fmt(listenAt) : "") + (hs != null ? " · " + fmt(hs) : "") + (lastTotal > 0 && hs == null ? " · gerakan " + lastTotal.toFixed(1) + " dtk" : "");
+        "Mulai " + fmt(off) + (listenAt != null ? " · dengar " + fmt(listenAt) : "") + (hs != null ? " · " + fmt(hs) : "") + (gerakan().length && hs == null ? " · terpakai " + pakaiSec().toFixed(1) + " dtk" : "");
     }
     if (btn) {
       btn.innerHTML = sp ? ICON_PAUSE : ICON_PLAY;
@@ -50768,19 +51115,60 @@ const PoseMeshGL = (function () {
 
   // ---------------- putar audio dari panel ----------------
   function startPlay(from) {
-    if (PoseStudio._playing) return;                                  // saat Main jalan, audio Main yang dipakai
+    if (PoseStudio._playing && !(PoseStudio._anim && PoseStudio._anim._panel)) return;   // saat Main jalan, audio Main yang dipakai
+    clearTimeout(relT);
     const off = offsetScene(), end = endSec();
     if (from == null) from = listenAt != null ? listenAt : off;
     if (from >= end) from = off;
     sp = { from, t0: performance.now(), cur: from, last: 0 };
     try { MediaEngine.syncAtSeconds(from, true); } catch (err) { sp = null; }   // dipanggil dari ketukan, jadi browser mengizinkan bunyi
+    showAt(from);
     kick();
   }
+
+  // ---------------- gambar bergerak mengikuti panel ----------------
+  // Memakai pratinjau Main (layer asli disembunyikan, gambar gerakan di atas kanvas), tapi waktunya diatur panel:
+  // detik audio S  ->  gerakan pada (S - titik mulai Scene) detik. Setelah panel diam sebentar, tampilan dikembalikan.
+  function ensureAnim() {
+    const ada = PoseStudio._anim;
+    if (PoseStudio._playing && ada && ada._panel) return ada;
+    if (PoseStudio._playing || PoseStudio._editSel || PoseStudio._saving) return null;
+    if (!PoseStudio._moveCount || PoseStudio._moveCount() < 1) return null;
+    PoseStudio._panelDrive = true;
+    try { PoseStudio.play(); } catch (err) { /* abaikan */ } finally { PoseStudio._panelDrive = false; }
+    const A = PoseStudio._anim;
+    if (!PoseStudio._playing || !A) return null;
+    try { if (A.raf) cancelAnimationFrame(A.raf); } catch (err) { /* abaikan */ }
+    A.raf = 0; A._panel = true;
+    return A;
+  }
+
+  function showAt(sec) {
+    const A = ensureAnim();
+    if (!A) return;
+    scrubSec = sec;
+    const el = Math.max(0, (sec - offsetScene()) * 1000);
+    if (el >= A.total && A._akhir) return;                             // sudah di bentuk akhir: tidak digambar ulang
+    A._akhir = el >= A.total;
+    A.elapsed = Math.min(el, A.total);
+    try { PoseStudio._renderFrame(A); CanvasEngine.compositeAll(); } catch (err) { /* abaikan */ }
+  }
+
+  function releaseAnim() {
+    clearTimeout(relT); relT = 0;
+    if (sp) return;
+    scrubSec = null;
+    const A = PoseStudio._anim;
+    if (PoseStudio._playing && A && A._panel) PoseStudio._stopPlay();   // layer asli muncul lagi, sentuhan aktif lagi
+    draw();
+  }
+  function releaseLater() { clearTimeout(relT); relT = setTimeout(releaseAnim, 1500); }
 
   function stopPlay() {
     if (!sp) return;
     sp = null;
     try { MediaEngine.pauseAll(); } catch (err) { /* abaikan */ }
+    releaseLater();
     draw();
   }
 
@@ -50788,6 +51176,7 @@ const PoseMeshGL = (function () {
     const now = performance.now();
     sp.cur = sp.from + (now - sp.t0) / 1000;
     if (sp.cur >= endSec()) { stopPlay(); return; }
+    showAt(sp.cur);
     if (now - sp.last > 200) {
       sp.last = now;
       try { MediaEngine.syncAtSeconds(sp.cur, true); } catch (err) { /* abaikan */ }
@@ -50831,19 +51220,26 @@ const PoseMeshGL = (function () {
     });
 
     let d = null;
-    cv.addEventListener("pointerdown", (e) => { d = { x: e.clientX, v: view, moved: false }; try { cv.setPointerCapture(e.pointerId); } catch (err) { /* abaikan */ } });
+    const waktuDi = (e) => { const rc = cv.getBoundingClientRect(); return Math.max(offsetScene(), view + (e.clientX - rc.left) / PPS); };
+    cv.addEventListener("pointerdown", (e) => { d = { x: e.clientX, moved: false }; try { cv.setPointerCapture(e.pointerId); } catch (err) { /* abaikan */ } });
     cv.addEventListener("pointermove", (e) => {
       if (!d) return;
-      const dx = e.clientX - d.x;
-      if (Math.abs(dx) > 5) d.moved = true;
-      if (d.moved) { view = d.v - dx / PPS; draw(); }
+      if (Math.abs(e.clientX - d.x) > 5) d.moved = true;
+      if (!d.moved) return;
+      clearTimeout(relT);
+      const rc = cv.getBoundingClientRect();
+      if (e.clientX > rc.right - 28) view += 0.1; else if (e.clientX < rc.left + 28) view -= 0.1;   // dekat tepi: layar ikut menggulir
+      const t = waktuDi(e);
+      listenAt = t;
+      if (sp) { sp.from = t; sp.t0 = performance.now(); sp.cur = t; }
+      showAt(t); draw();
     });
     cv.addEventListener("pointerup", (e) => {
-      if (d && !d.moved) {
-        const rc = cv.getBoundingClientRect();
-        const t = Math.max(offsetScene(), view + (e.clientX - rc.left) / PPS);
+      if (d) {
+        const t = waktuDi(e);
         listenAt = t;
-        if (sp) startPlay(t);                                          // lagi diputar: loncat ke titik yang diketuk
+        if (sp) startPlay(t);                                          // lagi diputar: audio loncat ke titik itu
+        else { showAt(t); releaseLater(); }
         draw();
       }
       d = null;
@@ -50853,6 +51249,7 @@ const PoseMeshGL = (function () {
 
   function closeStrip() {
     stopPlay();
+    releaseAnim();
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
     if (strip) strip.remove();
     strip = cv = lab = btn = null;
@@ -50861,7 +51258,9 @@ const PoseMeshGL = (function () {
 
   // ---------------- tombol Audio dan keluar ----------------
   const asliExit = PoseStudio.exit;
+  const asliBar = PoseStudio.refreshBar;
   Object.assign(PoseStudio, {
+    refreshBar() { const r = asliBar ? asliBar.apply(this, arguments) : undefined; if (strip) draw(); return r; },   // Gerakan baru disimpan: tanda di gelombang ikut bertambah
     // dipanggil dari tombol Audio di toolbar Studio Pose (posestudio-dock.js)
     toggleAudio() { if (strip) closeStrip(); else openStrip(); },
     exit() { closeStrip(); listenAt = null; lastTotal = 0; return asliExit.apply(this, arguments); }
@@ -50871,7 +51270,7 @@ const PoseMeshGL = (function () {
 })();
 ;
 /* ======================================================================
-   FILE ASAL: posestudio-dock.js   (154 baris)   [529/537]
+   FILE ASAL: posestudio-dock.js   (162 baris)   [529/537]
    ====================================================================== */
 /*
   posestudio-dock.js
@@ -50929,6 +51328,7 @@ const PoseMeshGL = (function () {
     { id: "main",   where: "top",  find: () => src("main"),   label: "Main" },
     { id: "simpan", where: "top",  find: () => src("simpan"), label: "Simpan Gerakan" },
     { id: "daftar", where: "top",  find: () => srcLabel("Daftar Gerakan"), label: "Daftar Gerakan" },
+    { id: "otomatis", where: "top", find: () => srcLabel("Gerakan otomatis"), label: "Gerakan otomatis (bergerak sendiri, mis. kaki berjalan)" },
     { id: "film",   where: "top",  find: () => srcLabel("Simpan jadi Scene"), label: "Simpan jadi Scene" },
     { id: "selesai", where: "top", find: null, label: "Selesai menggambar (kembali ke Dorong)", only: "edit",
       icon: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', fn: () => PoseStudio.setTool("dorong") }
@@ -50981,6 +51381,13 @@ const PoseMeshGL = (function () {
       const P = PoseStudio;
       const body = document.body;
       if (!P.active) { body.classList.remove("pose-ui", "pose-edit"); return; }
+      // keluar ke galeri / halaman lain: Studio ditutup, tombolnya tidak boleh ikut tertinggal
+      const ep = document.querySelector(".editor-page");
+      if (!ep || ep.getClientRects().length === 0) {
+        try { P.exit(); } catch (err) { /* abaikan */ }
+        stop();
+        return;
+      }
       const edit = P.tool === "gambar" || !!P._editSel;
       body.classList.toggle("pose-ui", !edit);
       body.classList.toggle("pose-edit", edit);
