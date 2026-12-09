@@ -11,7 +11,7 @@
   Pemeriksa: node cek-sinkron.js
 */
 const CACHE_PREFIX = "animasi2d-static-";
-const CACHE_VERSION = "v134";
+const CACHE_VERSION = "v135";
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
 const PRECACHE = [

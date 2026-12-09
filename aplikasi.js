@@ -47373,7 +47373,7 @@ const PoseStudio = {
     Object.defineProperty(sel, "dirty", {
       enumerable: true, configurable: true,
       get() { return this._dirtyAny; },
-      set(v) { this._dirtyAny = !!v; if (v) this._dirtyFull = true; }
+      set(v) { this._dirtyAny = !!v; if (v) { this._dirtyFull = true; this._ver = (this._ver || 0) + 1; } }
     });
     this._colorIdx++;
     this._buildShadow(sel);
@@ -47530,7 +47530,7 @@ const PoseStudio = {
  
 
 /* ======================================================================
-   FILE ASAL: posestudio-push.js   (146 baris)   [512/537]
+   FILE ASAL: posestudio-push.js   (147 baris)   [512/537]
    ====================================================================== */
 /*
   posestudio-push.js
@@ -47602,6 +47602,7 @@ Modul.extend(PoseStudio, "posestudio-push.js", {
       const nx1 = Math.max(r.x + r.w, x1), ny1 = Math.max(r.y + r.h, y1);
       r.x = nx0; r.y = ny0; r.w = nx1 - nx0; r.h = ny1 - ny0;
     }
+    sel._ver = (sel._ver || 0) + 1;   // bayangan berubah (dipakai riwayat Undo untuk tahu salinan lama masih sama atau tidak)
     sel._dirtyAny = true;       // bukan dirty=true: itu berarti "gambar ulang semua"
   },
 
@@ -47998,7 +47999,7 @@ Modul.extend(PoseStudio, "posestudio-input.js", {
 })();
 ;
 /* ======================================================================
-   FILE ASAL: posestudio-edit.js   (182 baris)   [515/537]
+   FILE ASAL: posestudio-edit.js   (188 baris)   [515/537]
    ====================================================================== */
 /*
   posestudio-edit.js
@@ -48082,6 +48083,12 @@ Modul.extend(PoseStudio, "posestudio-input.js", {
           if (iw > 0 && ih > 0) {
             const img = oc.getContext("2d").getImageData(ix0, iy0, iw, ih);
             const sctx = sel.shadow.getContext("2d", { willReadFrequently: true });
+            // ada yang berubah? (kalau ya, hasil gambar dihitung sebagai satu Gerakan walau jaringnya tidak didorong: bendera Simpan langsung bisa)
+            try {
+              const lama = sctx.getImageData(ix0 - sel.rect.x, iy0 - sel.rect.y, iw, ih).data, baru = img.data;
+              const a32 = new Uint32Array(lama.buffer), b32 = new Uint32Array(baru.buffer, baru.byteOffset, a32.length);
+              for (let i = 0; i < a32.length; i++) if (a32[i] !== b32[i]) { sel.edited = true; break; }
+            } catch (err) { sel.edited = true; }
             sctx.clearRect(ix0 - sel.rect.x, iy0 - sel.rect.y, iw, ih);
             sctx.putImageData(img, ix0 - sel.rect.x, iy0 - sel.rect.y);
           }
@@ -48606,7 +48613,7 @@ const PoseMeshGL = (function () {
 })();
 ;
 /* ======================================================================
-   FILE ASAL: posestudio-simpan.js   (421 baris)   [519/537]
+   FILE ASAL: posestudio-simpan.js   (465 baris)   [519/537]
    ====================================================================== */
 /*
   posestudio-simpan.js
@@ -48632,6 +48639,7 @@ const PoseMeshGL = (function () {
     return o;
   }
   function moved(s) {
+    if (s.edited) return true;                         // sudah digambar/dihapus lewat mode Gambar: dihitung sebagai gerakan
     for (let i = 0; i < s.v0.length; i++) {
       if (Math.abs(s.v0[i].x - s.v1[i].x) > 0.5 || Math.abs(s.v0[i].y - s.v1[i].y) > 0.5) return true;
     }
@@ -48718,6 +48726,7 @@ const PoseMeshGL = (function () {
         (s.moves = s.moves || []).push({ orig: s.orig, shadow: copy, v0: clone(s.v0), v1: clone(s.v1), rect: { x: s.rect.x, y: s.rect.y, w: s.rect.w, h: s.rect.h } });
         s.orig = copy;                                   // jadi titik awal Gerakan berikutnya
         s.v0 = clone(s.v1);
+        s.edited = false;
       });
       const n = this.moveNo;
       this.moveNo = n + 1;
@@ -48763,7 +48772,10 @@ const PoseMeshGL = (function () {
       const rest = this._compose(ids);
       const rc = rest.getContext("2d");
       // seluruh ruang kerja dibersihkan (bukan cuma kotak penanda): isinya ikut bergerak, jadi yang diam tidak boleh tertinggal dobel
-      sels.forEach((s) => { rc.clearRect(s.rect.x, s.rect.y, s.rect.w, s.rect.h); });
+      // yang dibersihkan hanya kotak penanda (sel.mark): bayangan cuma berisi gambar di dalam kotak itu. Ruang kerja (sel.rect) lebih luas,
+      // kalau seluruhnya dibersihkan, gambar di luar kotak ikut hilang dari Main / Scene / pratinjau
+      const markOf = (s) => s.mark || s.rect;
+      sels.forEach((s) => { const m = markOf(s); rc.clearRect(m.x, m.y, m.w, m.h); });
       const boxOf = (s, chain) => {
         // kotak gabungan semua ruang kerja yang dipakai seleksi ini (ruang bisa membesar saat Geser)
         let x0 = s.rect.x, y0 = s.rect.y, x1 = s.rect.x + s.rect.w, y1 = s.rect.y + s.rect.h;
@@ -48774,7 +48786,7 @@ const PoseMeshGL = (function () {
         return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
       };
       // yang otomatis: bersihkan gabungan semua ruang yang dipakai gerakannya (ruang seleksi bisa bergeser/membesar), supaya bentuk diam tidak tertinggal dobel
-      autos.forEach((a) => { const r = boxOf(a.sel, a.chain); rc.clearRect(r.x, r.y, r.w, r.h); });
+      autos.forEach((a) => { const m = markOf(a.sel); rc.clearRect(m.x, m.y, m.w, m.h); });
       const mkc = (box) => () => { const c = document.createElement("canvas"); c.width = box.w; c.height = box.h; return c; };
       const parts = sels.map((s, idx) => {
         const box = boxOf(s, chains[idx]), mk = mkc(box);
@@ -48818,9 +48830,10 @@ const PoseMeshGL = (function () {
       if (!raw.length) { this.setHint("Seleksi ini belum punya Gerakan (Dorong lalu Simpan)"); return; }
       const pending = raw.length - (s.moves || []).length;           // 1 kalau ada dorongan yang belum disimpan
       const off = this._moveCount() - raw.length;
+      // orig dijadikan salinan tetap (_static): teksturnya disimpan di GPU, tidak diunggah ulang tiap gambar
       const chain = raw.map((m, i) => {
         const baru = i >= raw.length - pending;
-        return { orig: m.orig, shadow: baru ? copyCanvas(m.shadow) : m.shadow, v0: clone(m.v0), v1: clone(m.v1), rect: { x: m.rect.x, y: m.rect.y, w: m.rect.w, h: m.rect.h } };
+        return { orig: m.orig && m.orig._static ? m.orig : copyCanvas(m.orig), shadow: baru ? copyCanvas(m.shadow) : m.shadow, v0: clone(m.v0), v1: clone(m.v1), rect: { x: m.rect.x, y: m.rect.y, w: m.rect.w, h: m.rect.h } };
       });
       const cfg = raw.map((m, i) => { const c = this._cfg(off + i); return { name: c.name, dur: c.dur }; });
       (this.autos = this.autos || []).push({ sel: s, chain, cfg, stopGi: null });
@@ -48871,8 +48884,18 @@ const PoseMeshGL = (function () {
       this._hideIds = {};
       A.ids.forEach((id) => { this._hideIds[id] = true; });
       A.t0 = performance.now();
+      A.live = true; A._cb = 0;                         // tandai pratinjau hidup (hasil langkah disimpan untuk dipakai lagi)
       this._live = { A, sig, rs: null };
       try { this.requestRender(); } catch (err) { /* abaikan */ }
+    },
+
+    // lepas kanvas kerja + simpanan langkah milik satu animasi (kanvas gerak orig/shadow bukan milik A, jangan disentuh)
+    _freeCaches(A) {
+      try {
+        const kosong = (c) => { if (c) { c.width = 0; c.height = 0; } };
+        A.parts.forEach((P) => { if (P._cache) { P._cache.forEach(kosong); P._cache = null; } P._key = null; });
+        A._cb = 0;
+      } catch (err) { /* abaikan */ }
     },
 
     _liveOff() {
@@ -48880,6 +48903,12 @@ const PoseMeshGL = (function () {
       this._live = null;
       this._hideIds = null;
       if (!L) return;
+      // lepas kanvas kerja pratinjau (kanvas bekas dibiarkan HP bisa membuat memori penuh lalu web muat ulang sendiri). Kanvas gerak (orig/shadow) milik seleksi, jangan disentuh
+      try {
+        const A = L.A, kosong = (c) => { if (c) { c.width = 0; c.height = 0; } };
+        kosong(A.rest);
+        A.parts.forEach((P) => { if (P._cache) { P._cache.forEach(kosong); P._cache = null; } kosong(P.a); kosong(P.b); kosong(P.out); kosong(P._crop); kosong(P._warp); kosong(P._gA); kosong(P._gB); });
+      } catch (err) { /* abaikan */ }
       try { this.requestRender(); } catch (err) { /* abaikan */ }
     },
 
@@ -48888,7 +48917,11 @@ const PoseMeshGL = (function () {
       if (!this.active || !(this.autos || []).length) { this._liveOff(); return; }
       const diam = this._playing || this._editSel || this.tool === "gambar" || this._saving;
       if (diam) { if (this._live) this._liveOff(); }
+      else if (this._drag || performance.now() - (this._liveLast || 0) < 66) {
+        // pratinjau cukup ~15 gambar/detik, dan berhenti sebentar selama jari sedang menyeret (supaya Dorong/Pilih tidak berebut tenaga)
+      }
       else {
+        this._liveLast = performance.now();
         const sig = this._liveSig();
         if (!this._live || this._live.sig !== sig) { this._liveOff(); this._liveOn(sig); }
         const L = this._live;
@@ -48915,7 +48948,7 @@ const PoseMeshGL = (function () {
       this._liveRaf = requestAnimationFrame(() => this._liveTick());
     },
 
-    _liveStart() {
+_liveStart() {
       if (typeof CanvasEngine !== "undefined" && !CanvasEngine._poseLiveWrapped) {
         CanvasEngine._poseLiveWrapped = true;
         const asliOv = CanvasEngine._composeOverlays, asliVis = CanvasEngine.getEffectiveVisibility;
@@ -48979,7 +49012,9 @@ const PoseMeshGL = (function () {
           const diam = au.stopAt != null && (au.cycle <= 0 || A.elapsed >= Math.ceil(au.stopAt / au.cycle) * au.cycle);
           if (diam) { k = P.chain.length - 1; p = 1; }
           else {
-            const tt = au.cycle > 0 ? A.elapsed % au.cycle : 0;
+            const tt0 = au.cycle > 0 ? A.elapsed % au.cycle : 0;
+            const q = A.qstep || 83;
+            const tt = A.live ? Math.round(tt0 / q) * q : tt0;       // pratinjau hidup & Scene: waktu dibulatkan ke langkah tetap (12/detik di Studio, sesuai fps di Scene) supaya tiap langkah cukup dihitung SEKALI
             k = 0;
             for (let i = 0; i < au.moves.length; i++) if (tt >= au.moves[i].start) k = i;
             p = Math.max(0, Math.min(1, (tt - au.moves[k].start) / au.moves[k].dur));
@@ -48995,6 +49030,12 @@ const PoseMeshGL = (function () {
         const key = k + "|" + p + (rider ? "|" + rider._key : "");   // bagian yang bentuknya sama dengan frame sebelumnya tidak dihitung ulang
         if (P._key === key) return;
         P._key = key;
+        // pratinjau hidup: langkah yang sudah pernah dihitung dipakai lagi (siklus berikutnya tinggal menempel, tidak menghitung ulang)
+        const bisaSimpan = !!(A.live && P.auto && !rider);
+        if (bisaSimpan && P._cache) {
+          const hit = P._cache.get(key);
+          if (hit) { const c0 = P.out.getContext("2d"); c0.clearRect(0, 0, P.out.width, P.out.height); c0.drawImage(hit, 0, 0); return; }
+        }
         const mv = P.chain[k];
         const e = PoseAnim.ease(style.ease, p, style.overshoot);
         const r = mv.rect || s.rect, ox = r.x - P.box.x, oy = r.y - P.box.y;
@@ -49014,6 +49055,16 @@ const PoseMeshGL = (function () {
         if (wb > 0.003) { co.globalAlpha = wb; co.drawImage(P.b, 0, 0); }
         co.globalAlpha = 1; co.globalCompositeOperation = "source-over";
         if (rider && rider._mv) rideWarp(P, rider);
+        if (bisaSimpan) {
+          // simpan hasil langkah ini, dengan batas total ~24 MB (kalau penuh, langkah berikutnya dihitung seperti biasa)
+          const bytes = P.out.width * P.out.height * 4;
+          if ((A._cb || 0) + bytes <= (A.cacheMax || 24e6)) {
+            const cp = document.createElement("canvas"); cp.width = P.out.width; cp.height = P.out.height;
+            cp.getContext("2d").drawImage(P.out, 0, 0);
+            (P._cache || (P._cache = new Map())).set(key, cp);
+            A._cb = (A._cb || 0) + bytes;
+          }
+        }
       });
     },
 
@@ -49723,7 +49774,7 @@ const PoseMeshGL = (function () {
 })();
 ;
 /* ======================================================================
-   FILE ASAL: posestudio-ghost.js   (393 baris)   [523/537]
+   FILE ASAL: posestudio-ghost.js   (417 baris)   [523/537]
    ====================================================================== */
 /*
   posestudio-ghost.js
@@ -50010,31 +50061,55 @@ const PoseMeshGL = (function () {
       this._flushGeser();
     },
 
+    // Salinan isi bayangan (hanya kotak yang berisi gambar) yang TIDAK ikut terpotong tepi ruang kerja saat digeser jauh.
+    // Dipakai ulang selama bayangan tidak diubah cara lain (Dorong, Gambar, Undo): menarik kembali gambar yang tadi keluar tetap utuh.
+    _spillFor(sel) {
+      const sp = sel._sp;
+      if (sp && sp.ver === sel._ver) return sp;
+      const W = sel.shadow.width, H = sel.shadow.height;
+      const g = sel.shadow.getContext("2d", { willReadFrequently: true });
+      const d32 = new Uint32Array(g.getImageData(0, 0, W, H).data.buffer);
+      let x0 = W, y0 = H, x1 = -1, y1 = -1;
+      for (let y = 0; y < H; y++) {
+        const row = y * W;
+        for (let x = 0; x < W; x++) {
+          if (d32[row + x] >>> 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; y1 = y; }
+        }
+      }
+      if (x1 < x0) { x0 = 0; y0 = 0; x1 = 0; y1 = 0; }
+      const img = document.createElement("canvas");
+      img.width = x1 - x0 + 1; img.height = y1 - y0 + 1;
+      img.getContext("2d").drawImage(sel.shadow, -x0, -y0);
+      return (sel._sp = { img, ox: x0, oy: y0, ver: sel._ver });
+    },
+
     _flushGeser() {
       const d = this._drag;
       if (d && d.mode === "geser" && !this._playing && d.qt) {
         const sel = this.cur; if (!sel) { d.qt = null; return; }
         const tx = d.qt.tx, ty = d.qt.ty;
         d.qt = null;
-        if (!d.base) {
+        if (!d.sp) {
           if (Math.hypot(tx, ty) < 2) return;
           if (!d.hist && this._pushHist) { this._pushHist(); d.hist = true; }
-          d.base = copyCanvas(sel.shadow); d.v1 = clone(sel.v1);
+          d.sp = this._spillFor(sel); d.ox0 = d.sp.ox; d.oy0 = d.sp.oy;
+          d.v1 = clone(sel.v1);
         }
         if (!d.rect0) d.rect0 = { x: sel.rect.x, y: sel.rect.y, w: sel.rect.w, h: sel.rect.h };
         const M = 120;
         const gw = this._grow(sel, { x: d.rect0.x + tx - M, y: d.rect0.y + ty - M, w: d.rect0.w + 2 * M, h: d.rect0.h + 2 * M });
-        if (gw) { d.base = gw.re(d.base); d.v1 = d.v1.map((q) => ({ x: q.x + gw.ox, y: q.y + gw.oy })); }
+        if (gw) { d.v1 = d.v1.map((q) => ({ x: q.x + gw.ox, y: q.y + gw.oy })); d.ox0 += gw.ox; d.oy0 += gw.oy; }
         const c = sel.shadow.getContext("2d");
         c.globalCompositeOperation = "source-over";
         c.clearRect(0, 0, sel.shadow.width, sel.shadow.height);
-        c.drawImage(d.base, tx, ty);
+        c.drawImage(d.sp.img, d.ox0 + tx, d.oy0 + ty);
         sel.v1 = d.v1.map((q) => ({ x: q.x + tx, y: q.y + ty }));
         sel.dirty = true;
+        d.sp.ox = d.ox0 + tx; d.sp.oy = d.oy0 + ty; d.sp.ver = sel._ver;
       }
     },
 
-    pointerUp(e) {
+  pointerUp(e) {
       const d = this._drag;
       if (d && d.mode === "geser") { try { this._flushGeser(); } catch (err) { /* abaikan */ } this._drag = null; this.requestRender(); if (this._syncIfChanged) this._syncIfChanged(); return; }
       const r = asliUp.call(this, e);
@@ -50195,7 +50270,7 @@ const PoseMeshGL = (function () {
 })();
 ;
 /* ======================================================================
-   FILE ASAL: posestudio-live.js   (345 baris)   [525/537]
+   FILE ASAL: posestudio-live.js   (346 baris)   [525/537]
    ====================================================================== */
 /*
   posestudio-live.js
@@ -50287,7 +50362,7 @@ const PoseMeshGL = (function () {
           style: Object.assign({}, PoseAnim.STYLES[m.name] || PoseAnim.STYLES.halus),
           dur: m.dur, lag: m.lag, start: m.start, len: m.len
         }));
-        L.A = { rest, parts, moves, total: data.total, G: data.G, elapsed: 0 };
+        L.A = { rest, parts, moves, total: data.total, G: data.G, elapsed: 0, live: true, qstep: 1000 / Math.max(1, data.fps || 12), cacheMax: 16e6 };   // live = langkah gerak berulang dihitung sekali lalu dipakai lagi
         L.view = mk(data.W, data.H);
         L.lastT = -1;
         L.used = performance.now();
@@ -50316,7 +50391,7 @@ const PoseMeshGL = (function () {
       const lebih = open.length + 1 - MAXOPEN;
       if (lebih <= 0) return;
       open.sort((a, b) => a[1] - b[1]);
-      for (let i = 0; i < lebih; i++) live.delete(open[i][0]);
+      for (let i = 0; i < lebih; i++) { try { PoseStudio._freeCaches(live.get(open[i][0]).A); } catch (e) { /* abaikan */ } live.delete(open[i][0]); }
     } catch (err) { /* abaikan */ }
   }
 
@@ -50423,7 +50498,7 @@ const PoseMeshGL = (function () {
 
         // salinan mandiri semua kanvas yang dipakai (seleksi bisa berubah / hilang setelah Studio ditutup)
         const cp = new Map();
-        const C = (cv) => { if (!cp.has(cv)) cp.set(cv, copyCanvas(cv)); return cp.get(cv); };
+        const C = (cv) => { if (cv && cv._static === true) return cv; if (!cp.has(cv)) cp.set(cv, copyCanvas(cv)); return cp.get(cv); };   // kanvas _static tidak pernah berubah: tidak perlu disalin lagi (hemat memori)
         A.parts.forEach((P) => {
           const sr = P.sel.rect;
           P.sel = { cols: P.sel.cols, rows: P.sel.rows, rect: { x: sr.x, y: sr.y, w: sr.w, h: sr.h } };
@@ -50434,6 +50509,7 @@ const PoseMeshGL = (function () {
         });
         const key = "ps" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
         // langsung siap diputar dari memori (tanpa menunggu pengodean)
+        A.live = true; A.qstep = 1000 / Math.max(1, fps); A.cacheMax = 16e6; A._cb = 0;     // gerak berulang: tiap langkah dihitung sekali lalu dipakai lagi
         live.set(key, { state: "ready", A, view: mk(A.rest.width, A.rest.height), lastT: -1 });
 
         // layer khusus hasil (tersembunyi di panel), tepat di atas layer paling atas yang ikut bergerak
@@ -50524,7 +50600,7 @@ const PoseMeshGL = (function () {
         const moves = A.moves.map((m, gi) => ({ name: moveNames[gi] || "halus", dur: m.dur, lag: m.lag, start: m.start, len: m.len }));
         const imgs = [];
         for (const cv of list) { imgs.push(await encAsync(cv)); await tick(); }     // satu-satu, dengan jeda, supaya layar tidak tersendat
-        const data = { v: 1, W: A.rest.width, H: A.rest.height, rest, imgs, parts, moves, total: A.total, G: A.G };
+        const data = { v: 1, W: A.rest.width, H: A.rest.height, rest, imgs, parts, moves, total: A.total, G: A.G, fps: this._fps() };
         PoseStudio._poseCache[key] = data;
         // tempelkan ke semua Scene yang memakai pose ini (Scene bisa saja sudah dipotong / digabung sementara itu)
         (project.scenes || []).forEach((sc) => {
@@ -50544,7 +50620,7 @@ const PoseMeshGL = (function () {
 })();
 ;
 /* ======================================================================
-   FILE ASAL: posestudio-history.js   (193 baris)   [526/537]
+   FILE ASAL: posestudio-history.js   (202 baris)   [526/537]
    ====================================================================== */
 /*
   posestudio-history.js
@@ -50577,6 +50653,15 @@ const PoseMeshGL = (function () {
     return o;
   }
 
+  // salinan bayangan dipakai lagi kalau seleksi itu tidak berubah sejak salinan terakhir (hemat memori: Dorong pada satu seleksi tidak menyalin seleksi lain)
+  function shadowCopy(s) {
+    const c = s._snapCopy;
+    if (c && s._snapOf === s.shadow && s._snapVer === (s._ver || 0)) return c;
+    const n = copyCanvas(s.shadow);
+    s._snapCopy = n; s._snapOf = s.shadow; s._snapVer = s._ver || 0;
+    return n;
+  }
+
   // keadaan Studio Pose sekarang (kanvas bayangan disalin; kanvas asli tidak pernah diubah di tempat jadi cukup dirujuk)
   function snap(P) {
     return {
@@ -50585,7 +50670,7 @@ const PoseMeshGL = (function () {
         rect: { x: s.rect.x, y: s.rect.y, w: s.rect.w, h: s.rect.h },
         mark: s.mark ? { x: s.mark.x, y: s.mark.y, w: s.mark.w, h: s.mark.h } : s.mark,
         cols: s.cols, rows: s.rows,
-        shadow: copyCanvas(s.shadow),
+        shadow: shadowCopy(s),
         orig: s.orig,
         v0: clone(s.v0), v1: clone(s.v1),
         moves: (s.moves || []).slice()
@@ -50600,7 +50685,7 @@ const PoseMeshGL = (function () {
     P.sels = S.sels.filter((e) => oto.indexOf(e.ref) < 0).map((e) => {
       const s = e.ref;
       s.rect = e.rect; s.mark = e.mark; s.cols = e.cols; s.rows = e.rows;
-      s.shadow = e.shadow; s.orig = e.orig;
+      s.shadow = copyCanvas(e.shadow); s.orig = e.orig;   // salinan: riwayat bisa berbagi satu kanvas, jadi yang dipakai harus kanvas sendiri
       s.v0 = e.v0; s.v1 = e.v1; s.moves = e.moves;
       s.view = null; s.dirty = true;
       return s;
@@ -51270,7 +51355,7 @@ const PoseMeshGL = (function () {
 })();
 ;
 /* ======================================================================
-   FILE ASAL: posestudio-dock.js   (162 baris)   [529/537]
+   FILE ASAL: posestudio-dock.js   (215 baris)   [529/537]
    ====================================================================== */
 /*
   posestudio-dock.js
@@ -51321,6 +51406,8 @@ const PoseMeshGL = (function () {
   const DEF = [
     { id: "pilih",  where: "tool", find: () => src("pilih"),  label: "Pilih" },
     { id: "dorong", where: "tool", find: () => src("dorong"), label: "Dorong" },
+    { id: "ukuran", where: "tool", find: null, label: "Ukuran Dorong (ukuran kuas)",
+      icon: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>', fn: () => bukaUkuran() },
     { id: "geser",  where: "tool", find: () => src("geser"),  label: "Geser" },
     { id: "gambar", where: "tool", find: () => src("gambar"), label: "Gambar" },
     { id: "audio",  where: "tool", find: null, label: "Audio", icon: '<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>', fn: () => PoseStudio.toggleAudio && PoseStudio.toggleAudio() },
@@ -51334,6 +51421,49 @@ const PoseMeshGL = (function () {
       icon: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', fn: () => PoseStudio.setTool("dorong") }
   ];
   const btns = {};   // id -> elemen
+
+  // Ukuran Dorong = ukuran kuas app (CanvasEngine.brushSize). Slider kecil di samping tombol, memakai gaya popover ukuran bawaan
+  function tutupUkuran() {
+    const p = document.getElementById("pose-size-pop");
+    if (p) p.remove();
+    document.removeEventListener("click", luarUkuran, true);
+  }
+  function luarUkuran(e) {
+    const p = document.getElementById("pose-size-pop");
+    if (!p) { document.removeEventListener("click", luarUkuran, true); return; }
+    if (p.contains(e.target) || (btns.ukuran && btns.ukuran.contains(e.target))) return;
+    tutupUkuran();
+  }
+  function bukaUkuran() {
+    if (document.getElementById("pose-size-pop")) { tutupUkuran(); return; }
+    const b = btns.ukuran; if (!b) return;
+    const lo = (typeof BrushSizeEngine !== "undefined" && BrushSizeEngine.MIN_SIZE) || 1;
+    const hi = (typeof BrushSizeEngine !== "undefined" && BrushSizeEngine.MAX_SIZE) || 80;
+    const cur = Math.min(hi, Math.max(lo, (CanvasEngine.brushSize > 0 ? CanvasEngine.brushSize : 20)));
+    const pop = document.createElement("div");
+    pop.id = "pose-size-pop"; pop.className = "brushsize-popover";
+    pop.innerHTML = '<div class="brushsize-popover-row"><button type="button" class="brushsize-btn" data-a="dec">\u2212</button>' +
+      '<input type="range" class="brushsize-slider" min="' + lo + '" max="' + hi + '" value="' + cur + '">' +
+      '<span class="brushsize-value">' + cur + 'px</span><button type="button" class="brushsize-btn" data-a="inc">+</button></div>';
+    document.body.appendChild(pop);
+    const r = b.getBoundingClientRect();
+    pop.style.position = "fixed"; pop.style.zIndex = "460";
+    pop.style.left = (r.right + 8) + "px";
+    pop.style.top = Math.max(8, Math.min(r.top, window.innerHeight - pop.offsetHeight - 8)) + "px";
+    const inp = pop.querySelector("input"), val = pop.querySelector(".brushsize-value");
+    const set = (v) => {
+      v = Math.min(hi, Math.max(lo, Math.round(v)));
+      inp.value = String(v); val.textContent = v + "px";
+      CanvasEngine.brushSize = v;
+      try { PoseStudio.requestRender(); } catch (err) { /* abaikan */ }
+    };
+    inp.addEventListener("input", () => set(parseFloat(inp.value) || cur));
+    pop.querySelectorAll("button").forEach((x) => x.addEventListener("click", (e) => {
+      e.stopPropagation();
+      set((parseFloat(inp.value) || cur) + (x.dataset.a === "inc" ? 1 : -1));
+    }));
+    setTimeout(() => document.addEventListener("click", luarUkuran, true), 0);
+  }
 
   function build() {
     // toolbar kiri
@@ -51389,13 +51519,20 @@ const PoseMeshGL = (function () {
         return;
       }
       const edit = P.tool === "gambar" || !!P._editSel;
+      if (edit) tutupUkuran();
       body.classList.toggle("pose-ui", !edit);
       body.classList.toggle("pose-edit", edit);
       const { tools } = build();
       // sejajarkan toolbar Studio dengan tempat toolbar asli
-      const et = document.getElementById("editor-toolbar");
-      const r = et ? et.getBoundingClientRect() : null;
-      tools.style.top = ((r && r.height > 0 && r.top > 40) ? r.top : 150) + "px";
+      // mengukur letak (memaksa layout) cukup saat ukuran layar / mode berubah, bukan 4x per detik
+      const ukur = window.innerWidth + "x" + window.innerHeight + "|" + (edit ? 1 : 0);
+      if (tools._ukur !== ukur) {
+        const et = document.getElementById("editor-toolbar");
+        const r = et ? et.getBoundingClientRect() : null;
+        const ok = !!(r && r.height > 0 && r.top > 40);
+        tools.style.top = (ok ? r.top : 150) + "px";
+        if (ok) tools._ukur = ukur;                 // belum terukur (toolbar belum tampil) = coba lagi di putaran berikutnya
+      }
       DEF.forEach((d) => {
         const b = btns[d.id];
         if (!b) return;
@@ -51419,8 +51556,9 @@ const PoseMeshGL = (function () {
   }
 
   let timer = 0;
-  function start() { if (!timer) { timer = setInterval(sync, 250); } sync(); }
+  function start() { if (!timer) { timer = setInterval(sync, 500); } sync(); }
   function stop() {
+    try { tutupUkuran(); } catch (err) { /* abaikan */ }
     if (timer) { clearInterval(timer); timer = 0; }
     document.body.classList.remove("pose-ui", "pose-edit");
     ["pose-tools", "pose-topgrp"].forEach((id) => { const e = document.getElementById(id); if (e) e.remove(); });
